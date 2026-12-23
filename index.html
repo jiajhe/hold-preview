@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
-<title>HOLD · 动态货流下的在线拼车调度</title>
+<title>HOLD 现场答辩　拼一车，省一程？</title>
 <style>
 :root{
   --paper:#FFFFFF;
@@ -92,162 +92,6 @@ svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
 }
 .dark-cover .brand-sub{color:rgba(255,255,255,.5);border-left-color:rgba(255,255,255,.18)}
 
-.act-rail{display:flex;align-items:center;gap:2px}
-.act-rail button{
-  font-size:13px;color:var(--ink-3);padding:6px 10px;
-  display:flex;align-items:center;gap:5px;white-space:nowrap;
-  border-bottom:2px solid transparent;transition:color .18s,border-color .18s;
-  height:62px;
-}
-.act-rail button .an{font-family:var(--mono);font-size:11px;opacity:.55}
-.act-rail button:hover{color:var(--ink)}
-.act-rail button.active{color:var(--ink);font-weight:650;border-bottom-color:var(--cobalt)}
-.act-rail button.active .an{color:var(--cobalt);opacity:1}
-.dark-cover .act-rail button{color:rgba(255,255,255,.46)}
-.dark-cover .act-rail button:hover{color:#FFFFFF}
-.dark-cover .act-rail button.active{color:#FFFFFF;border-bottom-color:#3B76FF}
-.dark-cover .act-rail button.active .an{color:#5A8FFF}
-
-.slide-idx{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);letter-spacing:.08em}
-.dark-cover .slide-idx{color:rgba(255,255,255,.55)}
-
-/* Slide Header & Generous Open Canvas Body (ZERO Bottom Footnote!) */
-.s-head{
-  position:absolute;top:86px;left:68px;right:68px;z-index:4;
-  display:flex;align-items:flex-end;justify-content:space-between;gap:28px;
-  padding-bottom:18px;border-bottom:1px solid var(--rule);
-}
-.s-head-main{min-width:0;flex:1}
-.eyebrow{
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--cobalt);margin-bottom:7px;display:flex;align-items:center;gap:10px;font-weight:600;
-}
-.eyebrow .sep-dot{width:3px;height:3px;background:var(--ink-4)}
-.s-head h2{
-  font-size:38px;font-weight:700;letter-spacing:-.035em;line-height:1.12;color:var(--ink);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.s-head .sub{font-size:16.5px;color:var(--ink-2);margin-top:7px;line-height:1.42;max-width:1120px}
-.s-body{position:absolute;top:214px;left:68px;right:68px;bottom:42px;z-index:4}
-.s-body.full-bleed{top:62px;left:0;right:0;bottom:0}
-
-/* Progress Hairline & Whisper-Quiet Controls */
-#progress{position:absolute;bottom:0;left:0;right:0;height:2.5px;background:rgba(128,136,152,.18);z-index:12}
-#progress i{display:block;height:100%;background:var(--cobalt);transition:width .3s cubic-bezier(.22,1,.36,1)}
-.controls{
-  position:absolute;bottom:10px;right:18px;z-index:15;
-  display:flex;align-items:center;gap:3px;
-  padding:4px 6px;border-radius:4px;
-  background:rgba(255,255,255,.86);border:1px solid var(--rule);
-  opacity:.16;transition:opacity .22s;
-}
-.controls:hover{opacity:1}
-.dark-mode-ctrl .controls{background:rgba(14,16,22,.82);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.78)}
-.controls button{
-  height:26px;padding:0 8px;border-radius:3px;font-size:11.5px;color:inherit;
-  display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);
-  transition:background .15s,color .15s;
-}
-.controls button:hover{background:var(--cobalt-soft);color:var(--cobalt)}
-.controls button.on{background:var(--cobalt);color:#FFFFFF}
-.controls button svg{width:13px;height:13px}
-.cinema .controls:not(:hover){opacity:0}
-.cinema #stage{cursor:none}
-.cinema #stage button,.cinema #stage input{cursor:pointer}
-
-/* Architectural Grids */
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:48px;height:100%;align-items:stretch}
-.grid-60-40{display:grid;grid-template-columns:1.42fr 1fr;gap:48px;height:100%;align-items:stretch}
-.grid-55-45{display:grid;grid-template-columns:1.22fr 1fr;gap:46px;height:100%;align-items:stretch}
-.grid-45-55{display:grid;grid-template-columns:1fr 1.24fr;gap:46px;height:100%;align-items:stretch}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
-.col{display:flex;flex-direction:column;min-width:0}
-.col-between{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
-.row{display:flex;align-items:center;gap:14px}
-.row-between{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.gap-6{gap:6px}.gap-8{gap:8px}.gap-10{gap:10px}.gap-12{gap:12px}.gap-16{gap:16px}.gap-20{gap:20px}
-
-/* Swiss Editorial Surfaces (Sharp 3px corners, crisp hairlines, zero neon) */
-.frame{
-  background:var(--paper-alt);border:1px solid var(--rule);border-radius:3px;
-  padding:22px 24px;position:relative;
-}
-.frame.white{background:var(--paper)}
-.frame.compact{padding:16px 20px}
-.hairline-l{border-left:1px solid var(--rule);padding-left:38px}
-.hairline-t{border-top:1px solid var(--rule);padding-top:18px}
-.hr{height:1px;background:var(--rule);width:100%;margin:14px 0}
-.editorial-row{padding:16px 0;border-top:1px solid rgba(255,255,255,.14)}
-.editorial-row:first-child{border-top:0;padding-top:0}
-
-/* Typography & Semantic Accents */
-.mono{font-family:var(--mono)}
-.c-cobalt{color:var(--cobalt)}.c-emerald{color:var(--emerald)}.c-ochre{color:var(--ochre)}.c-red{color:var(--crimson)}.c-ink{color:var(--ink)}.c-soft{color:var(--ink-2)}.c-mut{color:var(--ink-3)}
-.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
-.big-num{font-size:74px;font-weight:700;letter-spacing:-.045em;line-height:1.0;color:var(--ink)}
-.med-num{font-size:46px;font-weight:700;letter-spacing:-.035em;line-height:1.05;color:var(--ink)}
-.sm-num{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
-.lead{font-size:21px;font-weight:620;line-height:1.38;color:var(--ink)}
-.desc{font-size:16px;line-height:1.58;color:var(--ink-2)}
-.cap{font-size:13.5px;line-height:1.45;color:var(--ink-3)}
-.callout{
-  border-left:3px solid var(--ink);padding:8px 0 8px 16px;
-  font-size:16px;line-height:1.5;color:var(--ink);
-}
-.callout.cobalt{border-left-color:var(--cobalt)}
-.callout.ochre{border-left-color:var(--ochre)}
-.callout.red{border-left-color:var(--crimson)}
-
-/* Architectural Segmented Controls & Sharp Buttons */
-.seg{
-  display:inline-flex;align-items:center;gap:2px;
-  padding:3px;border-radius:3px;
-  background:var(--paper-tint);border:1px solid var(--rule);
-}
-.seg button{
-  padding:6px 13px;border-radius:2px;font-size:13.5px;color:var(--ink-2);
-  transition:all .16s;white-space:nowrap;font-weight:500;
-}
-.seg button:hover{color:var(--ink)}
-.seg button.active{
-  color:#FFFFFF;background:var(--ink);font-weight:600;
-}
-.seg button.active.cobalt-btn{background:var(--cobalt)}
-.seg button.active.ochre-btn{background:var(--ochre)}
-.seg button.active.red-btn{background:var(--crimson)}
-
-.dark-cover .seg{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
-.dark-cover .seg button{color:rgba(255,255,255,.68)}
-.dark-cover .seg button:hover{color:#FFFFFF}
-.dark-cover .seg button.active{background:#FFFFFF;color:#090A0D}
-.dark-cover .seg button.active.cobalt-btn{background:#2968FF;color:#FFFFFF}
-
-.action-btn{
-  display:inline-flex;align-items:center;gap:7px;flex-shrink:0;
-  padding:8px 15px;border-radius:3px;font-size:13.5px;font-weight:600;
-  color:#FFFFFF;background:var(--ink);border:1px solid var(--ink);
-  transition:all .16s;white-space:nowrap;
-}
-.action-btn:hover{background:var(--cobalt);border-color:var(--cobalt)}
-.action-btn.ghost{color:var(--ink);background:transparent;border-color:var(--rule-strong)}
-.action-btn.ghost:hover{border-color:var(--ink);background:var(--paper-alt)}
-.dark-cover .action-btn{background:#FFFFFF;color:#090A0D;border-color:#FFFFFF}
-.dark-cover .action-btn:hover{background:#2968FF;color:#FFFFFF;border-color:#2968FF}
-
-/* Precision Range Sliders */
-input[type=range].slider{
-  -webkit-appearance:none;appearance:none;width:100%;height:4px;
-  background:#D6DBE5;outline:none;cursor:pointer;border-radius:2px;
-}
-input[type=range].slider::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:2px;
-  background:var(--cobalt);border:2px solid #FFFFFF;
-  box-shadow:0 1px 6px rgba(0,0,0,.32);transition:transform .12s;
-}
-input[type=range].slider::-webkit-slider-thumb:hover{transform:scale(1.12)}
-input[type=range].slider.ochre::-webkit-slider-thumb{background:var(--ochre)}
-
-/* Tables (Publication Quality) */
 .tbl{width:100%;border-collapse:collapse;font-size:15px}
 .tbl th{
   text-align:right;font-size:12px;font-family:var(--mono);letter-spacing:.05em;
@@ -258,81 +102,6 @@ input[type=range].slider.ochre::-webkit-slider-thumb{background:var(--ochre)}
 .tbl tr:last-child td{border-bottom:0}
 .tbl tr.hl td{color:var(--cobalt);font-weight:650;background:var(--cobalt-soft)}
 .tbl tr.hl-ochre td{color:var(--ochre);font-weight:650;background:var(--ochre-soft)}
-.tbl.dense td,.tbl.dense th{padding:7px 8px;font-size:14px}
-
-/* Choice Rows */
-.choice-btn{
-  width:100%;text-align:left;padding:12px 15px;border-radius:3px;
-  border:1px solid var(--rule);background:var(--paper);
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  transition:all .16s;
-}
-.choice-btn:hover{border-color:var(--ink);background:var(--paper-alt)}
-.choice-btn.sel{border-color:var(--cobalt);background:var(--cobalt-soft);box-shadow:inset 3px 0 0 var(--cobalt)}
-.choice-btn.sel-ochre{border-color:var(--ochre);background:var(--ochre-soft);box-shadow:inset 3px 0 0 var(--ochre)}
-.choice-btn.sel-red{border-color:var(--crimson);background:var(--crimson-soft);box-shadow:inset 3px 0 0 var(--crimson)}
-.choice-key{
-  width:26px;height:26px;border-radius:2px;display:grid;place-items:center;flex-shrink:0;
-  font-family:var(--mono);font-size:12.5px;font-weight:700;
-  border:1px solid var(--rule-strong);color:var(--ink-2);
-}
-.choice-btn.sel .choice-key{background:var(--cobalt);color:#FFFFFF;border-color:var(--cobalt)}
-.choice-btn.sel-ochre .choice-key{background:var(--ochre);color:#FFFFFF;border-color:var(--ochre)}
-.choice-btn.sel-red .choice-key{background:var(--crimson);color:#FFFFFF;border-color:var(--crimson)}
-
-/* Architecture Module Breadcrumb */
-.arch-strip{
-  display:flex;align-items:center;gap:6px;flex-shrink:0;
-  padding:4px 8px;border:1px solid var(--rule);border-radius:3px;
-  background:var(--paper-alt);font-size:12px;font-family:var(--mono);
-}
-.arch-strip button{color:var(--ink-3);padding:4px 9px;border-radius:2px;transition:all .15s}
-.arch-strip button:hover{color:var(--ink)}
-.arch-strip button.now{color:#FFFFFF;background:var(--cobalt);font-weight:650}
-.arch-strip i{color:var(--ink-4);font-style:normal}
-
-/* Formula Box */
-.eq-box{
-  padding:9px 16px;border-radius:3px;
-  background:var(--paper);border:1px solid var(--rule-strong);
-  font-family:var(--serif);font-size:21px;color:var(--ink);
-  display:inline-flex;align-items:center;gap:5px;letter-spacing:.01em;
-}
-.eq-box sub,.eq-box sup{font-size:.64em;font-style:normal}
-.eq-box .op{font-style:normal;color:var(--ink-2);padding:0 2px}
-.eq-box .sym{font-style:italic;color:var(--cobalt);font-weight:600}
-
-/* Monochrome Hero & Finale (Jump Trading × SHEIN High-Fashion Editorial Cover) */
-.hero-wrap{position:relative;width:100%;height:100%}
-.hero-canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero-scrim{
-  position:absolute;inset:0;pointer-events:none;
-  background:
-    linear-gradient(94deg,rgba(9,10,13,.96) 0%,rgba(9,10,13,.88) 38%,rgba(9,10,13,.22) 68%,rgba(9,10,13,.10) 100%),
-    linear-gradient(0deg,rgba(9,10,13,.95) 0%,rgba(9,10,13,.15) 30%,transparent 65%);
-}
-.hero-content{position:absolute;left:68px;top:114px;width:780px;z-index:3}
-.hero-title{
-  font-size:122px;font-weight:750;letter-spacing:-.06em;line-height:.90;
-  margin:14px 0 20px;color:#FFFFFF;
-}
-.hero-zh{font-size:35px;font-weight:600;letter-spacing:-.025em;line-height:1.25;color:#FFFFFF}
-.hero-en{font-family:var(--mono);font-size:13px;color:rgba(255,255,255,.52);margin-top:10px;letter-spacing:.04em}
-.hero-pillars{display:flex;align-items:center;gap:24px;margin-top:28px}
-.hero-pillar{display:flex;align-items:baseline;gap:8px}
-.hero-pillar b{font-size:13.5px;letter-spacing:.08em;color:#5A8FFF;font-family:var(--mono);text-transform:uppercase}
-.hero-pillar span{font-size:14.5px;color:rgba(255,255,255,.82)}
-.hero-metrics{
-  position:absolute;left:68px;right:68px;bottom:52px;z-index:3;
-  display:grid;grid-template-columns:1.12fr 1.18fr 1.16fr 1.24fr;gap:30px;
-  padding-top:24px;border-top:1px solid rgba(255,255,255,.16);
-}
-.hm-val{font-size:56px;font-weight:680;letter-spacing:-.045em;line-height:1.02;color:#FFFFFF}
-.hm-val.accent{color:#5A8FFF}
-.hm-lbl{font-size:14.5px;color:rgba(255,255,255,.82);margin-top:7px}
-.hm-sub{font-size:12.5px;color:rgba(255,255,255,.46);margin-top:2px;font-family:var(--mono)}
-.hero-hud{position:absolute;top:88px;right:68px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-
 /* Modals (Clean Crisp White Studio Overlay) */
 .overlay{
   position:absolute;inset:0;z-index:40;
@@ -378,25 +147,6 @@ input[type=range].slider.ochre::-webkit-slider-thumb{background:var(--ochre)}
   background:#FFFFFF;border-top:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
 }
 
-/* Interactive Rows */
-.rsi-row{cursor:pointer;transition:background .14s}
-.rsi-row:hover td{background:var(--paper-alt)}
-.rsi-row.active td{background:var(--cobalt-soft);color:var(--ink)}
-.rsi-row.active td:first-child{color:var(--cobalt);font-weight:700}
-
-/* Subtle Architectural Motion */
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes dashFlow{to{stroke-dashoffset:-64}}
-@keyframes drawPath{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.in .s-head,.in .s-body,.in .hero-content,.in .hero-metrics{animation:slideUp .34s cubic-bezier(.22,1,.36,1) both}
-.in .s-body{animation-delay:.03s}
-.anim-flow{stroke-dasharray:5 11;animation:dashFlow 2.2s linear infinite}
-.anim-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drawPath .8s cubic-bezier(.2,.7,.2,1) forwards}
-body.paused *,body.skip-anim *{animation-play-state:paused!important}
-body.skip-anim .anim-draw{stroke-dashoffset:0!important;animation:none!important}
-body.skip-anim .in .s-head,body.skip-anim .in .s-body{animation:none!important;opacity:1!important;transform:none!important}
-
 /* Print / PDF */
 #paper{display:none}
 @page{size:1600px 900px;margin:0}
@@ -410,164 +160,6 @@ body.skip-anim .in .s-head,body.skip-anim .in .s-body{animation:none!important;o
   .only-live{display:none!important}
 }
 
-/* Projector sizing within the 1600 × 900 original stage */
-.s-head h2{font-size:39px;line-height:1.19;letter-spacing:-.024em}
-.s-head .sub{font-size:18px;max-width:1345px;line-height:1.4}
-.s-head{top:84px;padding-bottom:15px}
-.s-body{top:222px;bottom:52px}
-.kicker,.eyebrow{font-size:13px;letter-spacing:.10em}
-.cap{font-size:15px}
-.lead{font-size:24px;line-height:1.42}
-.desc{font-size:19px;line-height:1.62}
-.callout{font-size:19px;line-height:1.6;padding:8px 0 8px 19px}
-.frame{padding:27px 29px}
-.frame.compact{padding:20px 22px}
-.tbl{font-size:18px;font-variant-numeric:tabular-nums}
-.tbl th{font-size:15px;letter-spacing:.01em}
-.tbl td,.tbl th{padding:13px 12px}
-.tbl td:first-child{padding-left:8px}
-.tbl.dense td,.tbl.dense th{font-size:16px;padding:9px 10px}
-.frame strong{font-weight:670}
-.seg button,.action-btn{font-size:15px}
-.ink-title{font-size:29px;line-height:1.35;font-weight:650;letter-spacing:-.02em}
-.huge{font-size:73px;font-weight:680;letter-spacing:-.045em;line-height:1.1}
-.number{font-size:46px;line-height:1.12;font-weight:680;letter-spacing:-.035em}
-.metric{display:flex;flex-direction:column;gap:6px}
-.marked{font-weight:650;color:var(--cobalt)}
-.slice{display:grid;grid-template-columns:38px 1fr;align-items:baseline;gap:14px}
-.slice .ord{font:650 16px var(--mono);color:var(--cobalt)}
-.slice .desc{margin-top:5px}
-.eq-main{font:italic 34px/1.3 var(--serif);padding:19px 0}
-.strip3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.strip3>div+div{border-left:1px solid var(--rule);padding-left:30px}
-.prow{display:grid;grid-template-columns:162px 1fr 98px;align-items:center;gap:14px;font-size:18px}
-.prow .track{height:16px;background:var(--paper-tint)}
-.prow .track i{display:block;height:100%;background:var(--ink)}
-.prow strong{text-align:right;font:600 18px var(--mono)}
-.compare-line{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.compare-line>div+div{padding-left:27px;border-left:1px solid var(--rule)}
-.primary{font-weight:660;color:var(--cobalt)}
-.mini-note{font-size:16px;line-height:1.55;color:var(--ink-3)}
-.symbol{font:italic 28px var(--serif)}
-.head-stat{font-size:27px;font-weight:670;letter-spacing:-.02em}
-.axis{font-size:15px;fill:#626B79}
-.foot-link{padding:11px 16px;background:var(--cobalt-soft);font:600 15px var(--mono);color:var(--cobalt)}
-.small-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
-.small-grid article{min-width:0;display:flex;flex-direction:column;gap:15px;padding:20px 24px 18px;border-top:3px solid var(--ink);background:var(--paper-alt)}
-.small-grid article:nth-child(2){border-color:var(--cobalt)}
-.small-grid article>p{font-size:19px;line-height:1.65}
-.pipeline-step{display:grid;grid-template-columns:260px 1fr 300px;gap:34px;text-align:left;align-items:center;border-top:1px solid var(--rule-strong);padding:25px 6px}
-.pipeline-step:hover{background:var(--paper-alt)}
-.pipeline-step b{display:block;font-size:24px;line-height:1.45}
-.pipeline-step .mono{font-size:15px;color:var(--cobalt)}
-.pipeline-step .result{padding-left:28px;border-left:1px solid var(--rule);font-weight:600;font-size:21px}
-.overlay .proof-block p{font-size:18px;line-height:1.65}
-.overlay .proof-block h4{font-size:22px}
-.overlay{overscroll-behavior:contain}
-.outline-act{margin-bottom:10px}
-.outline-btn{padding:6px 10px;font-size:15px}
-.outline-act-h{padding:5px 0}
-.outline-grid{gap:42px}
-.vault-tabs{row-gap:6px}
-.vault-tabs button{font-size:14px}
-.hero-content{top:98px;width:840px}
-.hero-zh{font-size:37px;line-height:1.32}
-.hero-pillars{gap:16px}
-.hero-pillar span{font-size:17px}
-.hero-hud{top:42px}
-.hero-metrics{grid-template-columns:1.2fr 1.05fr 1fr 1.16fr;bottom:56px}
-.hm-lbl{font-size:17px}
-.hm-sub{font-size:14px;color:rgba(255,255,255,.66)}
-.hero-en{font-size:14px}
-.rsi-row{font-variant-numeric:tabular-nums}
-button[aria-pressed="true"]{font-weight:660}
-button:focus-visible{outline-offset:3px}
-.flow-node{border-top:2px solid var(--ink);padding-top:14px}
-.flow-node.focus{border-color:var(--cobalt);color:var(--cobalt)}
-@media (prefers-reduced-motion:reduce){.in *{animation:none!important;transition:none!important}.anim-draw{stroke-dashoffset:0!important}}
-@media print{
-  .anim-draw{stroke-dashoffset:0!important}
-  #paper .page{break-inside:avoid}
-  #paper .page.dark-cover{background:#090A0D!important}
-  #paper .seg button{opacity:1}
-  #paper .outline-btn{display:none}
-  #paper .act-rail button.active{font-weight:700}
-}
-
-
-
-.append-body{position:absolute;top:99px;left:68px;right:68px;bottom:32px}
-.append-body h2{font-size:35px;letter-spacing:-.02em;margin:5px 0 21px;line-height:1.33}
-.append-content{transform-origin:left top}
-.append-content .proof-block{background:#F6F8FC;padding:19px 24px;margin-bottom:18px}
-.append-content .proof-block p{font-size:19px;line-height:1.65}
-.append-content .proof-block h4{font-size:23px}
-.append-content .tbl.dense td,.append-content .tbl.dense th{font-size:17px;padding:10px 11px}
-#truck-slot{cursor:pointer}
-#truck-slot:focus-visible{outline:2px solid var(--cobalt)}
-.page .arch-strip button{font-size:14px}
-body.skip-anim .in *{animation:none!important}
-#live .page .sub{line-height:1.4}
-#live .s-head h2{overflow:visible}
-#live .s-head-main{max-width:100%}
-#live .overlay-head h2{font-size:27px}
-#live .anim-draw{transition:opacity .2s}
-#live .s-body .frame.white .seg button{white-space:nowrap}
-.vault-tabs{gap:7px}
-.vault-tabs button{padding:7px 11px}
-
-/* Keep every technical answer on one projector view. */
-.overlay:has(.vault-tabs){padding:32px 66px 18px}
-.overlay:has(.vault-tabs) .overlay-head{padding-bottom:12px;margin-bottom:16px}
-.overlay:has(.vault-tabs) .overlay-head h2{font-size:30px}
-.overlay:has(.vault-tabs) .vault-tabs{margin-bottom:14px}
-.overlay:has(.vault-tabs) .proof-block{padding:15px 20px;margin-bottom:12px}
-.overlay:has(.vault-tabs) .proof-block h4{font-size:20px;margin-bottom:7px}
-.overlay:has(.vault-tabs) .proof-block p{font-size:17px;line-height:1.52;margin-bottom:7px}
-.overlay:has(.vault-tabs) .eq-line{margin:7px 0;padding:7px 14px}
-.overlay:has(.vault-tabs) .tbl.dense td,.overlay:has(.vault-tabs) .tbl.dense th{padding:7px 10px}
-.overlay:has(.vault-tabs) .mini-note{font-size:15px}
-.append-content .proof-block{padding:14px 23px;margin-bottom:13px}
-.append-content .proof-block h4{margin-bottom:7px;font-size:21px}
-.append-content .proof-block p{font-size:18px;line-height:1.55;margin-bottom:6px}
-.append-content .proof-block .eq-line{margin:7px 0;padding:7px 14px}
-.append-content .tbl.dense td,.append-content .tbl.dense th{padding:7px 10px}
-.append-body{top:85px}
-.append-body h2{margin-bottom:14px}
-@media print{
- #paper .appendix:nth-child(27) .append-content,
- #paper .appendix:nth-child(30) .append-content,
- #paper .appendix:nth-child(32) .append-content{zoom:.95}
-}
-
-@keyframes arriving-lot{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-#live .later-fill{transform-box:fill-box;transform-origin:left;animation:arriving-lot .62s ease-out both}
-#live .adjusting .later-fill{animation:none}
-#live .mast .brand-sub{letter-spacing:0}
-body.paused .in .s-head,body.paused .in .s-body,body.paused .in .hero-content,body.paused .in .hero-metrics{animation:none!important}
-body.paused .anim-draw{animation:none!important;stroke-dashoffset:0!important}
-@media(prefers-reduced-motion:reduce){#live .later-fill{animation:none}}
-
-/* 主讲与答辩共用的固定导航 */
-#live .s-body:not(.full-bleed){bottom:79px}
-#live .hero-metrics{bottom:97px}
-#live .hero-content{top:87px}
-#live .hero-zh{max-width:860px;font-size:39px}
-#live .hero-en{font-size:18px;color:#c0c9d9;letter-spacing:.025em;font-family:var(--sans)}
-#live .hero-pillars{gap:24px}
-#live .hero-pillar span{font-size:18px}
-#truck-slot{cursor:default}
-#live article .mast{background:var(--paper);height:60px}
-#live article.dark-cover .mast{background:#090A0D}
-.mast .brand-mark{cursor:default}
-.mast .brand-sub{font-family:var(--sans);font-size:15px;letter-spacing:.03em}
-.act-track{display:flex;align-items:center;gap:24px;margin-left:auto}
-.act-track span{font-size:15px;line-height:59px;display:inline-block;color:#747c89;white-space:nowrap}
-.act-track span.active{color:var(--cobalt);font-weight:670;box-shadow:inset 0 -2.5px var(--cobalt)}
-.dark-cover .act-track span{color:#a4aaba}
-.dark-cover .act-track span.active{color:#fff;box-shadow:inset 0 -2.5px #6193ff}
-.mast .slide-idx{margin-left:40px}
-#live .mast .slide-idx{display:none}
 #ctrl.controls{display:flex;align-items:center;justify-content:space-between;left:0;right:0;bottom:0;gap:0;height:62px;border:0;border-top:1px solid #e4e8ef;border-radius:0;background:#fff;box-shadow:none;color:var(--ink);opacity:1;z-index:14;padding:0 68px}
 #progress{z-index:15;height:3px}
 #ctrl .rail-side{display:flex;align-items:center;gap:11px}
@@ -593,66 +185,219 @@ body.paused .anim-draw{animation:none!important;stroke-dashoffset:0!important}
 .dark-mode-ctrl #ctrl .numbering b{color:white}
 .dark-mode-ctrl #ctrl .back{background:#16233d;color:#acc6ff}
 .dark-mode-ctrl #ctrl .rail-spacer{background:#383d47}
-#modal .overlay-close{font:600 16px var(--sans);padding:12px 19px;color:var(--ink);border-color:#bfc6d1}
-#modal .overlay-close:hover{color:white;background:var(--ink)}
-#modal .outline-act-h{font-family:var(--sans);font-size:15px;font-weight:620;letter-spacing:.025em}
-#modal .outline-btn{font-size:16px;padding:6px 10px}
-#modal .outline-btn.now{color:var(--cobalt);background:#eef3ff}
-#modal .overlay-head .cap{font-size:16px}
-#modal .outline-btn .tm{font-size:14px;color:#676f7e}
-#modal .vault-tabs button{font-size:15px}
-#modal .vault-tabs{display:flex;gap:5px}
-#modal .vault-tabs button{padding:7px 10px}
-#live .s-head .eyebrow,#paper .s-head .eyebrow{font-family:var(--sans);font-size:14px;letter-spacing:.055em}
-#live .s-head{padding-bottom:13px}
-#live .s-head h2{line-height:1.16}
-#live .s-body .seg button{font-size:16px}
-#live .s-body .seg button[aria-pressed=true]{background:var(--cobalt);color:white}
-#live .seg button{transition:background .14s,color .14s}
-@media print{.act-track{gap:19px}.act-track span{font-size:14px}.page .mast .slide-idx{display:inline-block}.hero-en{font-size:17px;color:#c0c9d9;font-family:var(--sans)}}
-
-
-
-#modal.overlay{padding:32px 68px}
-#modal .outline-act{margin-bottom:8px}
-#modal .outline-btn{padding:6px 11px}
-#modal .overlay-head{margin-bottom:20px}
-#modal .outline-act-h{padding:4px 0}
-#live .hero-pillar b,#paper .hero-pillar b{font:600 17px/1.4 var(--sans);letter-spacing:0}
-#live .hero-pillar{gap:3px}
-#live .page:not(.in) .anim-draw{animation:none;stroke-dashoffset:0}
-#live .page:not(.in) .anim-rise{animation:none}
-#ctrl button:focus-visible,#modal button:focus-visible,#live [data-set]:focus-visible{outline:3px solid #6f96f3;outline-offset:2px}
-#ctrl .numbering,#ctrl .nav-next,#ctrl .nav-prev{font-variant-numeric:tabular-nums}
-#live #truck-slot{cursor:default}
-#live .s-head .sub,#paper .s-head .sub{max-width:1450px}
-#live .page .s-body .seg{flex-shrink:0}
-#live .seg button{white-space:nowrap}
-#live button,#ctrl button,#modal button,#live [data-set]{touch-action:manipulation}
-body #ctrl .nav-next:disabled{background:transparent}
-@media print{body #ctrl.controls{display:none!important}#paper .act-track span{line-height:60px}#paper .seg, #paper .seg button{cursor:default}}
-
-#modal.overlay:has(.vault-tabs){padding:28px 68px 12px}
-#modal.overlay:has(.vault-tabs) .overlay-head{margin-bottom:14px}
-#modal.overlay:has(.vault-tabs) .proof-block{padding:13px 20px;margin-bottom:11px}
-#modal.overlay.open{background:#fff}
-#modal .vault-tabs{flex-wrap:wrap}
-#live .act-track{gap:0}
-#live .act-track span{background:transparent;box-shadow:none;line-height:1.42;font-weight:500;color:#7c8390;font-size:14px}
-#live .act-track span.active{font-weight:650;color:var(--cobalt)}
-#live .dark-cover .act-track span{color:#99a0ae}
-#live .dark-cover .act-track span.active{color:#fff}
-#live .act-track span+span::before{content:"·";font-weight:400;padding:0 11px;color:#a0a7b2}
-#paper .act-track span.active{box-shadow:none}
-#live .act-track{pointer-events:none;user-select:none}
-#ctrl .nav-next{touch-action:manipulation}
-
-/* 导航始终即时可见，动画开关只影响演示内容。 */
-#modal.overlay.open,body.skip-anim #live *,body.paused #live .later-fill,#live .page:not(.in) .later-fill{animation:none!important}
-#modal.overlay.open{opacity:1!important;transform:none!important}
-#live .page.in .s-head,#live .page.in .s-body,#live .page.in .hero-content,#live .page.in .hero-metrics{animation-duration:.20s;animation-delay:0s}
-body.skip-anim #live *,body.paused #live *{transition-duration:0s!important}
-
+/* Presentation typography and space for the original control strip */
+:root{
+ --ink:#10192b;--ink-2:#34435a;--muted:#54647a;--blue:#094adb;--cobalt:#094adb;
+ --blue-light:#eaf1ff;--edge:#d2dce9;--slate:#253957;--amber:#99500a;--warm:#fff2df;
+ --sans:"Helvetica Neue","Arial","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ --mono:var(--sans);--serif:var(--sans);
+}
+body{font-family:var(--sans);background:#10121a}
+*{font-variant-numeric:tabular-nums}
+button{font-family:inherit}button,input,[data-set]{touch-action:manipulation}
+button:focus-visible,[data-set]:focus-visible{outline:4px solid #73a0fc;outline-offset:3px}
+.mast,.dark-cover .mast{height:74px;padding:0 82px;border:0;background:none;backdrop-filter:none}
+.brand-mark{font-size:21px;letter-spacing:.15em}
+.brand-mark svg{height:21px;width:28px}
+.brand-sub{font:500 19px var(--sans);letter-spacing:0;color:var(--muted)}
+.mast nav{display:flex;align-items:center;gap:39px;margin-left:auto}
+.mast nav button{font-size:19px;line-height:48px;font-weight:500;color:#657389}
+.mast nav button[aria-current],.mast nav button:hover{color:var(--blue);font-weight:700}
+.mast .slide-idx{color:var(--muted);font-size:19px;margin-left:36px}
+#live .slide-idx{display:none}
+#progress{position:absolute;bottom:0;left:0;right:0;background:var(--rule);height:4px;z-index:19}
+#progress i{background:var(--cobalt);display:block;height:100%;transition:width .2s ease}
+#ctrl.controls{position:absolute;left:0;right:0;bottom:0;padding:0 82px;height:62px}
+#ctrl.controls button{font-size:18px;color:#506078}
+#ctrl.controls .nav-next:not(:disabled){color:white}
+#ctrl .numbering{font-size:18px}
+#ctrl .rail-side{display:flex;align-items:center}
+.dark-mode-ctrl #ctrl.controls button{color:#ccd7e9}
+.controls button:focus-visible{outline:3px solid #5280ff;outline-offset:0}
+.dark-mode-ctrl #progress{background:#21304c}
+.dark-mode-ctrl #progress i{background:#6295ff}
+.sheet{position:absolute;inset:107px 88px 99px;display:flex;flex-direction:column}
+.sheet h2{font-size:56px;line-height:1.26;letter-spacing:-.03em;font-weight:720;color:var(--ink);text-wrap:balance}
+.sheet .context{font-size:27px;color:var(--muted);line-height:1.54;margin-top:15px;text-wrap:pretty}
+.sheet .context strong{font-weight:600;color:var(--ink)}
+.sheet .center{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:21px 0}
+.sheet .bottom{font-size:29px;line-height:1.5;color:var(--ink-2);font-weight:520;margin-bottom:8px}
+.sheet .bottom b{color:var(--blue);font-weight:680}
+.sheet .bottom small{margin-left:1.5em;color:var(--muted);font-size:22px}
+.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:88px}
+.pair>*{min-width:0}
+.pair.wide{grid-template-columns:1.45fr 1fr;gap:70px}
+.pair.wider{grid-template-columns:1.7fr 1fr;gap:68px}
+.pair.reverse{grid-template-columns:1fr 1.28fr;gap:66px}
+b,strong{font-weight:680}
+.key,.a{color:var(--blue)}.b{color:var(--amber)}.loss{color:#b33c22}
+.hint{font-size:22px;color:var(--muted);line-height:1.55}
+.lede{font-size:34px;font-weight:640;line-height:1.45;letter-spacing:-.017em}
+.detail{font-size:27px;line-height:1.62;color:var(--ink-2);text-wrap:pretty}
+.lede + .detail,.hint + .lede,.hint + .detail{margin-top:14px}
+.big{font-size:118px;font-weight:710;line-height:1.15;letter-spacing:-.055em;margin:10px 0 17px;white-space:nowrap}
+.big span{font-size:.43em;margin-left:16px;letter-spacing:0}
+.big.tight{font-size:98px}
+.spacer{height:35px}
+.narrow{max-width:628px}
+.item{padding:25px 0 27px;display:grid;grid-template-columns:310px 1fr;align-items:baseline;gap:42px}
+.item+.item,.line+.line{border-top:1.5px solid var(--edge)}
+.item h3,.line h3{font-size:33px;line-height:1.35;margin:0;letter-spacing:-.02em}
+.item p,.line p{font-size:27px;line-height:1.56;color:var(--ink-2)}
+.item h3 small{display:block;color:var(--muted);font-size:20px;font-weight:500;margin-top:7px}
+.line{padding:25px 0}
+.line h3+p{margin-top:10px}
+.strong-line{font-size:42px;line-height:1.44;letter-spacing:-.014em;font-weight:660}
+.choices{display:flex;gap:27px;align-items:center;font-size:21px;line-height:1.55}
+.choices button{color:var(--muted);border-bottom:2px solid transparent;padding:3px 2px 7px}
+.choices button:hover{color:var(--blue)}
+.choices button.active{color:var(--blue);border-color:var(--blue);font-weight:660}
+.choices button[aria-pressed=false]:hover{border-color:#a9c3ff}
+#live .page.in .sheet{animation:paper-in .20s ease-out}
+@keyframes paper-in{from{opacity:.6;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+body.skip-anim *,body.paused *{transition:none!important;animation:none!important}
+/* Reuse the actual network motif without the old bank of metrics. */
+.cover-map{position:absolute;inset:0;height:900px;width:1600px;pointer-events:none}
+.cover-copy{position:absolute;top:105px;bottom:112px;left:91px;width:785px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.cover-copy .meta{font-size:22px;color:#a3bfff;font-weight:600;letter-spacing:.03em}
+.cover-copy h1{font-size:136px;line-height:1;letter-spacing:-.055em;margin:48px 0 23px}
+.cover-copy .hero-desc{font-size:39px;line-height:1.35;letter-spacing:0;font-weight:620}
+.cover-copy .subhead{font-size:27px;line-height:1.65;color:#cad6e9;margin-top:16px}
+.cover-copy .team{font-size:24px;font-weight:570;line-height:1.68;margin-top:84px;color:#fff}
+.cover-copy .team small{font-size:21px;font-weight:450;color:#b3bdd2}
+.cover-copy.close-copy h2{font-size:63px;line-height:1.34;letter-spacing:-.03em;margin:30px 0 25px}
+.cover-copy.close-copy h2 em{font-style:normal;color:#87afff}
+.cover-copy.close-copy .team{margin-top:75px}
+.cover-copy.close-copy .subhead{font-size:29px;line-height:1.75;margin:0}
+.dark-cover .mast .brand-sub{color:#bac2d3}
+.map-note{position:absolute;right:85px;bottom:97px;color:#9ba7ba;font-size:18px}
+.route-view .choices{justify-content:center;margin-top:-2px}
+.route-view svg{width:100%;height:372px}
+.route-view{align-self:center}
+.case-twin{grid-template-columns:1.65fr 1fr;gap:48px}
+.case-twin svg{width:100%;display:block}
+.caption{margin:20px 20px 0;font-size:25px;line-height:1.55;color:var(--ink-2)}
+.place{font-size:26px;color:var(--muted);margin-bottom:10px}
+.place + .big{margin-bottom:22px}
+.short{max-width:575px}
+#compare .trucks{display:grid;gap:22px;margin-top:10px}
+.loadrow{display:grid;grid-template-columns:334px 1fr 328px;gap:45px;align-items:center}
+.loadrow h3{font-size:30px;line-height:1.45;margin:0 0 6px}
+.loadrow p{font-size:24px;color:var(--muted)}
+.loadrow svg{width:100%}
+.loadtail{font-size:31px;font-weight:680;line-height:1.3}
+.loadtail small{font-size:22px;color:var(--muted);font-weight:500;display:block;margin-top:12px}
+.call-table{width:100%;border-collapse:collapse}
+.call-table th,.call-table td{text-align:left;vertical-align:middle}
+.call-table th{font-size:22px;line-height:1.4;padding:13px 14px 20px 0;color:var(--muted);font-weight:500}
+.call-table td{font-size:31px;line-height:1.45;padding:32px 14px 32px 0;border-top:1px solid var(--edge)}
+.call-table tr:first-child td{border-top:2px solid var(--slate)}
+.call-table td:last-child,.call-table th:last-child{text-align:right;padding-right:0}
+.call-table td b{font-size:34px}
+.call-table tfoot td{color:var(--blue)}
+.call-table .num{text-align:right}
+#space .call-table td{font-size:32px;padding-top:42px;padding-bottom:42px}
+#space .call-table td b{font-size:35px}
+.ledger{grid-template-columns:1.42fr 1fr;gap:97px}
+.ledger .call-table td{padding:23px 0;font-size:29px}
+.ledger .call-table td:nth-child(2){font-size:34px}
+.ledger .call-table .sum td{border-top:2px solid var(--ink);font-weight:680;color:var(--blue)}
+.ledger .call-table .sum td:nth-child(2){font-size:46px}
+#match .choices{margin:17px 0 0;justify-content:center}
+#match svg{display:block;width:100%;margin:10px 0}
+#match .eq{font-size:34px;font-weight:660;text-align:center;margin-top:4px}
+#match .big{font-size:86px}
+#replay .item{grid-template-columns:295px 1fr}
+#replay .item p,#rsi .item p{font-size:27px}
+.bars{padding-right:33px}
+.barhead{display:flex;align-items:baseline;justify-content:space-between;font-size:30px}
+.barhead span{font-size:34px;font-weight:650;letter-spacing:-.018em}
+.bartrack{width:100%;background:#e6edf7;height:34px;margin:16px 0 38px}
+.bartrack i{display:block;height:100%;background:var(--blue)}
+.split-share{margin:18px 0 20px;width:88%;height:26px}
+#trial .small-caption{font-size:20px}
+#trial .detail{font-size:27px}
+#fees .big{font-size:126px}
+#score .curve-note{font-size:22px;color:var(--muted);margin-top:5px}
+#score .point-note{font-size:24px;line-height:1.4;color:var(--ink-2);text-align:center}
+#score .point-note b{color:var(--blue)}
+#score .big{font-size:92px}
+#score svg{width:100%;display:block}
+#score svg [role=button]{cursor:pointer}
+#score svg [role=button]:hover circle{stroke-width:5px;stroke:#98baff}
+#score .side .line{padding:17px 0}
+#score .line h3{font-size:30px}
+#score .line p{font-size:25px}
+#bound .pair{gap:100px}
+#bound .big{font-size:91px;margin:9px 0 18px}
+#bound .tag{font-size:27px;font-weight:600;color:var(--ink-2)}
+#bound .detail{max-width:640px}
+#paradox .pair,#lag .pair{gap:106px}
+#paradox .pair>div:nth-child(2),#lag .pair>div:nth-child(2){padding-left:73px;border-left:1px solid var(--edge)}
+#paradox .big,#lag .big{font-size:92px;line-height:1.35;margin:18px 0}
+#lag .big{font-size:80px}
+#rsi .item{grid-template-columns:340px 1fr}
+#field .big,#trial .big{font-size:103px}
+#trial .small-caption{font-size:24px;line-height:1.62;color:var(--muted)}
+#trial .line h3{font-size:32px}
+/* Original reference tables, adapted for a single projector view */
+#modal.overlay{padding:34px 72px 18px;background:white;overscroll-behavior:contain}
+#modal .overlay-head{padding-bottom:14px;margin-bottom:19px;align-items:center}
+#modal .cap{font-size:18px;color:var(--muted)}
+#modal .overlay-close{font-size:19px;padding:13px 23px}
+#modal .outline-act{margin-bottom:18px}
+#modal .outline-btn{font-size:20px;padding:7px 12px}
+#modal .outline-act-h{font-size:19px;letter-spacing:.02em;font-weight:630;color:var(--blue)}
+#modal .outline-btn .num,#modal .outline-btn .tm{font-size:17px;color:var(--muted)}
+#modal .outline-btn.now{color:var(--blue);background:#eaf2ff}
+#modal .vault-tabs{display:flex;gap:6px;margin-bottom:17px}
+#modal .vault-tabs button{font-size:16px;padding:6px 11px;line-height:1.35}
+#modal:has(.vault-tabs){padding:24px 67px 14px}
+#modal:has(.vault-tabs) .overlay-head{margin-bottom:14px}
+#modal:has(.vault-tabs) .overlay-head h2{font-size:28px}
+.proof-block{padding:15px 22px;margin-bottom:13px;background:#f6f8fc}
+.proof-block h4{font-size:21px;line-height:1.36;margin-bottom:9px}
+.proof-block p{font-size:19px;line-height:1.6;margin-bottom:8px}
+.proof-block .eq-line{font-size:19px;line-height:1.45;padding:7px 14px;margin:8px 0}
+.proof-block .mini-note{font-size:16.5px;line-height:1.5;color:#4a586e}
+.tbl{font-size:19px}
+.tbl th,.tbl td,.tbl.dense th,.tbl.dense td{font-size:18px;letter-spacing:0;line-height:1.37;padding:7px 10px}
+.tbl th{color:var(--muted);font-size:16.5px!important}
+#modal .proof-block{padding:13px 20px 12px;margin-bottom:10px}
+#modal .proof-block p{margin-bottom:5px}
+#modal .proof-block :last-child{margin-bottom:0}
+#modal .tbl.dense td,#modal .tbl.dense th{padding-top:6px;padding-bottom:6px}
+#modal .vault-tabs{width:100%;display:grid;gap:4px;grid-template-columns:repeat(9,1fr)}
+#modal .vault-tabs button{font-size:17px;padding:5px}
+#modal:has(.vault-tabs) .overlay-head{padding-bottom:10px;margin-bottom:11px}
+#modal .proof-block h4{margin-bottom:6px}
+#modal .vault-tabs button:last-child{grid-column:span 2}
+#modal .proof-block .eq-line{margin:5px 0}
+#modal .mini-note{line-height:1.45}
+#modal.overlay{scrollbar-gutter:stable}
+#modal .outline-btn{line-height:1.41}
+#modal .overlay-head .cap{font-size:18px}
+#ctrl.controls button{cursor:pointer}
+#ctrl.controls button:disabled{opacity:.46;cursor:default}
+#ctrl .rail-side #ref-label{font-size:17px;font-weight:500;padding-left:5px}
+#ctrl .rail-side .ref-trigger{color:var(--blue)}
+.dark-mode-ctrl #ctrl .rail-side .ref-trigger{color:#abc3ff}
+.tbl td:first-child,.tbl th:first-child{text-align:left;padding-left:2px}
+.tbl td:last-child,.tbl th:last-child{padding-right:2px}
+.append-body{position:absolute;top:100px;left:80px;right:80px;bottom:28px}
+.append-body .eyebrow{display:none}
+.append-body h2{font-size:38px;line-height:1.3;margin:4px 0 26px}
+.append-content{transform-origin:left top}
+@media print{
+ #ctrl,#progress,#modal,.only-live{display:none!important}
+ #paper .page{break-inside:avoid}
+ #paper .sheet{top:130px;bottom:85px}
+ #paper .page.dark-cover{background:#090a0d!important}
+ #paper .mast nav{display:none}
+ #paper .map-note{bottom:60px}
+ #paper .dark-cover .slide-idx{color:#bac6dc}
+}
 
 </style>
 </head>
@@ -719,13 +464,8 @@ const pct = (n,d=2) => f(n,d)+'%';
 const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
 const el = id => document.getElementById(id);
 
-const ACTS=[['结果','全月结果'],['问题','在线拼车'],['洞察','车次边界'],['方法','预测与调度'],['边界','最优性分析'],['业务','运营条件'],['探索','决策学习'],['协作','人机协作'],['结论','总结']].map(([name,full],i)=>({id:i+1,code:'0'+(i+1),name,full}));
-const defaultState=()=>({
-  heroMode:'hold',resultWait:60,caseLoad:390,stepX:750,horizonIdx:0,valBar:0,
-  optMode:'joint',boundWait:0,roadView:'traffic',stressId:'h5',fee:78.2,
-  pwStep:4,pwFrozen:0,rsiSel:1,vaultTab:0, proofSel:1,
-  arrival:105, qWait:60,  taskRoute:'via', followPhase:2
-});
+const ACTS=['一辆车怎么装','HOLD 怎么选','全月能省多少','改进实验','现场试点'].map((name,i)=>({id:i+1,name,full:name}));
+const defaultState=()=>({resultWait:80,taskRoute:'via',optMode:'joint',vaultTab:0});
 let S=defaultState();
 let pos=0,modalType='',paused=false,skipAnim=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches||false,activeRAF=null,printing=false,lastFocus=null;
 function stopRAF(){if(activeRAF){cancelAnimationFrame(activeRAF);activeRAF=null;}}
@@ -801,8 +541,8 @@ function startHeroCanvas(canvas, mode, focusTruck=false){
 
     const isHold = mode === 'hold';
     for(const p of pairs){
-      const dim = focusTruck && !p.hero;
-      const aS = dim ? 0.12 : 1;
+      const dim = !p.hero;
+      const aS = dim ? 0.32 : 1;
       const cAD = ctrlPt(p.a,p.d,0.12), cBD = ctrlPt(p.b,p.d,-0.10), cAB = ctrlPt(p.a,p.b,0.16);
 
       if(!isHold){
@@ -826,7 +566,7 @@ function startHeroCanvas(canvas, mode, focusTruck=false){
 
         // Crisp Electric Cobalt merged arc
         ctx.strokeStyle = `rgba(41,104,255,${(p.hero?0.95:0.46)*aS})`;
-        ctx.lineWidth = p.hero ? 2.6 : 1.4;
+        ctx.lineWidth = p.hero ? 4.5 : 1.4;
         ctx.beginPath();
         ctx.moveTo(p.a.x,p.a.y); ctx.quadraticCurveTo(cAB.x,cAB.y,p.b.x,p.b.y);
         ctx.quadraticCurveTo(cBD.x,cBD.y,p.d.x,p.d.y);
@@ -848,8 +588,8 @@ function startHeroCanvas(canvas, mode, focusTruck=false){
     // Minimalist geometric nodes
     for(const n of nodes){
       const isH = n.id==='24'||n.id==='25'||n.id==='67';
-      const dim = focusTruck && !isH;
-      ctx.globalAlpha = dim ? 0.14 : 1;
+      const dim = !isH;
+      ctx.globalAlpha = dim ? 0.52 : 1;
       if(isH){
         ctx.strokeStyle = n.id==='67' ? '#FFFFFF' : '#3B76FF';
         ctx.lineWidth = 1.6;
@@ -861,16 +601,16 @@ function startHeroCanvas(canvas, mode, focusTruck=false){
     }
 
     const callouts = [
-      {n:nodes[5], t:'园区 24', sub: focusTruck?'首发 390 箱 · 留 152':(isHold?'首发站':'独立发车'), dx:-18, dy:30, align:'right', col:'#5A8FFF'},
-      {n:nodes[4], t:'园区 25', sub: focusTruck?'途中 +105 · 接 330':(isHold?'沿途接货':'独立发车'), dx:18, dy:30, align:'left', col:'#5A8FFF'},
-      {n:nodes[0], t:'园区 67', sub: focusTruck?'720/720 满载 · 0 超时':'共同目的园', dx:-18, dy:-22, align:'right', col:'#FFFFFF'}
+      {n:nodes[5], t:'首站 A', sub: focusTruck?'留下 152 箱':'园区 24', dx:24, dy:36, align:'left', col:'#80AAFF'},
+      {n:nodes[4], t:'接货站 B', sub: focusTruck?'接走 330 箱':'园区 25', dx:24, dy:34, align:'left', col:'#FFBF68'},
+      {n:nodes[0], t:'目的地', sub: focusTruck?'满载送达':'园区 67', dx:-23, dy:-44, align:'right', col:'#FFFFFF'}
     ];
     for(const c of callouts){
       ctx.textAlign = c.align;
-      ctx.font = '600 13px "SF Mono",monospace'; ctx.fillStyle = c.col;
+      ctx.font = '650 24px "Microsoft YaHei",sans-serif'; ctx.fillStyle = c.col;
       ctx.fillText(c.t, c.n.x+c.dx, c.n.y+c.dy);
-      ctx.font = '500 13.5px "PingFang SC",sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.88)';
-      ctx.fillText(c.sub, c.n.x+c.dx, c.n.y+c.dy+18);
+      ctx.font = '500 22px "Microsoft YaHei",sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      ctx.fillText(c.sub, c.n.x+c.dx, c.n.y+c.dy+33);
     }
 
     if(!printing && !paused && !skipAnim) activeRAF = requestAnimationFrame(draw);
@@ -878,754 +618,257 @@ function startHeroCanvas(canvas, mode, focusTruck=false){
   draw(performance.now());
 }
 
-// Publication-Grade Light Canvas for Parallel Worlds (Slide 16)
-function startParallelCanvas(canvas, stepIdx, frozen){
-  if(!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const W = 740, H = 414;
-  canvas.width = W; canvas.height = H;
-  const info = DATA.pwSteps[stepIdx];
-  const divCount = frozen ? Math.min(1, info.mkts) : info.mkts;
-
-  const pts = [{x:0,y:0}];
-  for(let i=0;i<6;i++){ const a=-Math.PI/2+i*Math.PI*2/6; pts.push({x:Math.cos(a)*50, y:Math.sin(a)*46}); }
-  for(let i=0;i<12;i++){ const a=-Math.PI/2+(i+0.5)*Math.PI*2/12; pts.push({x:Math.cos(a)*102, y:Math.sin(a)*90}); }
-  const links = [];
-  for(let i=1;i<7;i++) links.push([0,i]);
-  for(let i=7;i<19;i++) links.push([1+Math.floor((i-7)/2), i]);
-  for(let i=1;i<7;i++) links.push([i, i===6?1:i+1]);
-
-  const t0 = performance.now();
-  function draw(now){
-    const t = (paused || skipAnim || printing) ? 2.4 : (now - t0)/1000;
-    ctx.clearRect(0,0,W,H);
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0,0,W,H);
-
-    // Center divider
-    ctx.strokeStyle = '#D8DDE6'; ctx.setLineDash([4,5]); ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(W/2,34); ctx.lineTo(W/2,262); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#6F7785'; ctx.font = '600 11.5px "SF Mono",monospace'; ctx.textAlign = 'center';
-    ctx.fillText('同库存分叉', W/2, 22);
-
-    const panels = [
-      {cx:178, cy:156, title:'原调度方案', tag:'原匹配', col:'#0A0B0E', isB:false},
-      {cx:562, cy:156, title:'仅改派一次', tag:frozen?'共用原估价':'各自更新估价', col:info.delta<0&&!frozen?'#D92D20':'#0047FF', isB:true}
-    ];
-    for(const p of panels){
-      ctx.textAlign = 'center';
-      ctx.font = '700 14.5px "PingFang SC",sans-serif'; ctx.fillStyle = '#0A0B0E'; ctx.fillText(p.title, p.cx, 24);
-      ctx.font = '600 11.5px "SF Mono","PingFang SC",sans-serif'; ctx.fillStyle = p.isB?p.col:'#6F7785'; ctx.fillText(p.tag, p.cx, 42);
-
-      ctx.strokeStyle = '#EBEEF3'; ctx.lineWidth = 1;
-      for(const r of [48,96]){ ctx.beginPath(); ctx.ellipse(p.cx,p.cy,r*1.06,r*0.92,0,0,Math.PI*2); ctx.stroke(); }
-
-      for(const [u,v] of links){
-        const a=pts[u], b=pts[v], div = p.isB && u<divCount && v<divCount;
-        ctx.strokeStyle = div ? (info.delta<0&&!frozen?'rgba(217,45,32,0.58)':'rgba(0,71,255,0.52)') : '#DCE1EA';
-        ctx.lineWidth = div ? 1.8 : 1;
-        ctx.beginPath(); ctx.moveTo(p.cx+a.x,p.cy+a.y); ctx.lineTo(p.cx+b.x,p.cy+b.y); ctx.stroke();
-      }
-      for(let i=0;i<19;i++){
-        const x=p.cx+pts[i].x, y=p.cy+pts[i].y, div=p.isB && i<divCount;
-        const pulse = 0.5+0.5*Math.sin(t*3-i*0.4);
-        if(div){
-          const dc = info.delta<0&&!frozen ? '#D92D20' : '#0047FF';
-          ctx.fillStyle = dc; ctx.globalAlpha = 0.12+pulse*0.14;
-          ctx.beginPath(); ctx.arc(x,y,12,0,Math.PI*2); ctx.fill();
-          ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2); ctx.fill();
-        } else {
-          ctx.fillStyle = i===0 ? '#0A0B0E' : '#B4BCC9';
-          ctx.beginPath(); ctx.arc(x,y,i===0?4.8:3.5,0,Math.PI*2); ctx.fill();
-        }
-      }
-      ctx.font = '600 12px "SF Mono","PingFang SC",sans-serif';
-      ctx.fillStyle = p.isB ? (divCount>1?'#D92D20':'#0047FF') : '#6F7785';
-      ctx.fillText(p.isB ? `费用不同的市场  ${divCount} / 19` : '原方案 · 19 个市场', p.cx, 266);
-    }
-
-    // Bottom Publication Sparkline
-    ctx.strokeStyle = '#E3E6EC'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(20,278); ctx.lineTo(W-20,278); ctx.stroke();
-
-    const gy0 = 294, gy1 = 390, gx0 = 60, gx1 = W - 45;
-    const mapX = i => gx0 + (i/4)*(gx1-gx0);
-    const mapY = val => gy0 + ((320 - val)/(320 - (-1320)))*(gy1-gy0);
-    const yZero = mapY(0);
-
-    ctx.strokeStyle = '#C8CDD8'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(gx0,yZero); ctx.lineTo(gx1,yZero); ctx.stroke();
-    ctx.fillStyle = '#6F7785'; ctx.font = '500 11px "SF Mono",monospace'; ctx.textAlign = 'right';
-    ctx.fillText('0', gx0-8, yZero+4);
-    ctx.fillText('+259', gx0-8, mapY(259)+4);
-    ctx.fillText('−1215', gx0-8, mapY(-1215)+4);
-
-    // Frozen reference (dashed cobalt)
-    ctx.save(); ctx.setLineDash([5,4]); ctx.strokeStyle = '#0047FF'; ctx.lineWidth = 2;
-    ctx.beginPath();
-    for(let i=0;i<=stepIdx;i++){
-      const x=mapX(i), y=mapY(DATA.pwSteps[i].frozen);
-      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-    }
-    ctx.stroke(); ctx.restore();
-
-    // Online trajectory (solid obsidian/crimson)
-    if(!frozen){
-      ctx.strokeStyle = info.delta<0 ? '#D92D20' : '#0A0B0E'; ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      for(let i=0;i<=stepIdx;i++){
-        const x=mapX(i), y=mapY(DATA.pwSteps[i].delta);
-        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-      }
-      ctx.stroke();
-    }
-
-    for(let i=0;i<5;i++){
-      const x=mapX(i);
-      ctx.textAlign = 'center'; ctx.font = '600 11px "SF Mono","PingFang SC",sans-serif';
-      ctx.fillStyle = i===stepIdx ? '#0A0B0E' : '#8A92A0';
-      ctx.fillText(DATA.pwSteps[i].label, x, H-5);
-      if(i<=stepIdx){
-        const val = frozen ? DATA.pwSteps[i].frozen : DATA.pwSteps[i].delta;
-        const y = mapY(val);
-        ctx.fillStyle = frozen ? '#0047FF' : (val<0?'#D92D20':'#0A0B0E');
-        ctx.beginPath(); ctx.arc(x,y,i===stepIdx?5:3.5,0,Math.PI*2); ctx.fill();
-      }
-    }
-
-    if(!printing && !paused && !skipAnim) activeRAF = requestAnimationFrame(draw);
-  }
-  draw(performance.now());
+const SCENES=[];
+function scene(key,act,title,render,mount=null,dark=false){
+ SCENES.push({key,act,title,render,mount,dark});
 }
+const seg=(field,items,cl='cobalt-btn')=>`<div class="seg">${items.map(([v,t])=>`<button data-set="${field}" data-val="${v}" aria-pressed="${S[field]===v}" class="${S[field]===v?'active '+cl:''}">${t}</button>`).join('')}</div>`;
+const table=(headers,rows,hi=-1,cls='')=>`<table class="tbl ${cls}"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((line,i)=>`<tr class="${i===hi?'hl':''}">${line.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const fmtW=(r)=>r.w+' 分钟';
 
-/* ==================== 4. ARCHITECTURAL SVG GENERATORS ==================== */
-
-// Dieter Rams / Braun Precision Technical Cutaway for 390-Box Case
-function renderCaseVisual(qA){
-  const cap=720, stockA=542, stockB0=225, arrB=105;
-  const remSpace = cap - qA, availB = stockB0 + arrB;
-  const pickedB = Math.min(remSpace, availB);
-  const leftB = Math.max(0, availB - pickedB), leftA = stockA - qA;
-  const emptySpace = cap - qA - pickedB;
-  const util = ((qA + pickedB)/cap)*100;
-  const perfect = (qA === 390);
-
-  const bx=24, by=28, bw=540, bh=112;
-  const wA = (qA/cap)*bw, wB = (pickedB/cap)*bw, wE = Math.max(0, bw-wA-wB);
-
-  return `
-  <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;padding:11px 14px;background:#FFFFFF;border:1px solid var(--rule);border-radius:3px;margin-bottom:10px">
-    <div>
-      <div class="mono cap" style="font-size:11px;color:var(--cobalt)">13:04 · 园区 24（首发）</div>
-      <div style="font-size:15px;font-weight:650">装 <span class="c-cobalt mono">${qA}</span> / 542 · 留 <span class="c-ochre mono">${leftA}</span></div>
-    </div>
-    <span class="mono cap">── 29′ (+105) ──▶</span>
-    <div>
-      <div class="mono cap" style="font-size:11px;color:${leftB>0?'var(--crimson)':'var(--emerald)'}">13:33 · 园区 25（接货）</div>
-      <div style="font-size:15px;font-weight:650">接 <span class="c-ink mono">${pickedB}</span> / 330 · 滞留 <span class="${leftB>0?'c-red':'c-emerald'} mono">${leftB}</span></div>
-    </div>
-    <span class="mono cap">──▶</span>
-    <div style="text-align:right">
-      <div class="mono cap" style="font-size:11px">目的 · 园区 67</div>
-      <div style="font-size:15px;font-weight:700;color:${perfect?'var(--cobalt)':leftB>0?'var(--crimson)':'var(--ochre)'}">实载 ${qA+pickedB}/720 (${f(util,1)}%)</div>
-    </div>
-  </div>
-  <svg viewBox="0 0 740 198" width="100%" height="auto" aria-label="720箱车厢技术剖面">
-    <defs>
-      <pattern id="hatchL" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-        <line x1="0" y1="0" x2="0" y2="10" stroke="#D3D8E2" stroke-width="2"/>
-      </pattern>
-    </defs>
-    <!-- Ground rule -->
+// One forward key per page. Every optional comparison has a complete initial view.
+const choices=(field,items)=>seg(field,items).replace('class="seg"','class="choices only-live"')
+const pair=(a,b,style='')=>`<div class="pair ${style}"><div>${a}</div><div>${b}</div></div>`
+const line=(h,p)=>`<div class="line"><h3>${h}</h3><p>${p}</p></div>`
+const item=(h,p,note='')=>`<div class="item"><h3>${h}${note?`<small>${note}</small>`:''}</h3><p>${p}</p></div>`
+const facts=(k,act,title,context,content,conclusion)=>scene(k,act,title.replace(/<[^>]*>/g,''),()=>`<section class="sheet" id="${k}"><h2>${title}</h2>
+  <p class="context">${context}</p>
+  <div class="center">${content()}</div>
+  <p class="bottom">${conclusion}</p></section>`)
+function plainTable(head,rows){
+ return `<table class="call-table"><thead><tr>${head.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead>
+ <tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+}
+function truck(qA,loaded=false){
+ const cap=720,bx=24,by=28,bw=540,bh=112,wA=bw*qA/cap
+ return `<svg viewBox="4 13 730 178" width="100%" role="img" aria-label="A 装 ${qA} 箱，${loaded?'B 装':'留出'} ${720-qA} ${loaded?'箱':'个空位'}">
+     <!-- Ground rule -->
     <line x1="12" y1="176" x2="720" y2="176" stroke="#C8CDD8" stroke-width="1.5"/>
     <!-- Chassis -->
     <rect x="20" y="144" width="656" height="10" rx="1" fill="#181B22"/>
     <!-- Trailer outer frame -->
     <rect x="${bx-3}" y="${by-3}" width="${bw+6}" height="${bh+6}" rx="2" fill="#FFFFFF" stroke="#0A0B0E" stroke-width="2"/>
-    <!-- A load (Cobalt) -->
-    <rect x="${bx}" y="${by}" width="${wA}" height="${bh}" fill="#0047FF"/>
-    <!-- B load (Obsidian charcoal) -->
-    ${wB>0 ? `<rect x="${bx+wA+1}" y="${by}" width="${Math.max(0,wB-1)}" height="${bh}" fill="#14171F"/>` : ''}
-    ${pickedB>225?`<rect class="later-fill" x="${bx+wA+225*bw/720}" y="${by}" width="${(pickedB-225)*bw/720}" height="${bh}" fill="#AA6209"/>`:''}
-    <!-- Empty space (Architectural hatch) -->
-    ${wE>2 ? `<rect x="${bx+wA+wB+1}" y="${by}" width="${Math.max(0,wE-1)}" height="${bh}" fill="url(#hatchL)"/>` : ''}
-    <!-- Subtle cargo grid lines -->
-    ${Array.from({length:17},(_,i)=>`<line x1="${bx+(i+1)*(bw/18)}" y1="${by}" x2="${bx+(i+1)*(bw/18)}" y2="${by+bh}" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>`).join('')}
-    ${wA>90 ? `<text x="${bx+wA/2}" y="${by+52}" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="700">${qA} 箱</text><text x="${bx+wA/2}" y="${by+74}" text-anchor="middle" fill="rgba(255,255,255,0.82)" font-size="12.5" font-weight="500">园区 24 首发</text>` : ''}
-    ${wB>86 ? `<text x="${bx+wA+wB/2}" y="${by+52}" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="700">${pickedB} 箱</text><text x="${bx+wA+wB/2}" y="${by+74}" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="12.5" font-weight="500">园区 25 实接</text>` : ''}
-    ${wE>72 ? `<text x="${bx+wA+wB+wE/2}" y="${by+62}" text-anchor="middle" fill="#525866" font-size="14" font-weight="600">余位 ${emptySpace}</text>` : ''}
+<rect x="24" y="28" width="${wA}" height="112" fill="#104ee0"/>
+    <rect x="${24+wA+1}" y="28" width="${bw-wA-1}" height="112" fill="${loaded?'#a5530b':'#f3f6fb'}"/>
+    <g text-anchor="middle" font-size="19" font-weight="560">
+      <text x="${24+wA/2}" y="70" fill="white">首站 A</text>
+      <text x="${24+wA/2}" y="111" font-size="31" font-weight="700" fill="white">${qA} 箱</text>
+      <text x="${24+(wA+bw)/2}" y="70" fill="${loaded?'white':'#495a72'}">${loaded?'接货站 B':'剩余空位'}</text>
+      <text x="${24+(wA+bw)/2}" y="111" font-size="30" font-weight="700" fill="${loaded?'white':'#263852'}">${cap-qA} ${loaded?'箱':'个'}</text>
+    </g>
+
     <!-- Minimalist Technical Tractor Cab -->
     <path d="M582 143 V50 Q582 42 590 42 H638 Q646 42 652 50 L686 98 V143 Z" fill="#FFFFFF" stroke="#0A0B0E" stroke-width="2"/>
     <path d="M612 54 H640 L668 94 H612 Z" fill="#E8ECF4" stroke="#0A0B0E" stroke-width="1.2"/>
     <rect x="672" y="114" width="13" height="7" fill="#0047FF"/>
     <!-- Wheels -->
     ${[84,142,516,634].map(cx=>`<circle cx="${cx}" cy="158" r="18" fill="#0A0B0E"/><circle cx="${cx}" cy="158" r="8" fill="#FFFFFF"/><circle cx="${cx}" cy="158" r="3" fill="#0A0B0E"/>`).join('')}
-    <!-- Top technical scale -->
-    <text x="${bx}" y="15" fill="#6F7785" font-size="11.5" font-family="var(--mono)" font-weight="600">车辆容量 720 箱</text>
-    <text x="${bx+bw}" y="15" text-anchor="end" fill="${perfect?'#0047FF':'#3C424E'}" font-size="12" font-weight="650" font-family="var(--mono)">${perfect?'390 + 225 + 105 = 720（满载且清空园区 25）':'预留空位 R = '+remSpace+' 箱'}</text>
-  </svg>`;
+
+ </svg>`
 }
-
-// Publication-Grade Discrete Cost Staircase (Slide 04)
-function renderStaircaseSVG(X, q){
-  const C=720, minX=500, maxX=1600, W=780, H=296, padL=54, padR=24, padT=26, padB=38;
-  const sx = v => padL + ((v-minX)/(maxX-minX))*(W-padL-padR);
-  const sy = n => H - padB - (n/3.2)*(H-padT-padB);
-  const n0 = Math.ceil(X/C), n1 = Math.ceil((X-q)/C), saved = n0 - n1;
-
-  const zones = [720,1440].map(t=>{
-    const x1=sx(t), x2=sx(Math.min(maxX,t+q));
-    return `<rect x="${x1}" y="${padT}" width="${x2-x1}" height="${H-padT-padB}" fill="rgba(0,71,255,0.09)"/>
-            <line x1="${x1}" y1="${padT}" x2="${x1}" y2="${H-padB}" stroke="rgba(0,71,255,0.5)" stroke-dasharray="4 4"/>
-            <text x="${(x1+x2)/2}" y="${H-padB-10}" text-anchor="middle" fill="#0047FF" font-size="11.5" font-weight="650" font-family="var(--mono)">少一趟</text>`;
-  }).join('');
-
-  const grid = [1,2,3].map(n=>`<line x1="${padL}" y1="${sy(n)}" x2="${W-padR}" y2="${sy(n)}" stroke="#E3E6EC" stroke-dasharray="3 4"/><text x="${padL-10}" y="${sy(n)+5}" text-anchor="end" fill="#6F7785" font-size="12.5" font-family="var(--mono)">${n} 趟</text>`).join('');
-  const ticks = [500,720,1000,1440,1600].map(v=>`<text x="${sx(v)}" y="${H-12}" text-anchor="middle" fill="${v===720||v===1440?'#0047FF':'#6F7785'}" font-size="12" font-weight="${v===720||v===1440?700:500}" font-family="var(--mono)">${v}</text>`).join('');
-  const stepPath = `M${sx(500)} ${sy(1)} H${sx(720)} V${sy(2)} H${sx(1440)} V${sy(3)} H${sx(1600)}`;
-  const col = saved>0 ? '#0047FF' : '#B56600';
-
-  return `
-  <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto">
-    ${zones}${grid}
-    <line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#0A0B0E" stroke-width="1.2"/>
-    <path d="${stepPath}" fill="none" stroke="#0A0B0E" stroke-width="2.8" stroke-linejoin="miter"/>
-    <path d="M${sx(X)} ${sy(n0)} H${sx(X-q)} V${sy(n1)}" fill="none" stroke="${col}" stroke-width="2.8" stroke-dasharray="6 4"/>
-    <circle cx="${sx(X)}" cy="${sy(n0)}" r="6.5" fill="#B56600" stroke="#FFFFFF" stroke-width="2"/>
-    <circle cx="${sx(X-q)}" cy="${sy(n1)}" r="7.5" fill="${col}" stroke="#FFFFFF" stroke-width="2"/>
-    <text x="${sx(X)}" y="${sy(n0)-13}" text-anchor="middle" fill="#B56600" font-size="13.5" font-weight="700" font-family="var(--mono)">X=${X}</text>
-    <text x="${sx(X-q)}" y="${sy(n1)+24}" text-anchor="middle" fill="${col}" font-size="13.5" font-weight="700" font-family="var(--mono)">${X-q}</text>
-    ${ticks}
-    <text x="${W-padR}" y="${H-12}" text-anchor="end" fill="#6F7785" font-size="11.5"></text>
-  </svg>`;
+function route(via){
+ const nodes=[[108,72,'A','首站'],[108,314,'B','接货站'],[606,194,'','目的地']]
+ const road=(s,dim=false)=>`<path d="${s}" stroke="${dim?'#b9c4d5':'#104ee0'}" stroke-width="${dim?2:5}" fill="none" ${dim?'stroke-dasharray="7 9"':''}/>`
+ return `<svg role="img" aria-label="${via?'A 绕到 B 接货再去同一目的地':'两个园区各自直接发车'}" width="100%" viewBox="0 0 710 401">
+ ${road('M108 72 L606 194',via)}${road('M108 314 L606 194')}${via?road('M108 72 V314'):''}
+ ${nodes.map(([x,y,a,b],i)=>`<circle cx="${x}" cy="${y}" r="${i===2?54:38}" fill="${['#104ee0','#a5530b','#14223a'][i]}"/>
+ <text x="${x}" y="${y+10}" text-anchor="middle" fill="white" font-size="${i===2?25:31}" font-weight="700">${a||b}</text>`).join('')}
+ <g font-size="23" text-anchor="middle">
+ <text x="345" y="95" fill="${via?'#67788f':'#104ee0'}">${via?'A 原来的直达路线':'A 自己发车'}</text>
+ <text x="368" y="311" fill="#104ee0">${via?'两站的货一起送':'B 自己发车'}</text>
+ ${via?'<text x="145" y="201" text-anchor="start" font-weight="650" fill="#104ee0">顺路接货</text>':''}</g></svg>`
 }
-// Waterfall Chart (Slide 07)
-function renderWaterfallSVG(selIdx){
-  const W=740, H=306, base=244, sc=0.76;
-  const bH=250.899*sc, aH=159.898*sc, eH=57*sc, nH=34.001*sc;
-  const cols = [
-    {x:58,  y:base-bH,    h:bH, val:'+250.899', lbl:'接货站节省',   sub:'园区 25 预计节省', c:'#0047FF', idx:0},
-    {x:232, y:base-bH,    h:aH, val:'−159.898', lbl:'首站早发代价', sub:'园区 24 留 152 箱',   c:'#B56600', idx:1},
-    {x:406, y:base-bH+aH, h:eH, val:'−57.000',  lbl:'绕行增费',     sub:'24→25→67 差价', c:'#D92D20', idx:2},
-    {x:580, y:base-nH,    h:nH, val:'+34.001',  lbl:'预计净收益',   sub:'发车前估计', c:'#0A0B0E', idx:-1}
-  ];
-  return `
-  <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto">
-    <line x1="28" y1="${base}" x2="714" y2="${base}" stroke="#0A0B0E" stroke-width="1.4"/>
-    <line x1="170" y1="${base-bH}" x2="232" y2="${base-bH}" stroke="#B8C0CE" stroke-dasharray="4 3"/>
-    <line x1="344" y1="${base-bH+aH}" x2="406" y2="${base-bH+aH}" stroke="#B8C0CE" stroke-dasharray="4 3"/>
-    <line x1="518" y1="${base-nH}" x2="580" y2="${base-nH}" stroke="#B8C0CE" stroke-dasharray="4 3"/>
-    ${cols.map(b=>{
-      const act = b.idx === selIdx;
-      return `<g ${b.idx>=0?`role="button" tabindex="0" aria-label="${b.label||b.name||['接货站','首发站','绕行'][b.idx]}" data-set="valBar" data-val="${b.idx}" style="cursor:pointer"`:''}>
-        <rect x="${b.x}" y="${b.y}" width="112" height="${b.h}" rx="2" fill="${b.c}" opacity="${b.idx<0||act?0.95:0.48}" stroke="${act?'#0A0B0E':'none'}" stroke-width="2"/>
-        <text x="${b.x+56}" y="${b.y-11}" text-anchor="middle" fill="${b.c}" font-size="18" font-weight="700" font-family="var(--mono)">${b.val}</text>
-        <text x="${b.x+56}" y="${base+23}" text-anchor="middle" fill="${act||b.idx<0?'#0A0B0E':'#6F7785'}" font-size="14.5" font-weight="650">${b.lbl}</text>
-        <text x="${b.x+56}" y="${base+42}" text-anchor="middle" fill="#6F7785" font-size="12">${b.sub}</text>
-      </g>`;
-    }).join('')}
-  </svg>`;
+scene('front',1,'拼一车，省一程？',()=>`
+ <canvas id="hero-canvas" class="cover-map" aria-hidden="true"></canvas>
+ <div class="cover-copy">
+   <div class="meta">SHEIN AI 创新挑战赛　F2 决赛</div>
+   <h1>HOLD</h1>
+   <div class="hero-desc">拼一车，省一程？</div>
+   <div class="subhead">我们的系统帮仓库决定何时发车、顺路接谁的货。</div>
+   <div class="team">Polynomads　何家骏　马宇啸<br><small>浙江大学计算机科学与技术学院</small></div>
+ </div><div class="map-note">园区路线示意</div>`,()=>startHeroCanvas(el('hero-canvas'),'hold',false),true)
+facts('task',1,'车还没装满，为什么就得出发？',
+ '每箱货都得按时送到。再等就会迟到，哪怕还有空位，司机也得出发。',
+ ()=>pair(`<p class="place">八月回放，最多等一小时</p>
+    <div class="big key">约七成</div>
+    <div class="lede">直发车出发时还有空位</div>
+    <div class="detail narrow">跑同一段路，装半车和装满一车，运费一样。</div>`,
+    `<div class="route-view">${route(S.taskRoute==='via')}${choices('taskRoute',[['direct','两站各自发车'],['via','A 顺路去 B 接货']])}</div>`),
+ '如果两站的货<b>种类相同、目的地相同</b>，能不能让一辆车顺路捎上？')
+facts('first',1,'A 有 542 箱，要全装上车吗？',
+ '8 月 6 日 13:04，A 和 B 都有货要送去同一个园区。这辆车最多装 720 箱。',
+ ()=>pair(`${truck(542)}<p class="caption">把 <b class="a">A</b> 的货全装走，只能再捎 <b>178 箱</b>。</p>`,
+   `<div class="place">这时，接货站 B 已经有</div><div class="big b">225<span>箱</span></div>
+   <p class="detail">开到 B 还要 29 分钟。<br>这段时间，B 可能还会来货。</p>`,'case-twin'),
+ '现在就把 A 的货全拉走，<b>连 B 眼前这批货都装不下。</b>')
+facts('truck',1,'HOLD 决定在 A 留下 152 箱',
+ '13:04，车从 A 出发。HOLD 给 B 留的空位，比 B 眼下的货还多。',
+ ()=>pair(`${truck(390)}<p class="caption">把 <b class="a">390 箱</b> 装上车，给 <b class="b">B</b> 留出 <b>330 个空位</b>。</p>`,
+  `<div class="place">B 现在有 225 箱</div><div class="strong-line">这批货装得下，<br>还有空位。</div>
+  <div class="spacer"></div><p class="detail">车到之前，B 还会来多少货？<br>发车时，只能预测。</p>`,'case-twin'),
+ 'A 一发车，B 就知道有车来接货。<b>等车到了，再按月台上的实货装车。</b>')
+facts('compare',1,'到了 B，两种装法都能满载',
+ '13:33，车到 B。这 29 分钟里，B 又来了 105 箱，加上原有的 225 箱，正好 330 箱。',
+ ()=>`<div class="trucks">
+   <div class="loadrow"><div><h3>假如 A 全装</h3><p>用相同到货量推算</p></div>${truck(542,true)}<div class="loadtail b">B 留下 152 箱<small>A 的货全部装走</small></div></div>
+   <div class="loadrow"><div><h3>HOLD 的选择</h3><p>这次回放的装车记录</p></div>${truck(390,true)}<div class="loadtail a">A 留下 152 箱<small>B 的货全部装走</small></div></div>
+   </div>`,
+ '同一辆车，两种装法。<b>那 152 箱留在 A 和留在 B，有什么区别？</b>')
+facts('space',1,'留下的 152 箱，能不能搭上下一趟车？',
+ '假设接下来两站各有一辆车能按时送达，装不下的货就得另派一辆车。',
+ ()=>plainTable(['余货在哪一站','下一辆车还能装','结果','需要加车吗？'],[
+  ['<b class="a">留在 A</b>','200 箱','152 箱全装得下','<b class="a">不用加车</b>'],
+  ['<b class="b">留在 B</b>','100 箱','还剩 52 箱','<b class="b">多发一趟</b>']
+ ]),
+ '下一趟车有多少空位，取决于<b>两站接下来各会来多少货。</b>')
+
+facts('signals',2,'下一批货有多少，能提前知道吗？',
+ '在 A，我们关心再等一等能不能装满。在 B，我们关心车到之前还会来多少箱。',
+ ()=>pair(line('平时这个点来多少货？','先看这条线路过去在同一时段的到货量。')+
+   line('今天会不会更忙？','把刚刚扫到的货量和今天的累计货量，分别跟往常比。'),
+   `<div class="place">还有一条更早的线索</div>
+   <div class="strong-line">货已经打好包，<br><span class="key">还没搬到月台。</span></div>
+   <div class="spacer"></div><p class="detail">月台还没扫码，仓库已经记下了完工时间。</p>`),
+ '完工记录没有写目的地。我们从历史记录推算<b>搬到月台要多久、有多少会发往同一园区。</b>')
+facts('learn',2,'HOLD 怎样把这些线索换算成箱数？',
+ '我们每天用过去的记录挑出有用的线索，再用当天的新消息，每 5 分钟更新一次预测。',
+ ()=>
+   item('先算一个基础值','给可靠的线索更大权重。线路记录少，就多参考同园区、同货类的规律。','分层稳健回归')+
+   item('再修正偏差','找出过去常在哪些情况下多算或少算，再修正这次的预测。','LightGBM')+
+   item('<span class="key">给波动留余地</span>','根据以往的误差，分别估算货来得少、正常、来得多时的运费。','低、中、高三种情形'),
+ '多来几箱就可能多发一辆车。决定现在发车值不值，要<b>分别算三种情形的收益，再取平均。</b>')
+facts('value',2,'回到 A，这次绕去 B 值得吗？',
+ 'A 装 390 箱出发前，系统把去 B 接货和不去接货的费用算了一遍。下表按运费单位取整。',
+ ()=>pair(`<table class="call-table" aria-label="出发前估计的运费变化，取整">
+ <tbody><tr><td>B 少派车，可能省下</td><td class="a">＋251</td></tr>
+ <tr><td>A 提前出发，余货还得再运</td><td>−160</td></tr>
+ <tr><td>绕到 B 多花的路费</td><td>−57</td></tr>
+ <tr class="sum"><td>这一趟预计净省</td><td>约 34</td></tr></tbody></table>`,
+ `<div class="strong-line">现在走，<br>还是再等一会儿？</div><div class="spacer"></div>
+ <p class="detail">等一等，A 可能自己就能装满。<br>等太久，又来不及去 B 接货。</p>
+ <p class="detail" style="margin-top:17px">HOLD 也会算晚一点走能省多少，再和现在出发比较。</p>`,'ledger'),
+ '预计能省钱，这条路线才进入候选。<b>如果有几辆车都想去 B 呢？</b>')
+function pairedGraph(joint){
+ const nodes=[[82,112,'甲'],[284,112,'乙'],[486,112,'丙'],[688,112,'丁']],edges=[[0,1,70],[1,2,100],[2,3,65]]
+ return `<svg viewBox="0 0 770 169" width="100%" role="img" aria-label="${joint?'甲乙预计省70，丙丁预计省65':'乙丙预计省100，甲丁无法参与这两组拼车'}">
+ ${edges.map(([u,v,w],i)=>{
+   const x1=nodes[u][0],x2=nodes[v][0],sel=joint?i!==1:i===1
+   return `<line x1="${x1}" y1="112" x2="${x2}" y2="112" stroke="${sel?'#094adb':'#9aaac0'}" stroke-width="${sel?7:3}" ${sel?'':'stroke-dasharray="8 8"'}/>
+   <text x="${(x1+x2)/2}" y="80" text-anchor="middle" fill="${sel?'#094adb':'#66768f'}" font-size="29" font-weight="670">${w}</text>`
+ }).join('')}
+ ${nodes.map(([x,y,lb],i)=>{const on=joint||i===1||i===2
+   return `<circle cx="${x}" cy="${y}" r="40" fill="${on?'#16253e':'#fff'}" stroke="${on?'#16253e':'#99a6b8'}" stroke-width="2"/>
+   <text x="${x}" y="${y+10}" font-size="28" font-weight="680" text-anchor="middle" fill="${on?'#fff':'#697a92'}">${lb}</text>`
+ }).join('')}</svg>`
 }
-// Freight vs Traffic Network Switcher (Slide 12)
-function renderRoadNetworkSVG(mode){
-  const isTr = mode === 'traffic', W=740, H=354;
-  const parks = [
-    {x:95,y:98,id:'24'},{x:95,y:254,id:'18'},
-    {x:295,y:74,id:'25',hub:true},{x:295,y:180,id:'14',hub:true},{x:295,y:286,id:'28'},
-    {x:505,y:118,id:'5',hub:true},{x:505,y:242,id:'16',hub:true},
-    {x:660,y:180,id:'目的仓',dest:true}
-  ];
-  const links = [[0,2,2.4],[0,3,1.5],[1,3,2.2],[1,4,1.3],[2,5,3.2],[2,3,2.6],[3,5,2.9],[3,6,2.8],[4,6,1.8],[5,7,3.4],[6,7,3.1],[2,7,1.4]];
-  return `
-  <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto">
-    <defs><radialGradient id="heatL"><stop offset="0%" stop-color="rgba(217,45,32,0.16)"/><stop offset="100%" stop-color="rgba(217,45,32,0)"/></radialGradient></defs>
-    ${isTr ? `<circle cx="395" cy="152" r="138" fill="url(#heatL)"/><circle cx="505" cy="204" r="108" fill="url(#heatL)"/>` : ''}
-    ${links.map(([i,j,wt])=>{
-      const a=parks[i], b=parks[j], hot=isTr && wt>=2.5;
-      const col = isTr ? (hot?'#D92D20':'#B56600') : '#0047FF';
-      return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${col}" stroke-width="${isTr?wt*2.3:(wt>2.4?2.6:1.4)}" opacity="${isTr?(hot?0.85:0.35):0.45}" stroke-linecap="round"/>
-              <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#FFFFFF" stroke-width="1.3" opacity="${isTr?0.55:0.7}" class="anim-flow"/>`;
-    }).join('')}
-    ${parks.map(p=>{
-      const col = p.dest ? '#0A0B0E' : (isTr && p.hub ? '#D92D20' : '#0047FF');
-      return `<circle cx="${p.x}" cy="${p.y}" r="${p.dest?21:p.hub?15:11}" fill="#FFFFFF" stroke="${col}" stroke-width="2.2"/>
-              <text x="${p.x}" y="${p.y+4}" text-anchor="middle" fill="#0A0B0E" font-size="${p.dest?11:11.5}" font-weight="700" font-family="var(--mono)">${p.id}</text>`;
-    }).join('')}
-    <text x="14" y="20" fill="${isTr?'#D92D20':'#0047FF'}" font-size="12" font-weight="700" font-family="var(--mono)">
-      ${isTr ? '园区间行驶段数增加 11.59%' : '跨园拼车后，发车趟数减少 9.90%'}
-    </text>
-  </svg>`;
-}
+facts('match',2,'好几辆车都想接同一批货，怎么选？',
+ '假设四个园区都有货去同一个目的地。数字代表两两拼车预计省下的运费，同一批货只能分配一次。',
+ ()=>{const joint=S.optMode==='joint'
+ return pair(`${choices('optMode',[['greedy','只挑最省的一对'],['joint','把几条路线一起选']])}
+  ${pairedGraph(joint)}
+  <p class="eq key">${joint?'两对合计省 135':'只选乙和丙，省 100'}</p>`,
+  line('单看一对，乙和丙最划算','但这两站一配对，甲和丁就都没有搭档了。')+
+  line('一起选，可以省得更多','让甲和乙拼车，丙和丁拼车。两组互不冲突，合起来比只选中间一对更省。'),'wide')},
+ '先排除超载、超时的路线，再<b>选出互不冲突的组合。</b> 到站后按货物先后顺序装车。')
+facts('replay',3,'怎样知道整个月到底省了多少钱？',
+ '我们按时间顺序回放八月的真实货流。货还是在原来的时间到，车怎么发，交给算法重新决定。',
+ ()=>item('月初从零开始','没有历史、库存和在途车。第一天先按最近来货的速度估算。')+
+ item('只看当时的记录','13:04 发车时，系统看不到后来新增的 105 箱。剩下的货接着排下一趟。')+
+ item('<span class="key">用同一批货算两遍</span>','一遍各站直发，满车或到时就走。另一遍用 HOLD 拼车。两边时限相同。'),
+ '跨天也不清空库存。<b>等最后一箱送到，再比较两种派法的总运费。</b>')
+facts('fees',3,'同样最多等一小时，拼车省了多少？',
+ '八月约 4,866 万箱货，全部按时送达。把每辆车实际走过的路段费用加起来，就得到总运费。',
+ ()=>{const r=FULL.find(r=>r.w===60)
+ return pair(`<div class="bars" aria-label="八月全月总运费">
+   ${[['各站直发',r.d],['HOLD 通用版',r.u]].map(([label,v],i)=>`<div class="costbar">
+    <div class="barhead ${i?'key':''}"><b>${label}</b><span>约 ${(v/10000).toLocaleString("zh-CN",{minimumFractionDigits:1,maximumFractionDigits:1})} 万</span></div>
+    <div class="bartrack"><i style="width:${100*v/r.d}%;background:${i?'var(--blue)':'#6a7d98'}"></i></div>
+    </div>`).join('')}
+    <p class="hint">八月总费用，按题方运费单位计算</p></div>`,`<div class="place">和各站直发相比，运费少了</div>
+  <div class="big key">${pct(r.U)}</div><div class="lede">全月少发 ${fmt(r.td-r.tu)} 趟车</div>`,'wide')},
+ '<b>这一档省下的运费总额最多，约 206 万个运费单位。</b> 换个等待时限，结果会怎样？')
 
-
-const SCENES=[];
-function scene(key,act,title,render,mount=null,dark=false){
- SCENES.push({key,act,title,render,mount,dark});
-}
-const idxOf=key=>SCENES.findIndex(s=>s.key===key);
-const head=(k,h,sub,tools='')=>`<div class="s-head"><div class="s-head-main"><div class="eyebrow">${k}</div><h2>${h}</h2><p class="sub">${sub}</p></div>${tools}</div>`;
-const view=(k,h,sub,body,tools='')=>head(k,h,sub,tools)+`<div class="s-body">${body}</div>`;
-
-const seg=(field,items,cl='cobalt-btn')=>`<div class="seg">${items.map(([v,t])=>`<button data-set="${field}" data-val="${v}" aria-pressed="${S[field]===v}" class="${S[field]===v?'active '+cl:''}">${t}</button>`).join('')}</div>`;
-const metric=(label,n,des='',c='',size='number')=>`<div class="metric"><div class="kicker">${label}</div><div class="${size} ${c}">${n}</div>${des?`<div class="mini-note">${des}</div>`:''}</div>`;
-const point=(i,h,p)=>`<div class="slice"><span class="ord">${i}</span><div><div class="lead">${h}</div><p class="desc">${p}</p></div></div>`;
-const call=(p,c='cobalt')=>`<div class="callout ${c}">${p}</div>`;
-const table=(headers,rows,hi=-1,cls='')=>`<table class="tbl ${cls}"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((line,i)=>`<tr class="${i===hi?'hl':''}">${line.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-const bars=(a,max,format=x=>fmt(x),width=166)=>a.map(([label,v,col])=>`<div class="prow" style="grid-template-columns:${width}px 1fr 105px"><span>${label}</span><span class="track"><i style="width:${100*v/max}%;background:${col||'var(--ink)'}"></i></span><strong style="color:${col||'var(--ink)'}">${format(v)}</strong></div>`).join('');
-
-const fmtW=(r)=>r.w+' 分钟';
 function ninePlot(){
- const sx=i=>68+i*87, sy=v=>351-v*37;
- return `<svg viewBox="0 0 820 406" width="100%" aria-label="九档节约率，80 分钟档为峰值">
- ${[0,2,4,6,8].map(v=>`<line x1="37" x2="804" y1="${sy(v)}" y2="${sy(v)}" stroke="${v?'#DFE4EC':'#0A0B0E'}"/><text class="axis" text-anchor="end" x="29" y="${sy(v)+5}">${v}%</text>`).join('')}
- <path d="M${FULL.map((r,i)=>sx(i)+' '+sy(r.U)).join(' L')} L${sx(8)} 351 H${sx(0)} Z" fill="#0047FF" opacity=".045"/>
- <path d="M${FULL.map((r,i)=>sx(i)+' '+sy(r.U)).join(' L')}" pathLength="1" class="anim-draw" fill="none" stroke="#0047FF" stroke-width="3.3"/>
- ${FULL.map((r,i)=>`<g role="button" tabindex="0" aria-label="查看${r.w}分钟账单" data-set="resultWait" data-val="${r.w}" style="cursor:pointer">
- <rect x="${sx(i)-41}" y="2" width="82" height="386" fill="transparent"/>
- ${r.w===S.resultWait?`<line x1="${sx(i)}" x2="${sx(i)}" y1="${sy(r.U)}" y2="352" stroke="#0047FF" stroke-dasharray="4 4"/><circle cx="${sx(i)}" cy="${sy(r.U)}" r="13" fill="#0047FF" opacity=".14"/>`:''}
- <circle cx="${sx(i)}" cy="${sy(r.U)}" r="${S.resultWait===r.w?7:5}" fill="${i===3?'#0A0B0E':'#0047FF'}" stroke="white" stroke-width="2"/>
- <text x="${sx(i)}" y="${sy(r.U)-20}" text-anchor="middle" font-weight="650" font-size="16" fill="${i===3?'#0A0B0E':'#0047FF'}">${pct(r.U,2)}</text>
- <text x="${sx(i)}" y="381" text-anchor="middle" font-size="16" font-weight="600" fill="${S.resultWait===r.w?'#0047FF':'#646A76'}">${r.w}′</text></g>`).join('')}</svg>`;
+ const sx=i=>70+i*97,sy=v=>324-v*33.25
+ const d=FULL.map((r,i)=>sx(i)+' '+sy(r.U)).join(' L')
+ return `<svg viewBox="0 0 905 398" role="group" aria-label="九种等待时限的节约率，选择各时间点查看结果">
+ ${[0,4,8].map(v=>`<line x1="57" x2="884" y1="${sy(v)}" y2="${sy(v)}" stroke="${v?'#d7e0ed':'#94a2b5'}"/><text font-size="20" text-anchor="end" fill="#435972" x="45" y="${sy(v)+7}">${v}%</text>`).join('')}
+ <path d="M${d} L${sx(8)} 324 H${sx(0)} Z" fill="#104ee0" opacity=".06"/>
+ <path d="M${d}" fill="none" stroke="#094adb" stroke-width="5"/>
+ ${FULL.map((r,i)=>`<g role="button" tabindex="0" aria-label="${r.w} 分钟省 ${pct(r.U)}" aria-pressed="${S.resultWait===r.w}" data-set="resultWait" data-val="${r.w}">
+  <rect x="${sx(i)-45}" y="3" width="90" height="373" fill="transparent"/>
+  ${r.w===S.resultWait?`<line x1="${sx(i)}" x2="${sx(i)}" y1="${sy(r.U)}" y2="324" stroke="#094adb" stroke-dasharray="5 5" stroke-width="2"/><circle cx="${sx(i)}" cy="${sy(r.U)}" r="18" fill="#094adb" opacity=".14"/>`:''}
+  <circle cx="${sx(i)}" cy="${sy(r.U)}" r="${S.resultWait===r.w?10:7}" fill="#094adb" stroke="white" stroke-width="2"/>
+  ${r.w===S.resultWait?`<text x="${sx(i)}" y="${sy(r.U)-26}" font-size="26" text-anchor="middle" font-weight="700" fill="#094adb">${pct(r.U)}</text>`:''}
+  <text x="${sx(i)}" y="362" font-size="23" text-anchor="middle" font-weight="${S.resultWait===r.w?710:510}" fill="${S.resultWait===r.w?'#094adb':'#46566e'}">${r.w}</text></g>`).join('')}
+ </svg>`
 }
-function routeSVG(via){
- const nodes=[[116,94,'A','园区 24'],[116,321,'B','园区 25'],[622,210,'D','目的园 67']];
- const path=(s,c,back=false)=>`<path d="${s}" stroke="${c}" stroke-width="${back?2:4}" fill="none" ${back?'stroke-dasharray="6 6"':''}/>${back?'':`<path d="${s}" class="anim-flow" fill="none" stroke="white" stroke-width="2"/>`}`;
- return `<svg viewBox="0 0 732 408" width="100%" aria-label="同目的地的两站货物可独立直发，或由首发车辆沿途接货">
- ${path('M116 94 L622 210',via?'#C8CFDA':'#0047FF',via)}${path('M116 321 L622 210','#0047FF') }${via?path('M116 94 V321','#0047FF'):''}
- ${nodes.map(([x,y,a,b])=>`<circle cx="${x}" cy="${y}" r="37" fill="${a==='D'?'#0a0b0e':'#0047ff'}"/><text x="${x}" y="${y+9}" text-anchor="middle" fill="white" font-size="27" font-weight="700">${a}</text><text x="${x}" y="${y+65}" text-anchor="middle" font-size="17" font-weight="610">${b}</text>`).join('')}
- <text x="344" y="117" text-anchor="middle" font-size="18" fill="${via?'#79818F':'#0047ff'}">${via?'原直发路径':'A 单独发车'}</text>
- <text x="373" y="308" text-anchor="middle" font-size="18" fill="#0047ff">${via?'合并后驶向目的园':'B 单独发车'}</text>
- ${via?'<text x="145" y="209" font-size="19" font-weight="650" fill="#0047ff">再接 B 的货</text><text x="145" y="235" font-size="16" fill="#626B79">绕行占用时限</text>':''}</svg>`;
-}
-
-
-
-scene('front',1,'通用版九档平均节约运费 5.081058%',()=>{
- const isH=S.heroMode==='hold';
- return `<div class="s-body full-bleed"><div class="hero-wrap">
- <canvas id="hero-canvas" class="hero-canvas"></canvas><div class="hero-scrim"></div>
- <div class="hero-hud only-live">${seg('heroMode',[['direct','独立直发'],['hold','沿途接货']])}<span class="mono" style="font-size:13px;color:rgba(255,255,255,.58)">园区连线示意</span></div>
- <div class="hero-content">
- <div class="eyebrow" style="color:#6596ff">SHEIN AI 创新挑战赛 · F2 决赛　 /　 POLYNOMADS</div>
- <h1 class="hero-title">HOLD</h1>
- <div class="hero-zh">动态货流下的在线拼车调度</div>
- <div class="hero-en">基于货量预测与边际运费估计的组合优化</div>
- <div class="hero-pillars">${[['预测','到货量'],['估算','运费变化'],['选择','拼车组合']].map(([n,t])=>`<div class="hero-pillar"><b>${n}</b><span>${t}</span></div>`).join('<span style="color:#747984">/</span>')}</div>
- <div style="margin-top:36px;font-size:19px;font-weight:600">何家骏　·　马宇啸</div>
- <div style="margin-top:7px;font-size:16px;color:rgba(255,255,255,.76)">浙江大学计算机科学与技术学院　｜　理论计算机科学 · 近似算法</div>
- </div><div class="hero-metrics">
- ${[['5.081058%','九档等权平均节约率','通用版 · 与同档直发相比'],['48,664,118','八月全月回放箱量','各档使用同一批货物'],['12,427','60 分钟档少发的车次','125,518 趟 → 113,091 趟'],['7.727916%','最佳单档节约率 · 80 分钟','九档逐车与截断核验均通过']].map(([a,b,c],i)=>`<div><div class="hm-val ${!i?'accent':''}">${a}</div><div class="hm-lbl">${b}</div><div class="hm-sub">${c}</div></div>`).join('')}
- </div></div></div>`;
-},()=>startHeroCanvas(el('hero-canvas'),S.heroMode,false),true);
-
-scene('score',1,'九个等待档位的运费对照',()=>{
- const r=FULL.find(x=>x.w===S.resultWait);
- return view('01　/　全月回放　·　2026.08.01 – 08.31','九个档位均节省运费，80 分钟档节约率最高，达 <span class="c-cobalt">7.7279%</span>','同一批货按九种等待时限分别回放。各档节约率按 1 − 拼车运费 ÷ 同档直发运费计算，再取算术平均。',`
- <div class="grid-60-40"><div class="frame white col-between">
- <div class="row-between"><div class="lead">通用版相对直发的节约率</div><span class="cap">等待上限（分钟）</span></div>
- ${ninePlot()}
- <div class="hairline-t desc">网格版按 9 档等待时限和 3 类货物分成 27 组，每组选用开发期运费最低的策略，全月九档平均节约 <b>5.137640%</b>。</div>
- </div><div class="col-between hairline-l">
- <div class="row-between"><div class="kicker c-cobalt">同档比较　/　${r.w} 分钟</div><span class="mini-note only-live">点选曲线查看对应账单</span></div>
- ${metric('节省的运费（运费单位）',fmt(r.d-r.u),'','c-cobalt','huge')}
- ${table(['八月全月','独立直发','通用版'],[['实付运费',fmt(r.d),fmt(r.u)],['发车趟数',fmt(r.td),fmt(r.tu)],['平均装载率',pct(r.fill),pct(r.cap)]])}
- <div class="compare-line">${metric('少发车次',fmt(r.td-r.tu)+' 趟') }${metric('节约率',pct(r.U,4),'','c-cobalt')}</div>
- ${call('等待时间较长时，直发车辆也更容易装满，拼车的额外收益随之下降。')}
- </div></div>`);
-});
-
-scene('task',2,'跨园区拼车利用直发车辆的空位',()=>{
- const via=S.taskRoute==='via';
- return view('02　/　问题定义　·　在线决策','单线直发已用最少车次，<span class="c-cobalt">跨园拼车</span>还能利用空位','货物陆续到达。调度器仅依据当时掌握的信息，决定发车时间、沿途停靠的园区和各站装载量。',`
- <div class="grid-55-45"><div class="frame col-between">
- <div class="row-between">${seg('taskRoute',[['direct','两站各自直发'],['via','A 经 B 接货']])}<span class="cap">同货类 · 同目的地</span></div>
- ${routeSVG(via)}
- ${call(via?'跨园接货会产生绕行费。少发车省下的运费高于绕行费，车队总成本才会下降。':'独立直发时，满车即发，否则等到队首必须离开。各站都可能留下一辆未装满的尾车。')}
- </div><div class="col-between hairline-l">
- ${metric('八月 · 60 分钟档　/　直发中未满载的车','89,619 趟','共 125,518 趟直发，约七成没有装满。','c-cobalt')}
- ${point('01','目标是最小化车队总运费','每趟车按实际经过的路段累加运费。发车数、装载率用于解释成本变化。')}
- ${point('02','每箱货物都须按时送达','最晚送达 = 入台时刻 + 允许等待时间 + 直达车程。每站先进先出，全程不超载。')}
- ${point('03','单线直发的车次下界','装满即发，否则等到最早一箱必须发车。按先进先出的规则，直发方案逐趟运走的累计箱数最多。')}
- </div></div>`);
-});
-
-scene('truck',2,'两种装法与 152 箱余货',()=>{
-
- const q=S.caseLoad, b=Math.max(0,q-390),a=542-q;
- return view('02　/　开发期发车记录　·　8 月 6 日　13:04　·　60 分钟档','两种装法都满载，<span class="c-cobalt">152 箱余货</span>留在不同园区','发车时，园区 24 有 542 箱，园区 25 有 225 箱。29 分钟后到站，才知道园区 25 又到了 105 箱。',`
- <div class="grid-60-40"><div class="frame compact col-between">
- <div class="row-between"><div class="kicker">车辆容量 720 箱</div>${seg('caseLoad',[[542,'首站全装 542 箱'],[390,'实际装载 390 箱']])}</div>
- <div id="truck-slot">${renderCaseVisual(q)}</div>
- <div class="frame white compact"><div class="row-between"><span class="desc">首站装 <b class="c-cobalt" id="load-readout">${q}</b> 箱</span><span class="cap">琥珀色为途中新增且装上车的货</span></div>
- <input aria-label="首站装载量" id="load-slider" class="slider" min="240" max="542" step="1" type="range" value="${q}">
- <div class="row-between cap"><span>240 箱</span><span>542 箱</span></div></div></div>
- <div class="col-between hairline-l"><div class="row-between"><div class="lead">相同到货量下的装载对比</div></div>
- ${table(['首站装载','首站余货','接货站余货','最终装载'],[['542 箱','0','152','720'],['390 箱','152','0','720']],q===390?1:q===542?0:-1)}
- <div class="compare-line" id="remainders">${remains(a,b)}</div>
- <div class="hairline-t"><div class="ink-title">余货可能需要另派一辆车</div><p class="desc" style="margin-top:12px">下一批货的到达时间、余货的送达时限和后车空位，共同决定这 152 箱能否并入下一趟车。</p></div>
- ${call('选择装载量之前，要先预测两个园区接下来的到货量。')}
- </div></div>`);
-},()=>{
- const slider=el('load-slider');if(!slider)return;
- slider.oninput=()=>{const q=S.caseLoad=+slider.value;el('load-readout').textContent=q;el('truck-slot').classList.add('adjusting');el('truck-slot').innerHTML=renderCaseVisual(q);el('remainders').innerHTML=remains(542-q,Math.max(0,q-390));document.querySelectorAll('#live [data-set="caseLoad"]').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.val===q);b.className=+b.dataset.val===q?'active cobalt-btn':''});document.querySelectorAll('#live tbody tr').forEach((tr,i)=>tr.className=q===[542,390][i]?'hl':'')};
-});
-function remains(a,b){return metric('园区 24 留下',a+' 箱','','c-ochre')+metric('园区 25 留下',b+' 箱','','c-cobalt');}
-
-
-scene('paradox',3,'预测误差下降，运费仍然上升',()=>{
- return view('03　/　两个对照实验　·　8 月 1–24 日','<span class="c-cobalt">12 组预测误差全部下降</span>，车队却多付了 36,753','两组实验各自固定派车规则。左图比较不同预测信息带来的节省，右图检验预测更准时车队的实际运费变化。',`
- <div class="col-between" style="height:100%"><div class="grid-2" style="height:487px">
- <div class="col-between"><div><div class="kicker c-cobalt">实验 A　/　不同到货信息下的节约率</div><div class="ink-title" style="margin-top:9px">引入预测后，九档平均节约率提高</div></div>
- <div class="col" style="gap:28px">${bars([['只看当前库存',3.1226,'#9AA4B5'],['历史日内均值',3.8137,'#525C70'],['多因子预测',3.8656,'#0047FF'],['已知未来箱量',4.1267,'#B56600']],4.35,v=>pct(v,4),165)}</div>
- <div class="desc">日内均值带来 <b>+0.6911</b> 个百分点。再换成多因子预测，额外提高 <b>0.0519</b> 个百分点。未来真值仅供离线诊断。</div>
- </div><div class="hairline-l col-between"><div><div class="kicker c-ochre">实验 B　/　上游信号对照</div><div class="ink-title" style="margin-top:9px">加入上游完工信息后，车队总运费上升</div></div>
- <div class="compare-line">${metric('WMAPE 和 RMSE 都下降','12 / 12','2 类货物 × 6 个时长','c-cobalt') }${metric('九档合计多发车','83 趟','与原预测比较','c-red')}</div>
- <div class="frame compact row-between"><div><div class="kicker">九档运费差额之和</div><div class="number c-red" style="margin-top:7px">+36,753</div></div><div style="text-align:right"><div class="cap">九档等权节约率</div><b>4.9855% → 4.9622%</b></div></div>
- <p class="desc">预测误差按箱统计，运费则取决于实际发出的车次和路线。</p>
- </div></div>
- <div class="hairline-t row-between"><div class="ink-title">减少箱量不一定减少车次</div><span class="cap">两组实验使用不同调度器，仅比较各组内部变化。</span></div></div>`);
-});
-
-
-scene('step',3,'跨过整车容量才会减少车次',()=>{
- const x=S.stepX,before=Math.ceil(x/720),after=Math.ceil((x-100)/720);
- return view('03　/　核心洞察　·　单站简化模型','同样带走 100 箱，只有跨过<span class="c-cobalt">整车边界</span>才省一趟','假设每车 720 箱、每趟运费相同，暂时忽略时限和后续拼车。阴影表示带走 100 箱就能少发车的区间。',`
- <div class="grid-60-40"><div class="frame white col-between">
- <div class="row-between"><div class="lead">所需直发车次</div><div class="eq-box">N(X) = ⌈ X / 720 ⌉</div></div>
- <div id="stair-fig">${renderStaircaseSVG(x,100)}</div>
- <div class="row-between"><div class="kicker">初始箱量 X</div>${seg('stepX',[[700,'700'],[750,'750'],[850,'850'],[1500,'1,500']])}</div>
- <input type="range" aria-label="初始总箱量" min="600" max="1600" class="slider only-live" id="step-slider" step="1" value="${x}"><div class="hairline-t row-between"><div id="step-after" class="lead">${fmt(x)} → ${fmt(x-100)} 箱</div><strong id="step-number" class="number ${before>after?'c-cobalt':'c-ochre'}">${before} 趟 → ${after} 趟</strong></div>
- </div><div class="col-between hairline-l">
- <div><div class="kicker">用平均箱量计算会高估这次收益</div><div class="ink-title" style="margin-top:12px">一半概率 700 箱，<br>另一半概率 800 箱</div></div>
- ${table(['计算方法','可少发的车次'],[['用均值 750 箱算','1 趟'],['分别算，再取期望','0.5 趟']])}
- ${call('分别计算各个情景下节省的运费，再按概率取平均。')}
- <div class="hairline-t"><p class="lead">为接货站多留 1 箱的空位</p><p class="desc" style="margin-top:9px">20 个案例重新排车后，<strong class="c-cobalt">7 次省钱</strong>、7 次持平、<strong class="c-red">6 次更贵</strong>。</p></div>
- </div></div>`);
-},()=>{
- const a=el('step-slider');
- a.oninput=()=>{const x=S.stepX=+a.value,b=Math.ceil(x/720),e=Math.ceil((x-100)/720);el('stair-fig').innerHTML=renderStaircaseSVG(x,100);el('step-after').textContent=fmt(x)+' → '+fmt(x-100)+' 箱';el('step-number').textContent=b+' 趟 → '+e+' 趟';el('step-number').className='number '+(b>e?'c-cobalt':'c-ochre');document.querySelectorAll('#live [data-set="stepX"]').forEach(v=>{v.className=+v.dataset.val===x?'active cobalt-btn':'';v.setAttribute('aria-pressed',+v.dataset.val===x)})};
-});
-
-
-
-scene('architecture',4,'从到货预测到组合优化',()=>view('04　/　HOLD　·　系统设计','预测到货量，估算运费变化，再为车队<span class="c-cobalt">联合选线</span>','货物扫码入台后，系统依次预测到货量、估计各路线的运费变化，再决定发车时间和装载量。',`
- <div class="col-between" style="height:100%">
- <div class="row-between"><div class="kicker">输入　/　历史货流、实时扫码、当前库存、在途预约</div><span class="mono c-cobalt" style="font-size:15px">t　·　只用此刻可见信息</span></div>
- <div style="display:grid;grid-template-columns:1fr 56px 1fr 56px 1fr;align-items:stretch">
- ${[['factors','01　货量预测','预测两站新增货量','分别预测首站发车时限前、车辆抵达下一站前的到货量，估计没有新货的概率。','低、中、高三种到货情景'],['value','02　运费估计','估算每种装法的净收益','用接货站可少付的运费，减去首站提前发车的损失和绕行费。','各发车时刻和装载量的预计收益'],['match','03　组合优化','选择互不冲突的路线','先筛掉超时和超载的方案，再联合选择互不争用同一队列的候选。','发车、预约或稍后复查']].map(([id,en,h,t,r],i)=>`<div style="text-align:left;border-top:3px solid ${i===1?'#0047FF':'#12151A'};padding:22px 22px 26px;background:${i===1?'#eef3ff':'#F6F7F9'}">
- <div class="kicker c-cobalt">${en}</div><div class="ink-title" style="margin:25px 0 15px">${h}</div><div class="desc" style="min-height:105px">${t}</div><div class="hairline-t" style="font-weight:620;font-size:20px">${r}</div></div>`).join('<div style="align-self:center;text-align:center;font-size:31px;color:#0047FF">→</div>')}
- </div>
- <svg viewBox="0 0 1464 98" width="100%" aria-label="执行后用已结清记录更新预测和估价">
- <path d="M1240 0 V67 H215 V10 M732 67 V10" stroke="#0047ff" stroke-width="2" fill="none"/>
- ${[215,732].map(x=>`<path d="M${x-6},16 l6,-10 l6,10" stroke="#0047ff" stroke-width="2.5" fill="none"/>`).join('')}
- <rect x="815" y="45" width="365" height="42" fill="#fff"/><text x="998" y="74" fill="#0047ff" text-anchor="middle" font-size="20" font-weight="620">执行后结算，回放两种选择的费用差</text></svg>
- <div class="row-between hairline-t"><div class="lead">货物入台、车辆到站或临近发车时限时，重新计算。</div><span class="cap">只用已经结算的记录校准模型。</span></div>
- </div>`));
-
-scene('factors',4,'从 29 项候选因子中筛选 3 至 5 项',()=>view('04.1　/　货量预测　·　因子筛选','从 <span class="c-cobalt">29 项</span>候选因子里，每天只保留 3 至 5 项','把各项业务信息换算成预计箱数。以“已完工、待入台”为例，先估计货物多久到达，再估计其中多少发往目标园区。',`
- <div class="col-between" style="height:100%">
- <div class="grid-55-45" style="height:342px">
- <div class="frame white col-between"><div class="kicker">业务信号　/　按信息到达顺序更新</div>
- <svg viewBox="0 0 700 175" width="100%" aria-label="完工信号按历史时滞和去向份额折为预计入台箱数">
- <path d="M51 83 H647" stroke="#C8CDD8" stroke-width="2"/><path d="M51 83 H444" stroke="#0047FF" stroke-width="3"/><path d="M51 83 H444" class="anim-flow" stroke="#FFFFFF" stroke-width="2"/>
- ${[['上游完工',58,'可见记录'],['时滞分布',246,'入台时间'],['去向份额',439,'目的园区'],['预计新增',635,'箱数因子']].map(([t,x,b],i)=>`<circle cx="${x}" cy="83" r="10" fill="${i===3?'#0A0B0E':'#0047FF'}" stroke="white" stroke-width="3"/><text x="${x}" y="47" font-size="21" font-weight="650" text-anchor="middle">${t}</text><text x="${x}" y="125" font-size="17" fill="#6F7785" text-anchor="middle">${b}</text>`).join('')}</svg>
- <p class="desc">日内节律、近期到货、昨日同期和跨园区份额提供其他参照。批量与扫码间隔还用于修正预测残差。</p></div>
- <div class="col-between hairline-l"><div class="kicker">8 月 6–24 日　/　进入基础模型的天数</div>
- <div class="col gap-16">${bars(DATA.factors.slice(0,5).map((r,i)=>[r.zh,r.days,i===1?'var(--cobalt)':'#535e72']),19,n=>n+' / 19',145)}</div>
- <div class="desc"><b class="c-cobalt">上游完工信号 19 天均入选。</b>日内基准固定保留，其余信号随可用历史调整。</div></div>
- </div>
- <div class="strip3 hairline-t">
- ${[['01　动态筛选','按时间先后检验因子，用有效秩和历史天数限制入选数量。'],['02　分层稳健回归','全网 → 园区与货类 → 单线。用重加权岭回归缓解异常大单和小样本波动。'],['03　LightGBM 残差校正','只用观测完整的历史窗口学习剩余误差，最后保证累计预测不随时长下降。']].map(([h,t])=>`<div><div class="lead">${h}</div><p class="desc" style="margin-top:10px">${t}</p></div>`).join('')}</div>
- </div>`));
-
-scene('forecast',4,'上游完工信息对短期预测贡献更大',()=>{
- const i=S.horizonIdx,h=DATA.horizons[i],up=DATA.factors[1];
- return view('04.1　/　货量预测　·　不同预测时长的因子贡献','上游完工信息对短期预测的贡献更大','每 5 分钟更新一次预测。首站看最早一箱必须发车前的新增量，接货站看车辆到达前的新增量。',`
- <div class="grid-55-45"><div class="col-between"><div class="row-between"><div class="lead">基础预测的箱数贡献</div>${seg('horizonIdx',DATA.horizons.map((v,j)=>[j,v+'′']))}</div>
- <div class="col gap-20">${bars(DATA.factors.map((r,j)=>[r.zh,r.share[i],j===1?'#0047FF':'#586273']),90,v=>pct(v,2),146)}</div>
- ${call(`预测未来 <b>${h} 分钟</b>，上游项占 <b class="c-cobalt">${pct(up.share[i])}</b>。保持其他系数不动，移除这一项，箱量误差 WMAPE 上升 <b>${f(up.dWmape[i])}</b> 个百分点。`)}
- <p class="cap">8 月 6–24 日 · 按各因子绝对贡献箱数汇总。LightGBM 与单调性修正另计。</p>
- </div><div class="frame col-between">
- <div class="row-between"><div class="kicker">按时间读取累计到货量　/　示意</div><span class="head-stat c-cobalt">${h} 分钟</span></div>
- ${curve(i)}
- <div class="compare-line">${metric('上游贡献 · 5 分钟','17.14%','','c-cobalt') }${metric('上游贡献 · 180 分钟','1.75%')}</div>
- <p class="desc">用历史误差分位数给出低、中、高情景，再估计队首截止前没有新货入台的概率。</p>
- </div></div>`);
-});
-function curve(i){
- const xx=[0,5,15,30,60,120,180],yy=[0,14,38,74,138,242,328],x=h=>35+h*2.83,y=v=>221-.47*v;
- const points=m=>xx.map((v,j)=>x(v)+','+y(yy[j]*m));const mid=points(1);
- return `<svg viewBox="0 0 582 261" width="100%" aria-label="示意累计到货曲线与三情景">
- <text x="15" y="20" font-size="15" fill="#6F7785">累计新增箱数</text>
- ${[0,100,200,300].map(t=>`<line x1="35" x2="548" y1="${y(t)}" y2="${y(t)}" stroke="#D9DFE9"/><text x="26" y="${y(t)+5}" text-anchor="end" font-size="13" fill="#6F7785">${t}</text>`).join('')}
- <polygon points="${points(.72).concat(points(1.2).reverse()).join(' ')}" fill="#0047ff" opacity=".12"/><polyline points="${mid.join(' ')}" stroke="#0047ff" stroke-width="3.4" fill="none"/>
- <path d="M${x(xx[i+1])} 222 V${y(yy[i+1])}" fill="none" stroke="#B56600" stroke-width="2" stroke-dasharray="4 4"/>
- ${mid.map((p,j)=>`<circle cx="${p.split(',')[0]}" cy="${p.split(',')[1]}" r="${j===i+1?7:4}" fill="${j===i+1?'#B56600':'#0047FF'}"/>`).join('')}
- ${[0,30,60,120,180].map(v=>`<text x="${x(v)}" y="246" text-anchor="middle" font-size="15" fill="#646B78">${v}′</text>`).join('')}<text x="545" y="20" font-size="14" fill="#0047ff" text-anchor="end">低 / 中 / 高到货情景</text></svg>`;
-}
-
-scene('value',4,'首站装 390 箱的三笔运费',()=>{
- const i=S.valBar;
- return view('04.2　/　边际运费　·　8 月 6 日 13:04 的发车决策','首站装 390 箱，预计净省 <span class="c-cobalt">34.001</span> 个运费单位','先比较不同到货情景下的费用变化，再用已结算的历史数据分别校正首站成本和接货站收益。',`
- <div class="grid-60-40"><div class="frame white col-between">
- <div class="row-between"><div class="lead">园区 24 → 25 → 67</div><div class="kicker">预计运费变化 · 运费单位</div></div>
- ${renderWaterfallSVG(i)}
- <div class="row-between">${seg('valBar',[[0,'接货站'],[1,'首发站'],[2,'绕行']])}</div>
- <div class="desc" style="min-height:65px">${['沿途接货有机会让下一站少发一趟直达车。估计这笔节省时，还要扣除其他车可能提前接走的货量。','首站提前发车后还剩 152 箱。如果后车来不及接走这批货，首站可能要多发一趟车。','按实际路线收费。用 24 → 25 与 25 → 67 的运费之和，减去原本 24 → 67 的直发运费。'][i]}</div>
- </div><div class="col-between hairline-l">
- <div>${metric('首站装 390 箱　/　预计净收益','+34.001','250.899 − 159.898 − 57.000','c-cobalt','huge')}</div>
- ${point('A','不取货，原队列继续等待','在相同后续到货下，计算未来直发和剩余库存对应的费用。')}
- ${point('B','现在取货，再结算剩余队列','估计两种选择的费用差，并分别校准接货收益和首站早发代价。')}
- ${call('预计收益为正，这条路线进入候选。实际节省以车队最终结算为准。','ochre')}
- </div></div>`);
-});
-
-scene('ablate',4,'两端同时校正的运费对照',()=>view('04.2　/　边际运费　·　分项对照　·　8 月 1–24 日','两端同时校正，三个档位合计少付 <span class="c-cobalt">140,693</span>','保持原方案的派车与互斥规则不变，分别调整收益门槛、接货收益和首站成本。正数表示节省的运费。',`
- <div class="col-between" style="height:100%"><div class="grid-55-45" style="height:345px"><div class="col-between">
- <div class="lead">三档合计少付的运费</div>
- <div class="col" style="gap:30px">${bars([['统一调整门槛',54620,'#8C94A5'],['仅校正接货端',42377,'#778399'],['仅校正首发端',132208,'#202938'],['两端同时校正',140693,'#0047ff']],150000,fmt,155)}</div>
- </div><div class="hairline-l col-between">${metric('两端同时校正　/　运费单位','140,693','三个等待档位均比原方案 节省运费。','c-cobalt','huge')}
- ${call('只校正首发端，比只校正接货端多省 <b>89,831</b>。两项调整会相互影响，节省额不能直接相加。')}</div></div>
- <div>${table(['相对原方案','40 分钟','60 分钟','80 分钟','合计'],[['仅首发端','55,716','39,357','37,135','132,208'],['双端校正','59,283','35,153','46,257','140,693']],1)}
- <p class="cap" style="margin-top:14px">本组仅汇总开发期三档账单，未经题方逐车复核。通用版全月结果单独核验。</p></div></div>`));
-
-
-
-scene('match',4,'联合选线提高预计总收益',()=>{
- const joint=S.optMode==='joint',nodes=[[78,118,'A'],[244,118,'B'],[410,118,'C'],[576,118,'D']],edges=[[0,1,70],[1,2,100],[2,3,65]];
- return view('04.3　/　组合优化　·　互斥选择','联合选择两条路线，预计收益从 100 提高到 <span class="c-cobalt">135</span>','每条队列在同一轮只能分配给一个方案。选线的目标是让互不冲突的路线组合获得尽可能高的预计总收益。',`
- <div class="grid-55-45"><div class="frame white col-between"><div class="row-between"><div class="kicker">四条队列　/　教学示意</div>${seg('optMode',[['greedy','先选最高报价'],['joint','联合选择']])}</div>
-               <svg viewBox="0 0 654 224" width="100%" height="auto">
-                ${edges.map(([u,v,w],i)=>{
-                  const x1=nodes[u][0], x2=nodes[v][0], sel=joint?(i!==1):(i===1);
-                  return `<line x1="${x1}" y1="118" x2="${x2}" y2="118" stroke="${sel?'#0047FF':'#CFD5E0'}" stroke-width="${sel?4.5:2}" ${sel?'':'stroke-dasharray="6 6"'}/><rect x="${(x1+x2)/2-30}" y="66" width="60" height="27" rx="2" fill="${sel?'#0047FF':'#F6F7F9'}" stroke="${sel?'#0047FF':'#C8CDD8'}"/><text x="${(x1+x2)/2}" y="84" text-anchor="middle" fill="${sel?'#FFFFFF':'#6F7785'}" font-size="15.5" font-weight="700" font-family="var(--mono)">+${w}</text>`;
-                }).join('')}
-                ${nodes.map(([x,y,lb],i)=>{
-                  const act=joint||i===1||i===2;
-                  return `<circle cx="${x}" cy="${y}" r="31" fill="${act?'#0A0B0E':'#FFFFFF'}" stroke="${act?'#0A0B0E':'#B8C0CE'}" stroke-width="2"/><text x="${x}" y="${y+7}" text-anchor="middle" fill="${act?'#FFFFFF':'#8A92A0'}" font-size="21" font-weight="700">${lb}</text>`;
-                }).join('')}
-                <text x="327" y="196" text-anchor="middle" fill="${joint?'#0047FF':'#B56600'}" font-size="14.5" font-weight="650">
-                  ${joint ? '联合匹配选 A–B (+70) 与 C–D (+65)，总净收益 +135' : '贪心锁定 B–C (+100)，导致 A 与 D 失去搭档，错失 +35 收益'}
-                </text>
-              </svg>
-
- <div class="row-between hairline-t"><div class="eq-box" style="font-size:27px">max <sub>x ∈ Fₜ</sub> ∑<sub>e</sub> V̂ₜ(e) xₑ</div><div class="number ${joint?'c-cobalt':'c-ochre'}">+${joint?135:100}</div></div></div>
- <div class="col-between hairline-l">
- ${point('01','生成可行候选','枚举首站全装、按批次拆分、途中接货与延后发车。逐项检查容量、先进先出和最晚送达。')}
- ${point('02','按共享队列拆分冲突','不超过 14 条队列，用子集动态规划精确选择。更大分量按报价贪心，单轮保证至少取到最优报价的 1/k。')}
- ${point('03','执行和复查','即发方案登记在途预约。延后方案保留到复查时点，届时重新估价。队首到期则及时安排直发。')}
- <div class="row-between"><span class="cap">k 为一个方案最多占用的队列数</span></div>
- </div></div>`);
-});
-
-scene('follow',4,'后车预约减少 22 趟发车',()=>{
- const j=S.followPhase;
- return view('04.3　/　组合优化　·　在途预约','前车负责现货，后车只接到站时的余货','后车须晚于前车抵达，预计收益要覆盖早发、绕行和放弃其他拼车机会的成本。八月仅 20 分钟档触发这项安排。',`
- <div class="grid-55-45"><div class="frame col-between"><div class="row-between"><b class="lead">接货站的预约顺序</b>${seg('followPhase',[[0,'预约时'],[1,'前车到'],[2,'后车到']])}</div>
- <svg viewBox="0 0 716 273" width="100%" aria-label="先到车辆先取货，后车只能取剩余货的机制示意">
- <path d="M46 213 H681" stroke="#AEB6C5" stroke-width="2"/>
- ${[95,354,608].map((x,i)=>`<g opacity="${i<=j?1:.25}"><line x1="${x}" y1="58" x2="${x}" y2="215" stroke="#bbc4d1" stroke-dasharray="4 5"/>
- <circle cx="${x}" cy="213" r="${j===i?10:6}" fill="${i===2?'#B56600':'#0047ff'}"/>
- <text x="${x}" y="253" font-size="16.5" font-weight="600" text-anchor="middle">${['现货有前车覆盖','前车优先取货','后车只取余货'][i]}</text>
- <text x="${x}" y="32" text-anchor="middle" font-weight="650" font-size="19">${['登记预约','第一辆车','第二辆车'][i]}</text>
- ${Array.from({length:[4,6,3][i]},(_,k)=>`<rect x="${x-([4,6,3][i]*10)+k*20}" y="115" width="17" height="40" fill="${i===2||k>=4?'#B56600':'#0047FF'}"/>`).join('')}
- </g>`).join('')}<path d="M153 135 H267 M434 135 H543" stroke="#788192" stroke-width="2" stroke-dasharray="6 5"/>
- </svg>
- <div class="desc">${['前车余位必须足够覆盖当前在台的货。后车不能用来放宽首批货物的时限。','先到先取。车辆到站时按先进先出装货，后车无法占用前车应接的批次。','后车只接到站时实际剩下的货。若新增货不足，可能出现空停。'][j]}</div>
- <div class="cap">顺序示意　·　蓝色为预约时的现货，琥珀色为后续到货。方块仅表示先后批次。</div></div>
- <div class="col-between hairline-l"><div class="kicker c-cobalt">八月全月　/　与单车预约方案比较</div>
- <div class="compare-line">${metric('后车预约','61 次') }${metric('后车实际接货','5,526 箱')}</div>
- ${table(['20 分钟档','单车预约','允许后车预约'],[['运费','64,665,632','64,661,867'],['发车趟数','257,657','257,635'],['空停次数','26','37']])}
- ${call('整队少发 <b>22 趟</b>，净省 <b>3,765</b> 个运费单位，同时多了 <b class="c-ochre">11 次空停</b>。')}
- <p class="cap">另外八档未触发后车预约，两种方案的账单完全相同。</p></div></div>`);
-});
-
-scene('validate',4,'全月逐车核验与数据截断检验',()=>view('04.4　/　全月核验　·　车单与运费','全月车单通过核验，删去后续数据后<span class="c-cobalt">早期记录一致</span>','从 8 月 1 日空队列启动，连续排到最后一箱结清。题方程序独立重算直发基准和拼车实付，检查车单可行性。',`
- <div class="col-between" style="height:100%"><div class="strip3" style="padding:20px 0">
- ${metric('通用版　/　九档等权','5.081058%','初赛报告版为 4.804198%。','c-cobalt','huge')}
- ${metric('题方逐车检查','9 / 9','九个独立场景共核对 1,021,635 趟。','','huge')}
- ${metric('截断数据后比对','0 差异','289,459 趟发车记录逐条一致。','','huge')}</div>
- <div class="frame white col-between" style="height:285px"><div class="row-between"><div class="lead">删去未来货流，从月初重新排车</div><div class="kicker">8 月 9 日　/　保留 240 分钟缓冲</div></div>
- <svg viewBox="0 0 1386 170" width="100%" aria-label="完整与截断回放都比较8月9日08时以前的车次">
- <rect x="780" y="33" width="210" height="108" fill="#FFF2E1"/>
- ${[67,119].map((y,i)=>`<text x="4" y="${y+6}" font-size="20" font-weight="600">${i?'截断回放':'完整回放'}</text><path d="M145 ${y} H780" stroke="#0047FF" stroke-width="12"/><path d="M780 ${y} H990" stroke="#BA751D" stroke-width="12"/>${i?'':`<path d="M990 ${y} H1355" stroke="#C5CBD5" stroke-width="12"/>`}`).join('')}
- ${[[145,'8 月 1 日'],[780,'8 月 9 日 08:00'],[990,'12:00 截断'],[1330,'8 月末']].map(([x,t])=>`<text x="${x}" y="23" text-anchor="middle" fill="#555E6A" font-size="16">${t}</text>`).join('')}
- <text x="450" y="162" text-anchor="middle" fill="#0047ff" font-weight="600" font-size="18">逐车比对区间</text><text x="885" y="162" text-anchor="middle" fill="#B56600" font-size="16">缓冲区</text></svg>
- </div><div class="row-between hairline-t"><div class="lead">用可行方案和理论上界衡量剩余的节省空间。</div><span class="cap">八月包含开发期，跨月效果仍待验证。</span></div></div>`));
-
-
-
-scene('local',5,'给定候选路线，改线收益达到上界的 99.67%',()=>view('05.1　/　最优性证书　·　8 月 1–24 日独立离线实验','给定车队和候选路线，改线收益距上界仅差 <span class="c-cobalt">2,131</span>','允许直发尾车提前改道，最多再接两站。每辆车只选一种走法，同一站互相冲突的预约不能同时接受。',`
- <div class="col-between" style="height:100%">
- <div class="grid-60-40" style="height:350px">
- <div class="col-between"><div class="kicker c-cobalt">实得增量 ÷ 对偶上界　/　九档合计</div>
- <div class="c-cobalt" style="font-size:158px;line-height:1;font-weight:690;letter-spacing:-.070em">99.67<span style="font-size:92px">%</span></div>
- <div class="lead">在给定车队和候选路线下，实际节省额至少达到最优增量的 99.67%。</div></div>
- <div class="col-between hairline-l">
- ${point('01','先构造一组可行改线','选出 6,954 辆车改线，原有货物按时运到，按撤掉的直发费减新增路费结算。')}
- ${point('02','再为稀缺资源定价','给车辆与冲突预约时段定价，使每条改线的资源价格之和覆盖其收益。互斥资源最多用一次。')}
- </div></div>
- <div><div class="row-between"><b style="font-size:24px">实际增量节省　<span class="c-cobalt">647,621</span></b><b style="font-size:24px">增量上界　649,752</b></div>
- <div style="margin:17px 0 10px;display:flex;height:22px;background:#B56600"><div style="width:${100*647621/649752}%;background:#0047FF"></div></div>
- <div class="row-between"><span class="cap">0</span><span class="cap">距上界还差 0.33%</span></div></div>
- ${call('候选之外还可以换车、改时刻、重新分货。衡量全网最优性，需要另一套上界。','ochre')}
- </div>`));
-
-scene('network',5,'全网最优节约率的上下界',()=>{
- const r=DEV.find(x=>x.w===S.boundWait),u=r?r.U:meanK(DEV,'U'),h=r?r.H:meanK(DEV,'H'),b=r?r.B:meanK(DEV,'B'),max=r?Math.ceil(b*1.1*10)/10:16;
- const x=v=>35+v/max*1290;
- return view('05.2　/　全网边界　·　8 月 1–24 日　·　同一批开发期货流',`离线最优至少能省 <span class="c-cobalt">${pct(h,4)}</span>，至多能省 <span class="c-ochre">${pct(b,4)}</span>`,'一支满足约束的车队给出可达到的节约率。所有车队都必须承担的最低运费，决定了节约率的上界。',`
- <div class="col-between" style="height:100%">
- <div class="row-between"><div class="kicker">开发期同批货流　/　${r?fmtW(r):'九档等权平均'}</div>${seg('boundWait',[[0,'九档均值'],...DEV.map(d=>[d.w,d.w+'′'])])}</div>
- <svg viewBox="0 0 1380 221" width="100%" aria-label="蓝色点是可行车队，阴影是最优值可能所在区间">
- <rect x="${x(h)}" y="85" width="${x(b)-x(h)}" height="52" fill="#EDF2FF"/><path d="M35 111 H1340" stroke="#B8C1CF" stroke-width="2"/>
- <line x1="${x(h)}" x2="${x(b)}" y1="111" y2="111" stroke="#0047ff" stroke-width="3" stroke-dasharray="6 6"/>
- <text x="35" y="76" font-size="17" fill="#6F7785">直发 0%</text>
- <text x="${(x(h)+x(b))/2}" y="101" font-size="17" text-anchor="middle" fill="#0047FF">最优值的可能区间</text>
- ${[[u,'同期在线对照','#212630',false],[h,'离线可行方案','#0047FF',true],[b,'节约率上界','#B56600',true]].map(([v,label,c,up],i)=>{
- const tx=i===0?Math.max(x(v),150):i===1?Math.max(182,x(v)):Math.min(1270,x(v));
- return `<path d="M${x(v)} 111 V${up?65:157} H${tx}" stroke="${c}" stroke-width="1.8" fill="none"/><circle cx="${x(v)}" cy="111" r="8" fill="${c}" stroke="white" stroke-width="2"/><text x="${tx}" y="${up?49:191}" fill="${c}" text-anchor="middle" font-size="21" font-weight="650">${label}　${pct(v,4)}</text>`}).join('')}
- </svg>
- <div class="strip3 hairline-t">
- <div><div class="kicker">固定规则　/　信息价值</div><div class="lead" style="margin:10px 0">4.9805% → 5.6013%</div><p class="desc">九档均值。仅在完整窗口换入真实到货量，仍低于事后重排的 6.2793%。</p></div>
- <div><div class="kicker">离线重排　/　可行方案</div><div class="lead" style="margin:10px 0">${r?'该档实付 '+fmt(r.h):'重排后提高 1.2987 个百分点'}</div><p class="desc">与同期在线对照相比。预知货流后，可同时调整发车时间、装量和路线。</p></div>
- <div><div class="kicker">取货与交付次数　/　运费下界</div><div class="lead" style="margin:10px 0">${r?'该档运费下界 '+r.b.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'14.7470% → 14.7090%'}</div><p class="desc">${r?'用 1 减去运费下界与同档直发的比值，得到这一档的节约率上限。':'加入路线、时限和容量条件后，上下界仍相距 8.43 个百分点。'}</p></div>
- </div></div>`);
-});
-
-scene('road',6,'发车趟数与园区间行驶段数',()=>{
- const r=FULL[2],leg=r.tu+r.st;
- return view('06.1　/　业务边界　·　通用版八月全月　·　60 分钟档','发车少了 <span class="c-cobalt">9.90%</span>，园区间行驶段却多了 <span class="c-red">11.59%</span>','直发一趟只走一段。拼车每多停一个园区，就多走一段。判断实际拥堵程度还需要分路段、分时段的车流数据。',`
- <div class="grid-55-45"><div class="frame white col-between">
- <div class="row-between">${seg('roadView',[['freight','发车视角'],['traffic','路段视角']])}<span class="cap">机制示意 · 无实测拥堵数据</span></div>
- ${renderRoadNetworkSVG(S.roadView)}
- <p class="desc">同一条进园道路可能承接多条拼车路径。图中线宽仅演示重叠关系，实际占用需要轨迹和分时流量验证。</p>
- </div><div class="hairline-l col-between">
- ${table(['统计量','直发','通用版'],[['发车趟数',fmt(r.td),fmt(r.tu)],['中途停靠','0',fmt(r.st)],['园区间行驶段',fmt(r.td),fmt(leg)]],2)}
- <div><div class="kicker">发车趟数 + 中途停靠次数</div><div class="ink-title" style="margin-top:10px">113,091 + 26,969 = 140,060</div></div>
- <div class="hairline-t"><div class="lead">按路段和时段修正成本</div><p class="desc" style="margin-top:12px">将路线对应到实际道路，用分时车程和园区排队时间核对送达时限，再从预计收益中扣除高峰通行成本。</p></div>
- ${call('需要补采车辆轨迹、分时车速和进出园排队记录。','ochre')}
- </div></div>`);
-});
-
-scene('handling',6,'装卸时间与停靠费用对选线的影响',()=>{
- const is78=S.fee>60;
- return view('06.2　/　业务边界　·　原报告策略的独立压力试验','装卸时间限制可行路线，停靠费用影响选线','装卸耗时计入送达时间，停靠费用计入运输成本。两组试验分别按新的运营条件重新排车。',`
- <div class="col-between" style="height:100%"><div class="grid-2" style="height:490px">
- <div class="col-between"><div><div class="kicker">A　/　8 月 4–24 日独立周回放　·　九档等权</div><div class="ink-title" style="margin-top:10px">各周预留装卸时间后的节约率</div></div>
- ${table(['重排条件','4–10 日','11–17 日','18–24 日'],DATA.stress.slice(0,3).map(r=>[r.name,...r.vals.map(v=>pct(v))]),2)}
- <div class="desc">先扣除每次装卸占用的时间，再排可行路线。每站增加 10 分钟后，三周均按时交付，仍节约 <b class="c-cobalt">3.23%–4.12%</b>。</div>
- </div><div class="hairline-l col-between">
- <div><div class="kicker">B　/　八月全月　·　60 分钟档　·　原报告车队</div><div class="ink-title" style="margin-top:10px">计入停靠费用后的选线变化</div></div>
- <div class="row-between"><span>单次停靠费 · 运费单位</span>${seg('fee',[[50,'50.00'],[78.2,'78.20']])}</div>
- ${table(['处理方式','停靠次数','净节约率'],[['保留车单，事后加费','26,267',is78?'约 0%':'2.41%'],['计入报价，重新选线',is78?'10,557':'14,834',is78?'2.23%':'3.43%']],1)}
- <div class="desc">${is78?'原车队事后加费，比直发多付 43.40。重新选线后，净省 <b class="c-cobalt">683,307.60</b> 个运费单位。':'同样收取 50 个运费单位，提前计费并重选路线后，净节约率提高 <b class="c-cobalt">1.02 个百分点</b>。'}</div>
- </div></div>
- <div class="hairline-t row-between"><div class="lead">试点时分别记录装卸时长与实际收费，让调度器按现场条件重新选车。</div></div></div>`);
-});
-
-scene('pilot',6,'五个市场保留 55.28% 的节约效果',()=>view('06.3　/　试点选择　·　开发期预选　·　原报告策略 8 月 25–31 日回放','五个市场可保留全网 <span class="c-cobalt">55.28%</span> 的节约效果','市场按目的园区与货类划分。先在开发期选定五个市场，再在独立测试周让其他市场全部直发。',`
- <div class="col-between" style="height:100%"><div class="grid-55-45" style="height:330px"><div class="col-between">
- <div class="lead">只在五个市场启用拼车</div>
- ${[['占测试周直发运费的比例',25.39,'#596579'],['相对全网启用，保留的九档平均节约率比例',55.28,'#0047FF']].map(([l,v,c])=>`<div><div class="row-between"><span class="desc">${l}</span><b class="head-stat" style="color:${c}">${pct(v)}</b></div><div style="height:16px;background:#E9EDF2;margin-top:6px"><div style="height:100%;width:${v}%;background:${c}"></div></div></div>`).join('')}
- <div class="cap">仅启用五个市场 2.9384%　÷　全网启用 5.3155%　≈　55.28%</div>
- </div><div class="hairline-l col-between"><div class="kicker">优先市场　/　目的园区 × 货类</div>
- <div class="ink-title">补货发往园区 <b class="c-cobalt">3、1、16、62</b><br>非 RBC 拣货发往园区 <b class="c-cobalt">5</b></div>
- <p class="desc">等待太短，可绕行的路线少。等待太长，直发本身就容易凑满。优先选择尾车多、货流互补且绕行代价低的市场。</p></div></div>
- <div class="strip3 hairline-t">${[['01','先与实际车队并行核算','从 60 分钟档开始，在线生成建议，与实际车队并行核账。'],['02','记录现场成本','记录分时车速、进园排队、装卸时长和空停收费，重排候选。'],['03','小范围试发','逐箱核对时效，按同档直发计算净节约。换月验证后再扩大范围。']].map(([n,t,d])=>`<div><div class="lead"><span class="c-cobalt mono">${n}</span>　${t}</div><p class="desc" style="margin-top:10px">${d}</p></div>`).join('')}</div>
- </div>`));
-
-
-
-scene('e2e',7,'端到端联合训练与三种改派',()=>view('07.1　/　其他尝试　·　端到端联合学习（E2E）','三种模型改派方案的节约率均低于同期对照','决策学习可以改变误差的权重、估计动作价值，也可以直接参与候选选择。这里检验第三条路线。',`
- <div class="grid-55-45"><div class="col-between">
- <div class="kicker">联合训练　/　模型从可行候选中提出改派</div>
- <svg viewBox="0 0 735 380" width="100%" aria-label="输入通过共享网络生成箱量、事件和动作价差三个输出">
- <g fill="none" stroke="#92A0B6" stroke-width="2"><path d="M368 53 V99 M368 143 V171 H123 V206 M368 171 V206 M368 171 H613 V206 M123 267 V295 H613 V267 M368 267 V327"/></g>
- <rect x="80" y="9" width="576" height="48" fill="#EFF2F7"/><text x="368" y="40" text-anchor="middle" font-size="19">货流预测　·　库存　·　在途预约　·　全网状态</text>
- <rect x="216" y="96" width="304" height="49" fill="#10141B"/><text x="368" y="128" text-anchor="middle" font-size="21" fill="white" font-weight="660">共享编码器</text>
- ${[['箱量','两站新增箱数'],['联合事件','同时超过预报'],['动作价值','备选匹配的价差']].map(([a,b],i)=>`<rect x="${13+i*245}" y="206" width="220" height="61" fill="${i===2?'#E9EFFF':'#F3F5F8'}"/><text x="${123+i*245}" y="231" text-anchor="middle" font-size="19" font-weight="660" fill="${i===2?'#0047FF':'#0A0B0E'}">${a}</text><text x="${123+i*245}" y="254" text-anchor="middle" font-size="16" fill="#51596A">${b}</text>`).join('')}
- <rect x="147" y="327" width="442" height="49" fill="#0047FF"/><text x="368" y="359" text-anchor="middle" fill="white" font-size="19">联合训练后，对候选匹配重新排序</text></svg>
- ${call('路线生成、装车、时限与容量检查仍由显式调度器负责。')}
- </div><div class="col-between hairline-l"><div><div class="kicker c-cobalt">同条件全月回放　/　九档等权</div><div class="ink-title" style="margin-top:9px">车单全部可行，运费仍然更高</div></div>
- ${table(['方案','节约率','九档合计多付'],[['单车预约对照','5.080412%','—'],['更换拼车对象','5.055282%','51,880'],['改发车时间','5.065615%','37,758'],['增加历史收益检验','5.073216%','14,317']],0)}
- <p class="desc">与单车预约方案相比，表现最好的一组仍多发了 45 趟车。</p>
- <div class="row-between"><span class="cap">独立实验，与通用版分别统计</span></div></div></div>`));
-
-scene('paired',7,'一次改派在期末结算时转为亏损',()=>{
- const st=DATA.pwSteps[S.pwStep],v=S.pwFrozen?st.frozen:st.delta;
- return view('07.2　/　其他尝试　·　改派前后的费用追踪','只改一次配对，24 小时后省 219，期末却<span class="c-red">多付 1,215</span>','左图为 60 分钟档的一个案例，实线为各自更新估价，虚线为共用原估价。右侧为另一组独立样本。',`
- <div class="grid-55-45"><div class="frame white compact col-between">
- <div class="row-between"><b style="font-size:18px">单例　/　${v<0?'多付':v>0?'少付':'差额'} <span class="${v<0?'c-red':'c-cobalt'}">${Math.abs(v).toLocaleString('en-US')}</span></b>
- ${seg('pwFrozen',[[0,'各自更新估价'],[1,'共用原估价']])}</div>
- <canvas id="pw-canvas" style="width:100%;height:auto"></canvas>
- <div class="row-between">${seg('pwStep',DATA.pwSteps.map((s,i)=>[i,s.label]))}<span class="cap">节点代表市场</span></div>
- <div class="mini-note" style="min-height:48px">${S.pwFrozen?'两条路径共用原策略按时发布的估价系数。库存独立演化，期末改派仍省 219。':st.desc}</div></div>
- <div class="col-between hairline-l">
- ${metric('另一组检验　/　57,414 组相同初始库存下的改派','36.2%','20,770 组在计入后续拼车后，收益由正转负或由负转正。','c-red','huge')}
- <div class="compare-line">${metric('从省钱变为多付','13,183','','c-ochre') }${metric('从多付变为省钱','7,587','','c-cobalt')}</div>
- <div class="hairline-t"><div class="lead">一次改派会影响后续估价</div><p class="desc" style="margin-top:12px">库存变化会影响后续配对，结算记录还会改变下一次估价。只看短期结果，可能误判改派的收益。</p></div>
- ${call('通用版分别估算两站的运费变化，用组合优化选线，再跟踪车队实际支出。')}
- </div></div>`);
-},()=>startParallelCanvas(el('pw-canvas'),S.pwStep,!!S.pwFrozen));
-
-scene('rsi',8,'人机协作的内外两层迭代',()=>view('08.1　/　人机协作　·　由人主导的递归自改进（RSI）','内层改进调度算法，外层改进<span class="c-cobalt">验证方法</span>','每轮记录假设、改动、对照结果和失败原因。人提出假设、判断证据，AI 协助实现和复查，程序批量验证。',`
- <div class="col-between" style="height:100%">
- <svg viewBox="0 0 1462 381" width="100%" aria-label="外层复查研究假设并更新评估条件，内层设计实现并验证算法">
- <defs><marker id="loop-tip" viewBox="0 0 12 12" markerWidth="8" markerHeight="8" orient="auto" refX="10" refY="6"><path d="M0 0L12 6L0 12Z" fill="#0047FF"/></marker></defs>
- <rect x="2" y="15" width="1458" height="350" rx="3" fill="#F6F8FC" stroke="#D5DCE7"/>
- <text x="35" y="55" fill="#0047FF" font-size="20" font-weight="650">外层　·　研究方法</text>
- <text x="1425" y="55" text-anchor="end" fill="#555D6B" font-size="18">人复核失败原因，决定下一轮必须新增的检验</text>
- <rect x="53" y="90" width="1356" height="193" rx="3" fill="#fff" stroke="#D5DCE7"/>
- <text x="85" y="125" fill="#505869" font-size="17" font-weight="650">内层　·　固定实验条件，比较候选算法</text>
- ${[['人提出假设','确定对照与评价指标'],['AI 协助实现','生成可比较的策略变体'],['程序回放核验','查运费、约束与可见性'],['人判断取舍','保留、淘汰或继续试验']].map(([t,d],i)=>`<g><text x="${216+340*i}" y="188" text-anchor="middle" fill="${i===1||i===2?'#0047FF':'#0A0B0E'}" font-size="25" font-weight="680">${t}</text><text x="${216+340*i}" y="222" text-anchor="middle" fill="#555D6B" font-size="18">${d}</text>${i!==3?`<path d="M${352+i*340} 182 h58" stroke="#0047FF" stroke-width="2" marker-end="url(#loop-tip)"/>`:''}</g>`).join('')}
- <path d="M1236 241 V263 H216 V241" fill="none" stroke="#0047FF" stroke-width="1.8" marker-end="url(#loop-tip)"/>
- <path d="M1390 198 H1432 V325 H26 V198 H48" fill="none" stroke="#0047FF" stroke-width="2" marker-end="url(#loop-tip)"/>
- <rect x="436" y="303" width="590" height="43" fill="#F6F8FC"/><text x="731" y="333" fill="#0047ff" font-size="21" font-weight="650" text-anchor="middle">反例 → 修订检验方法 → 重新检查下一批候选</text></svg>
- <div class="strip3 hairline-t">${[['由人把关','提出业务假设、推导上界、审查异常，决定采用哪种方案。'],['AI 协助','实现候选策略，分析日志，寻找反例并协助编写复核脚本。'],['程序自动执行','批量回放、账单汇总、逐车合规检查和截断数据比对。']].map(([h,t])=>`<div><div class="lead">${h}</div><div class="desc" style="margin-top:8px">${t}</div></div>`).join('')}</div>
- </div>`));
-const branches=[
- ['预测误差','12 组误差都下降','九档合计多付 36,753','预测误差只能说明箱量表现，无法代替运输结果。','让改过的预测真正驱动车队，从空队列运行至结清，并与同档直发对账。','预测对照'],
- ['动作估价','24 小时后仍省 219','到期末反而多付 1,215','结算窗口太短，后续库存和估价更新都会改变结果。','从相同库存只改一次动作，追踪到结清。再共用原估价系数复跑，分开检查库存与参数反馈。','相同库存下的改派对照'],
- ['改线优化','找到能省钱的新组合','不知道还能省多少','只比较新旧账单，看不到候选集合里还剩多少空间。','为车辆与冲突时段定价。给出可行方案 647,621 与上限 649,752，明确结论的适用范围。','改线收益上界'],
- ['现场成本','标准运价下能省钱','每停一站收费后接近持平','固定车单追加费用，只能衡量原方案的敏感性。','让装卸进入时间约束，停靠费进入候选报价。在同样收费条件下重新选线，与固定车单比较。','运营条件试验']
-];
-scene('tree',8,'从收益反转到新的对照实验',()=>{
- const j=S.rsiSel,r=branches[j];
- return view('08.2　/　研究记录　·　按问题归纳的实验分支',['箱数误差下降后，再查整队实付','固定估价参数后，同一次改派在期末<span class="c-cobalt">仍省 219</span>','找到可行改线后，再为剩余收益建立上界','发现收费抵消节省后，让候选路线重新竞争'][j],['比较预测方法时，同时检验预测误差、发车趟数和车队最终运费。','让两条路径共用原估价后，期末从多付 1,215 变为少付 219。估价参数的更新会改变这次改派的结论。','用一组可行改线确定能省下的运费，再给车辆和预约时段定价，估计最多还能省多少。','将装卸时间和经停费用提前计入选线，再与原车单事后加费的结果比较。'][j],`
- <div class="grid-55-45"><div class="frame white col-between">
- <div class="kicker">回放记录　/　按研究问题分支</div>
- <svg viewBox="0 0 725 412" width="100%" aria-label="货量预测、动作估价、改线优化、现场成本四条实验分支">
- <rect x="5" y="170" width="131" height="72" rx="2" fill="#0A0B0E"/><text x="70" y="201" text-anchor="middle" fill="white" font-weight="650" font-size="19">HOLD</text><text x="70" y="225" fill="#BFC7D4" text-anchor="middle" font-size="15">历史回放</text>
- ${branches.map(([a,b,c],i)=>{const y=48+i*105,sel=i===j,co=sel?'#0047FF':'#B9C2CF';return `<g role="button" tabindex="0" aria-label="${a}实验" data-set="rsiSel" data-val="${i}" style="cursor:pointer"><path d="M136 206 H175 Q189 206 189 ${206+Math.sign(y-206)*15} V${y-Math.sign(y-206)*15} Q189 ${y} 208 ${y} H697" fill="none" stroke="${co}" stroke-width="${sel?3.2:1.6}" class="${sel?'anim-draw':''}" pathLength="1"/>
- <rect x="216" y="${y-29}" width="142" height="58" fill="${sel?'#0047FF':'#F0F3F8'}"/><text x="287" y="${y+7}" font-size="20" font-weight="650" fill="${sel?'white':'#151923'}" text-anchor="middle">${a}</text>
- <rect x="381" y="${y-42}" width="340" height="84" fill="white"/>
- <circle cx="396" cy="${y}" r="5.5" fill="${co}"/><text x="416" y="${y-7}" fill="#1F2430" font-size="18" font-weight="650">${b}</text><text x="416" y="${y+20}" fill="${sel?'#B56600':'#6B7485'}" font-size="17">${c}</text></g>`}).join('')}</svg>
- <div class="cap">每项实验都记录了原有判断、回放结果和新增检验。</div></div>
- <div class="hairline-l col-between">
- <div><div class="kicker c-cobalt">分支 0${j+1}　/　${r[5]}</div><div class="ink-title" style="margin-top:15px">${r[0]}实验</div></div>
- ${point('01','原有判断',r[1]+'。') }${point('02','回放发现',r[2]+'。'+r[3])}
- <div class="frame"><div class="kicker c-cobalt">下一轮增加的检验</div><div class="desc" style="margin-top:13px;color:var(--ink)">${r[4]}</div></div>
- ${seg('rsiSel',branches.map((b,i)=>[i,b[0]]))}
- </div></div>`);
-});
-
-scene('finale',9,'从一次装车选择到全月运费',()=>`
- <div class="s-body full-bleed"><div class="hero-wrap"><canvas id="finale-canvas" class="hero-canvas"></canvas><div class="hero-scrim"></div>
- <div style="position:absolute;left:68px;top:76px;width:775px;z-index:3">
- <div class="eyebrow" style="color:#6596ff">HOLD　/　08.06　13:04　·　园区 24 → 25 → 67</div>
- <h2 style="font-size:58px;font-weight:690;letter-spacing:-.04em;line-height:1.25;margin:18px 0 17px">首站少装 152 箱，<br>下一站接走<span style="color:#6596ff"> 330 箱。</span></h2>
- <div style="font-size:20px;color:#C4CAD6;line-height:1.7">首站 390 箱　＋　接货站 225 箱　＋　途中新增 105 箱</div>
- <div style="width:655px;height:46px;display:flex;margin:24px 0 28px;font-size:17px;font-weight:650;text-align:center;line-height:46px"><span style="width:54.1667%;background:#0047ff">390</span><span style="width:31.25%;background:#E5EAF3;color:#14171f">225</span><span style="width:14.5833%;background:#cb8124">105</span></div>
- <div style="font-size:28px;font-weight:620">两种装法都满载，余货去向影响后续运费。</div>
- <p class="hero-en" style="color:#9BA8C0;margin-top:9px">预测到货量，估算两站运费变化，再为车队联合选线。</p>
- </div>
- <div class="hero-metrics" style="grid-template-columns:1fr 1fr 1.2fr"><div><div class="hm-val accent">5.081058%</div><div class="hm-lbl">通用版 · 八月九档等权节约率</div></div>
- <div><div class="hm-val">48,664,118</div><div class="hm-lbl">每档回放箱量 · 九档逐车核验通过</div></div>
- <div style="text-align:right"><div style="font-size:27px;font-weight:650">谢谢各位评委</div><div style="margin:7px 0 12px;font-size:16px;color:#BDC7D9">Polynomads　·　何家骏　马宇啸　·　浙江大学</div></div></div>
- </div></div>`,()=>startHeroCanvas(el('finale-canvas'),'hold',true),true);
-
+facts('score',3,`九种等待时限下都省了钱，平均节约 <span class="key">${pct(meanK(FULL,'U'))}</span>`,
+ '同一批八月货物，分别试九种等待上限。每次和相同时限的直发比，再把九个节约率取平均。',
+ ()=>{const r=FULL.find(row=>row.w===S.resultWait)
+ return pair(`<p class="curve-note">通用版运费节约率，横轴为等待上限（分钟）</p>${ninePlot()}
+ <p class="point-note" aria-live="polite">最多等 <b>${r.w} 分钟</b>，比直发省 <b>${pct(r.U)}</b>。</p>`,
+ `<div class="side">${line('时间太紧','车来不及绕路，能一起走的货少。')}
+ ${line('<span class="a">80 分钟档节约率最高</span>','有时间绕路接货，也有足够的空位可用。')}
+ ${line('时间再宽裕一些','各站自己也容易凑满，拼车的优势变小。')}</div>`,'wider')},
+ '<b>九档车单都通过了题方检查。</b> 再删去未来数据重跑，核对过的早期发车记录完全一致。')
+facts('bound',3,'如果提前知道所有到货，最多能省多少？',
+ '单独取 8 月 1 至 24 日的货，允许看完所有到货记录再排车。仍然比较九档平均节约率。',
+ ()=>pair(`<div class="tag">我们排出的可行方案</div>
+   <div class="big key">${pct(meanK(DEV,'H'))}</div>
+   <p class="detail">我们重新安排发车时间、装货量和路线，排出了一份符合所有约束的车单。</p>`,
+   `<div class="tag">理论上界，未必能达到</div>
+    <div class="big">${pct(meanK(DEV,'B'))}</div>
+    <p class="detail">每辆车装得有限，取货和送货至少要跑一定的趟数。这部分运费省不掉。</p>`),
+ '最好的离线排法能省多少，只能确定在这个区间里。<b>实际派车时，下一批货还得靠预测。</b>')
+facts('paradox',4,'货量预测得更准，就一定更省钱吗？',
+ '开发期，我们把仓库的上游完工记录加进预测模型，派车规则保持不变。',
+ ()=>pair(`<div class="place">先看预测</div><div class="big key">12 组都更准</div>
+    <p class="detail">两种货物、六种预测时长。<br>每一组的两项误差都下降了。</p>`,
+   `<div class="place">再看九档回放的总账</div><div class="big loss">多发了 83 趟</div>
+    <p class="detail">车队总运费也涨了。哪怕只差几箱，<br>也可能刚好要多发一辆车。</p>`),
+ '于是我们想，<b>能不能直接让模型学，怎么派车更省钱？</b>')
+facts('e2e',4,'让模型选拼车搭档，效果怎么样？',
+ '在端到端决策实验（E2E Decision）里，调度器找出合规的路线，模型根据预计运费给它们排序。',
+ ()=>item('怎么学？','同样的库存，一次选这条路线，一次不选。让模型学习后续的运费差。')+
+ item('让它改什么？','试过换拼车对象、调整发车时机，也试过只采纳过去多次省钱的建议。')+
+ item('<span class="key">结果怎么样？</span>','三种方案都合规。和同条件的单车预约方案相比，三种方案省的钱都更少。'),
+ '我们决定保留原来的选线方式。复盘时发现，<b>只看短期账单，很容易选错。</b>')
+facts('lag',4,'只换一次搭档，为什么后来反而多花了钱？',
+ '在另一次 60 分钟档回放里，两边从相同库存出发。我们只改了一次配对，之后各自照常派车。',
+ ()=>pair(`<div class="place">一天后对账（运费单位）</div><div class="big key">少付 219</div>
+    <p class="detail">如果这时就给模型打分，<br>它会认为这次改派值得做。</p>`,
+    `<div class="place">等最后一箱运完再对账</div><div class="big loss">多付 1,215</div>
+    <p class="detail">余货去了不同的地方，后面的车<br>能接到的货也变了。</p>`),
+ '过去的账单还会影响系统对下一趟车的估价。<b>这笔钱的变化，跟估价更新有关吗？</b>')
+facts('rsi',4,'这次反转，促使我们多做一组对照',
+ '这就是人主导的递归自改进（RSI）。每轮发现的误判，都会帮我们设计下一轮检验。',
+ ()=>item('内层改派车策略','改一次配对，让两边各自更新估价。算到结清时，改派多付了 1,215。')+
+ item('外层改检验方法','这次两边用同一套估价参数，库存各自变化。结清时，改派反而省了 219。')+
+ item('<span class="key">下一轮怎么做？</span>','保留这组对照，分开检查余货变化和估价更新对最终账单的影响。'),
+ '<b>人提出假设并决定取舍</b>，AI 协助写代码、找反例。下一步，我们把现场装卸时间也算进去。')
+facts('field',5,'接货时多停几分钟，还来得及吗？',
+ '赛题按标准车程计时，途中装卸不额外算时间。到了现场，进园排队和装货都会占用时间。',
+ ()=>pair(`<div class="place">八月九档回放，有多少趟拼车时间很紧？</div>
+    <div class="big key">约九成</div><div class="lede">这些车上至少有一箱货，<br>送到时离截止不到 5 分钟。</div>`,
+    line('用早期方案做一次压力测试','每站预留 10 分钟装卸时间，再重新排车。')+
+    line('三周都按时交付，节约率下降','分三周重跑，九档平均节约率仍有 <b class="a">3.23% 至 4.12%</b>。')),
+ '现场每停一次还可能收费。<b>把耗时和费用都算进去，再决定这站值不值得停。</b>')
+facts('trial',5,'试点可以从哪几批货开始？',
+ '按目的地和货类，我们在开发期选出四组补货、一组拣货。测试周只给这五组拼车，其余货照常直发。',
+ ()=>pair(`<div class="place">只在五组货上试，能保留多少收益？</div>
+    <div class="big key">约 55%</div><div class="bartrack split-share"><i style="width:55.11%"></i></div><div class="detail">以全网启用 HOLD 的节约效果为基准</div>
+    <div class="small-caption" style="margin-top:19px">比较测试周两种方案的九档平均节约率</div>`,
+    line('先用 60 分钟档做对照','系统给出派车建议，现场继续按原计划跑。记录排队、装卸时间和每次停靠的成本。')+
+    line('核对时效和净节省','每箱都能按时送到，扣完额外费用还能省钱，<br>就可以小范围试发。')),
+ '我们用八月的一部分数据开发了算法。<b>扩大试点前，还要换一个月的货流再验证。</b>')
+scene('final',5,'回到那 152 箱',()=>`<canvas id="finale-canvas" class="cover-map" aria-hidden="true"></canvas>
+ <div class="cover-copy close-copy">
+ <div class="meta">回到那辆车</div>
+ <h2>那 <em>152 箱</em>留在哪，<br>会影响下一趟车。</h2>
+ <p class="subhead">HOLD 把两站后续的运费一起算。<br>八月回放中，对比相同时限下的直发，<br>通用版九档平均节约了 <strong style="color:white">${pct(meanK(FULL,'U'))}</strong> 的运费。</p>
+ <div class="team">谢谢各位评委<br><small>Polynomads　何家骏　马宇啸</small></div>
+ </div><div class="map-note">8 月 6 日的回放案例</div>`,()=>startHeroCanvas(el('finale-canvas'),'hold',true),true)
 
 
 const block=(h,t)=>`<div class="proof-block"><h4>${h}</h4>${t}</div>`;
@@ -1636,7 +879,7 @@ const VAULT=[
  table(['等待','同档直发','拼车实付','节省运费','节约率','直发趟数','实发趟数','中途停靠','车单错误'],FULL.map(r=>[fmtW(r),fmt(r.d),fmt(r.u),fmt(r.d-r.u),pct(r.U,6),fmt(r.td),fmt(r.tu),fmt(r.st),0]),2,'dense')+foot('九档节约率分别计算后取算术平均，得到 '+pct(meanK(FULL,'U'),6)+'。同一批货在九种条件下独立回放，合计费用不能当作一份月度预算。'))},
  {name:'全月核验',render:()=>block('通用版　·　八月全月核验',
  `<p>13 项输入文件校验值一致。用题方程序复算十档直发，逐档与公布基准一致。九档拼车和九档随包直发车单分别通过题方逐车核验。拼车九档合计 1,021,635 趟，题方重算实付 253,677,430。</p>
- <p>按 8 月 9 日 12 时截断原始输入，独立重跑。预留 240 分钟，比较 8 月 9 日 08 时前的 289,459 趟。记录差异与未映射数均为 0。该检验覆盖指定截断点及其前缀。</p>`)+
+ <p>按 8 月 9 日 12 时截断原始输入，独立重跑。预留 240 分钟，比较 8 月 9 日 08 时前的 289,459 趟。同时比较 43,326,180 条预测。车单与预测的比对结果均一致。该检验覆盖指定截断点及其前缀。</p>`)+
  block('三种预约与选线方案的同档对照',table(['八月全月同档直发为基准','九档等权','九档实付之和','与通用版的实付差'],[['早期通用方案','5.063711%','253,731,704','54,274'],['单车预约方案','5.080412%','253,681,195','3,765'],['通用版','5.081058%','253,677,430','0']],2,'dense')+foot('早期方案与通用版在同一环境下回放。单独评估后车预约时，只比较后两行的运费差额 3,765。'))},
  {name:'最优性证明',render:()=>block('1　单线路、固定容量、先进先出、逐箱等待上限相同',
  `<p>记 A(t) 为截至 t 的累计入台量，rᵢ 为第 i 箱入台时刻，qₘ 为前 m 趟累计装走的箱数，C 为容量。未运完时，直发基准满足</p>
@@ -1655,8 +898,8 @@ const VAULT=[
  <p>计算的是边际运费代理值。全队能否兑现该报价，只能通过后续回放来检验。</p>`)},
  {name:'预测反例',render:()=>block('预测误差　·　加入上游完工信息前后　·　8 月 1–24 日',
  table(['预测时长','RBC 原 WMAPE','加入上游后','补货原 WMAPE','加入上游后'],DATA.paradoxErr.map(([t,...a])=>[t+' 分钟',...a.map(v=>pct(v))]),-1,'dense')+
- foot('12 个窗口组的 WMAPE 和 RMSE 均降低。固定同一调度器后，九档平均节约率从 4.985536% 降至 4.962161%。其中 WMAPE 衡量绝对误差总量相对实际箱量的比例，RMSE 为均方根误差。'))+
- block('固定调度规则下的预测信息对照','<p>只看现货 3.1226%，日内均值 3.8137%，多因子预测 为 3.8656%，每个查询窗口提供未来箱量真值为 4.1267%。真实未来箱量只用于诊断。这组实验的调度规则与上表不同，仅比较组内变化。</p>')},
+ foot('12 个窗口组的 WMAPE 和 RMSE 均降低，九档合计多发 83 趟，多付 36,753 个运费单位。固定同一调度器后，九档平均节约率从 4.985536% 降至 4.962161%。其中 WMAPE 衡量绝对误差总量相对实际箱量的比例，RMSE 为均方根误差。'))+
+ block('固定调度规则下的预测信息对照','<p>只看现货 3.1226%，日内均值 3.8137%，多因子预测为 3.8656%，每个查询窗口提供未来箱量真值为 4.1267%。真实未来箱量只用于诊断。这组实验的调度规则与上表不同，仅比较组内变化。</p>')},
  {name:'因子归因',render:()=>block('基础模型各项绝对箱量贡献占比　·　8 月 6–24 日',
  table(['因子','入选日数',...DATA.horizons.map(v=>v+' 分钟')],DATA.factors.map(r=>[r.zh,r.days+'/19',...r.share.map(v=>pct(v))]),1,'dense')+
  foot('每个窗口内取各项折算箱数的绝对值，按期限汇总后除以各项总和。基础项之外的 LightGBM 残差与单调修正单独核算。'))+
@@ -1670,7 +913,7 @@ const VAULT=[
  block('运费下界的推导依据','<p>根据车辆容量和时间窗，计算各站至少需要几次取货、目的地至少需要几次交付。再给这些必要服务定价，使任一路线能完成的服务总价都不超过这条路线的成本。这样，所有必要服务的总价就给出了车队运费的下界。</p>')},
  {name:'运营压力',render:()=>block('原报告策略　·　8 月三周分别重新排车',
  table(['试验条件','8 月 4–10 日','11–17 日','18–24 日'],DATA.stress.map(r=>[r.name,...r.vals.map(v=>pct(v))]),1,'dense')+foot('每周、每档各自对比同条件直发。货量扰动同步改变入台和上游完工记录，晚报试验只推迟上游消息可见时刻。'))+
- block('路网与停靠费用的核算方法','<p>现场需分别获取公里数、路段通行时间、出入口排队、装卸和空停成本。把等待与通行耗时加入硬时限，再最小化运费、停靠费和分时路段附加成本之和。实际拥堵效应尚待现场数据验证。装卸与收费对照使用原报告车队，不能套用通用版 26,969 次停靠进行复算。</p>')},
+ block('路网与停靠费用的核算方法','<p>现场需分别获取公里数、路段通行时间、出入口排队、装卸和空停成本。把等待与通行耗时加入硬时限，再最小化运费、停靠费和分时路段附加成本之和。实际拥堵效应尚待现场数据验证。早期方案的 60 分钟档单独检验了停靠收费。每停一次加 78.20 个运费单位，按原路线跑与直发基本持平。先把费用算进选线再排车，净节约率为 2.23%。这组试验与最终通用版分开统计。</p>')},
  {name:'联合学习',render:()=>block('三类目标与可行性边界',`<p>代价敏感学习按高估与低估的实际代价区分误差。双端价值学习校正局部边际费用。联合模型同时学习两站新增量、联合超预报事件与候选匹配的价差修正。</p>
  ${eq('联合目标示意　L = λ₁ L<sub>volume</sub> + λ₂ L<sub>event</sub> + λ₃ L<sub>decision</sub>')}
  <p>用决策后 W、1.5W、2W、2.5W、3W 五个窗口的平均费用差构造训练信号。模型参与候选选择，原调度器仍负责生成路线、合法装载与约束检查。全局组合求解仍由显式算法承担。</p>`)+
@@ -1690,11 +933,47 @@ VAULT.push({name:'单车追溯',render:()=>block('8 月 6 日　·　60 分钟�
 });
 
 
+// These supporting exhibits are opened only on request. Each key maps to the most useful exhibit.
+VAULT.push(
+{name:'版本比较',render:()=>block('通用版和网格版怎样选策略？',
+ `<p>通用版按统一逻辑选择路线、装载量和发车时间。网格版将 9 种等待上限和 3 种货类分成 27 组。每组用开发期运费最低的候选策略，选定后再跑测试周和全月。</p>`+
+ table(['货流范围','通用版平均节约率','网格版平均节约率'],[['开发期（8 月 1 至 24 日）','5.003831%','5.085778%'],['测试周（8 月 25 至 31 日）','5.331718%','5.321850%'],['全月连续回放','5.081058%','5.137640%']],2,'dense')+
+ foot('九档分别比较同期同档直发，再对节约率等权平均。网格版全月有七档省得更多，但在测试周平均节约率略低。'))+
+ block('三期结果为什么不能直接相加？',`<p>全月从零开始，跨日保留车辆和库存。单跑测试周时保留前 24 天到货历史，重置库存、在途车辆和运费估值模型。两种实验起点不同。</p><p>开发期和测试周都参与了方案比较。报告中的跨月推广仍是待验证的建议。</p>`)},
+{name:'滚动预测',render:()=>block('一天开始时，哪些历史可以用？',`<p>线路没有历史时，从首次有货开始，按近期入台速度估计。此后只用前一天及更早已结清的样本拟合参数，日内使用当前时刻已经看到的完工和扫码记录。</p>
+ <p>29 个候选因子包括 13 项历史日内规律、11 项短期与跨园区变化、4 项当天进度和 1 项上游已完工待入台量。8 月 6 至 24 日，每天选入 3 至 5 项。上游信号缺少目的地，按历史搬运时长和去向比例分配高于或低于平常的部分。</p>`)+
+ block('如何得到一条可以随时查询的预测曲线？',`<p>先在全网、园区与货类、单条线路三个层面做稳健岭回归。再用最近至多 10 个历史日中已完整观察的窗口，训练 LightGBM 预测标准化残差。可用训练日不足 2 天时沿用基础预测。</p>
+ <p>每 5 分钟更新一次累计到货量。对 5、15、30、60、120、180 分钟的预测做单调修正，再线性插值。查询任意一段时间时，取累计值之差。另据历史误差和批量给出三种情景，并估计没有新增货物的概率。</p>
+ <p>有新货入台、车到站或临近截止时都能重新算账。发车无需等到下次更新预测。</p>`)},
+{name:'在途预约',render:()=>block('什么时候可以让满车的货等一等？',`<p>只在来车已经出发且有余位、能赶在队首直发截止前到站、接走后剩下的货不足一整车时，才暂缓满载直发。若等不及，最早到期的货先直发。</p>
+ <p>车辆预约只登记到达时间和实际余位，装上车才扣库存。各站按先到先装的顺序提货。绕路消耗等待时间，车程加上等待仍须满足每一箱的送达期限。</p>`)+
+ block('为什么有时安排第二辆车？',`<p>前车能覆盖现有库存，后车比前车晚到，只接到站时剩下的实货。八月只有 20 分钟档触发。后车可能扑空，不能把预计新增的货当成已装车的货。</p>`+
+ table(['20 分钟档，全月','发车趟数','空停次数','总运费'],[['只允许一辆车预约','257,657','26','64,665,632'],['允许后车预约','257,635','37','64,661,867']],1,'dense')+
+ foot('后车预约 61 次，实接 5,526 箱。全车队少发 22 趟，多了 11 次空停，净省 3,765 个运费单位。'))},
+{name:'改派结果',render:()=>block('端到端决策的同条件全月实验',table(['方案','九档平均节约率','比单车预约多付的运费'],[['单车预约对照','5.080412%','0'],['换拼车对象','5.055282%','51,880'],['调整发车时间','5.065615%','37,758'],['加入历史收益检查','5.073216%','14,317']],0,'dense')+
+ foot('这里的对照是单车预约。九档分别模拟同一批八月货，运费差按九档合计。三种改派都符合运输约束，未取代最终通用版。'))+
+ block('同一份起始库存，只改一次配对',`<p>先让两条路径各自更新估价，一天后少付 219，最终多付 1,215。再让库存分别变化，但两边共用原策略在各时点发布的估价参数，最终仍少付 219。切换估价更新方式改变了这一个案例的结论。</p>
+ <p>在 RSI 的内层，团队比较不同派车方案。在外层，团队用反例修订实验条件，下一轮加入结清检查和共用估价参数的对照。团队负责假设、证据判断和取舍，AI 协助写代码和分析记录。</p>`)},
+{name:'试点成本',render:()=>block('先试哪五组？',`<p>发往园区 3、1、16、62 的补货，以及发往园区 5 的非 RBC 拣货。按开发期账单预选，五组占测试周全网直发费用的 25.39%。</p>`+
+ table(['8 月 25 至 31 日，通用版','九档平均节约率','相对全网启用保留的效果'],[['全部市场拼车','5.3317%','100%'],['仅五个市场拼车','2.9381%','55.11%']],1,'dense')+
+ foot('55.11% 是两种覆盖范围下平均节约率的比值。早期方案的同类实验为 55.28%。采用 60 分钟档时，仅五个市场拼车在测试周节省 198,610 个运费单位。'))+
+ block('少发车和少走路有什么区别？',`<p>通用版 60 分钟档全月少发 9.90% 的车，但每次停靠都增加一段行驶。113,091 趟车加 26,969 次停靠，共 140,060 个园区间行驶段，增加 11.59%。据此还不能判断实际拥堵或排放。</p>
+ <p>固定这份车单时，2,063,103 除以 26,969，平均每停一次约可承担 76.50 个运费单位。每次加收 50，净节约率降到 2.33%。如果重新排车，结果会变化。</p>`)},
+{name:'离线对照',render:()=>block('开发期全网，给算法更早的信息有多少帮助？',table(['8 月 1 至 24 日，九档平均','节约率','能说明什么'],[['同期早期在线策略','4.9805%','只看当时可用的信息'],['完整窗口换入真实到货量','5.6013%','固定决策规则，检验到货信息的价值'],['事后重排车次和装载','6.2793%','一份实际可执行的离线排法'],['节约率理论上界','14.7090%','由每种合法排法都要承担的必要成本推出']],2,'dense')+
+ foot('开发期使用的早期在线对照和全月最终版口径不同。6.2793% 到 14.7090% 是离线最优节约率所在区间，不能据此承诺线上节约率。'))+
+ block('99.67% 这个数字适用于哪里？',`<p>另一个实验固定车队和候选改线路线，允许直发尾车最多再接两站。实际选中的改线额外节约 647,621，利用车辆和预约时段的对偶价格得到上界 649,752。</p>
+ <p>在这个限定范围内，已经拿到最优增量的至少 99.67%。允许重新分货、换车或改变候选集以后，这个保证不再适用。全网最优值依然未知。</p>`)}
+)
+
+// Reference order follows the narrative, independently of the page order in the original.
+const refOrder=[10,3,5,12,6,2,13,1,0,11,16,7,4,9,14,8,15];
+const byTopic=refOrder.map(i=>VAULT[i]);
+VAULT.splice(0,VAULT.length,...byTopic);
 function printVault(){
- const names=['八月全月 · 同档直发对照','逐车核验与数据截断检验','三种不同范围的理论保证','平均箱量与期望运费的区别','精度与运费的对照','基础因子的多尺度贡献','历史对照与在线执行步骤','开发期全网运费下界','真实运营条件的独立压力试验','联合训练与改派结算对照','还原 13:04 的发车报价'];
+ const names=['八月全月 · 同档直发对照','逐车核验与数据截断检验','三种不同范围的理论保证','平均箱量与期望运费的区别','精度与运费的对照','基础因子的多尺度贡献','历史对照与在线执行步骤','开发期全网运费下界','真实运营条件的独立压力试验','联合训练与改派结算对照','还原 13:04 的发车报价','比较两种派车策略','从冷启动到当日预测','第二辆车什么时候可以来？','改派实验与后续核验','试点选择与停靠成本','离线实验能说明什么？'];
  return VAULT.map((v,i)=>`<article class="page appendix">
  <header class="mast"><div class="brand"><div class="brand-mark">${logoSVG(false)}HOLD</div><span class="brand-sub">技术附录　/　${v.name}</span></div><span class="slide-idx">Q${pad2(i+1)}　/　${pad2(VAULT.length)}</span></header>
- <div class="append-body"><div class="eyebrow">POLYNOMADS　/　答辩备查</div><h2>${names[i]}</h2><div class="append-content">${v.render()}</div></div></article>`).join('');
+ <div class="append-body"><div class="eyebrow">POLYNOMADS　/　答辩备查</div><h2>${names[refOrder[i]]}</h2><div class="append-content">${v.render()}</div></div></article>`).join('');
 }
 function fitAppendix(root){
  root.querySelectorAll('.append-content').forEach(c=>{c.style.transform='';const h=c.scrollHeight;if(h>670)c.style.transform='scale('+(670/h)+')';});
@@ -1707,16 +986,20 @@ const pad2 = n => String(n).padStart(2,'0');
 const logoSVG = dark => `<svg width="22" height="16" viewBox="0 0 44 33" fill="none"><path d="M2 30L15 3H24L11 30Z M21 30L34 3H43L30 30Z" fill="${dark?'#FFFFFF':'#0A0B0E'}"/><path d="M14 21L19 12H33L28 21Z" fill="${dark?'#3B76FF':'#0047FF'}"/></svg>`;
 
 
-const referenceForPage=[0,0,2,10,4,3,6,5,5,10,6,2,1,1,2,7,8,8,8,9,9,9,9,0];
-let returnTo=null;
+
+const refNames={front:'全月九档',task:'最优性证明',first:'单车追溯',truck:'单车追溯',compare:'单车追溯',space:'边际运费',signals:'因子归因',learn:'滚动预测',value:'单车追溯',match:'最优性证明',replay:'全月核验',fees:'全月九档',score:'全月九档',bound:'离线对照',paradox:'预测反例',e2e:'改派结果',lag:'联合学习',rsi:'改派结果',field:'运营压力',trial:'试点成本',final:'版本比较'}
+const referenceForPage=SCENES.map(s=>VAULT.findIndex(v=>v.name===refNames[s.key]))
+let returnTo=null
 function buildSlideHTML(sc,idx,animate){
- const a=ACTS[sc.act-1],dark=!!sc.dark;
+ const a=ACTS[sc.act-1],dark=!!sc.dark
  return `<article class="page${dark?' dark-cover':''}${animate?' in':''}" aria-label="${pad2(idx+1)} ${sc.title}">
- <header class="mast"><div class="brand"><span class="brand-mark">${logoSVG(dark)}HOLD</span><span class="brand-sub">${a.full}</span></div>
- <div class="act-track" aria-label="章节进度">${ACTS.map(x=>`<span ${x.id===a.id?'class="active" aria-current="step"':''}>${x.name}</span>`).join('')}</div>
- <span class="slide-idx">${pad2(idx+1)} / ${pad2(SCENES.length)}</span></header>
- ${sc.render()}</article>`;
+ ${dark?'':`<header class="mast">
+ <div class="brand"><span class="brand-mark">${logoSVG(false)}HOLD</span></div>
+ <nav class="only-live" aria-label="章节">${ACTS.map(x=>`<button data-jump="${SCENES.findIndex(sc=>sc.act===x.id)}" ${x.id===a.id?'aria-current="step"':''}>${x.name}</button>`).join('')}</nav>
+ <span class="slide-idx">${a.name}　 ${pad2(idx+1)} / ${pad2(SCENES.length)}</span></header>`}
+ ${sc.render()}</article>`
 }
+
 function renderControls(){
  const icon=d=>`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
  const small=(key,desc,label,path)=>`<button data-act="${key}" title="${desc}">${icon(path)}${label}</button>`;
@@ -1724,7 +1007,7 @@ function renderControls(){
  bar.setAttribute('role','navigation');bar.setAttribute('aria-label','演示控制');
  bar.innerHTML=`<div class="rail-side">
  ${small('outline','目录 (O)','目录','M4 5H6M10 5H21M4 12H6M10 12H21M4 19H6M10 19H21')}
- ${small('vault','本页相关资料 (Q)','答辩资料','M3 4h6l3 2 3-2h6v15h-6l-3 2-3-2H3zM12 6v15')}
+ ${small('vault','本页相关资料 (Q)','备查 <span id="ref-label">Q</span>','M3 4h6l3 2 3-2h6v15h-6l-3 2-3-2H3zM12 6v15')}
  <span class="rail-spacer"></span>
  ${small('full','切换全屏 (F)',document.fullscreenElement?'退出全屏':'全屏','M8 3H3V8M16 3H21V8M3 16V21H8M16 21H21V16')}
  ${returnTo!==null&&returnTo!==pos?`<button class="back" data-act="back">↶　返回第 ${returnTo+1} 页</button>`:''}
@@ -1739,7 +1022,7 @@ function renderLive(animate=true){
  stopRAF();const sc=SCENES[pos];
  el('live').innerHTML=buildSlideHTML(sc,pos,animate);
  el('progress').firstElementChild.style.width=((pos+1)/SCENES.length*100)+'%';
- document.title=`HOLD · ${pad2(pos+1)}　${sc.title}`;
+ document.title=`HOLD 现场答辩　 ${pad2(pos+1)}　${sc.title}`;
  document.body.classList.toggle('paused',paused);document.body.classList.toggle('skip-anim',skipAnim);
  document.body.classList.toggle('dark-mode-ctrl',!!sc.dark);
  renderControls();
@@ -1757,7 +1040,7 @@ function moveBy(delta){
  jump(pos+delta);
 }
 function resetCurrent(){
- const def=defaultState(),fields={front:['heroMode'],score:['resultWait'],task:['taskRoute'],truck:['caseLoad'],step:['stepX'],forecast:['horizonIdx'],value:['valBar'],match:['optMode'],follow:['followPhase'],network:['boundWait'],road:['roadView'],handling:['fee'],paired:['pwStep','pwFrozen'],tree:['rsiSel']};
+ const def=defaultState(),fields={task:['taskRoute'],match:['optMode'],score:['resultWait']};
  for(const k of fields[SCENES[pos].key]||[])S[k]=def[k];
  paused=false;renderLive(true);
 }
@@ -1775,16 +1058,16 @@ function openModal(type,tabIdx){
  let head,sub,content;
  if(type==='outline'){
   head='演示目录';
-  sub=`共 ${SCENES.length} 页　·　选中任意一页后，可从底部返回第 ${pos+1} 页`;
+  sub=`共 ${SCENES.length} 页　选中任意一页后，可从底部返回第 ${pos+1} 页`;
   const groups=ACTS.map(a=>{
    const items=SCENES.map((s,i)=>({s,i})).filter(z=>z.s.act===a.id);
    return `<div class="outline-act"><div class="outline-act-h"><span>${a.full}</span></div>
    ${items.map(({s,i})=>`<button class="outline-btn ${pos===i?'now':''}" data-jump="${i}" ${i===pos?'aria-current="page"':''}><span class="num">${pad2(i+1)}</span><span>${s.title}</span><span class="tm">${i===pos?'当前页':''}</span></button>`).join('')}</div>`;
   });
-  content=`<div class="outline-grid"><div>${groups.slice(0,4).join('')}</div><div>${groups.slice(4).join('')}</div></div>`;
+  content=`<div class="outline-grid"><div>${groups.slice(0,2).join('')}</div><div>${groups.slice(2).join('')}</div></div>`;
  }else{
-  head='答辩资料';
-  sub=`第 ${pos+1} 页　·　${sc.title}`;
+  head='实验与数据备查';
+  sub=`第 ${pos+1} 页　${sc.title}`;
   content=`<div class="vault-tabs">${VAULT.map((v,i)=>`<button data-vault-tab="${i}" aria-pressed="${i===S.vaultTab}" class="${i===S.vaultTab?'active':''}">${v.name}</button>`).join('')}</div><div>${VAULT[S.vaultTab].render()}</div>`;
  }
  m.innerHTML=`<div class="overlay-head"><div><h2 id="modal-title">${head}</h2><div class="cap" style="margin-top:6px">${sub}</div></div><button class="overlay-close" data-act="close">返回第 ${pos+1} 页　Esc</button></div>${content}`;
@@ -1803,15 +1086,16 @@ document.addEventListener('click',e=>{
   const actions={prev:()=>moveBy(-1),next:()=>moveBy(1),outline:()=>openModal('outline'),vault:()=>openModal('vault'),close:closeModal,full:toggleFull,back:()=>{if(returnTo!==null)jump(returnTo)}};
   actions[d.act]?.();return;
  }
- if(d.jump!==undefined&&modalType==='outline'){
-  const dest=Number(d.jump);if(dest===pos){closeModal();return}
+ if(d.jump!==undefined){
+  const dest=Number(d.jump);if(dest===pos){if(modalType)closeModal();return}
   returnTo=pos;jump(dest);return;
  }
  if(d.vaultTab!==undefined&&modalType==='vault'){openModal('vault',+d.vaultTab);return}
  if(d.set!==undefined&&!modalType){
   const key=d.set;const value=typeof S[key]==='number'?Number(d.val):d.val;
   if(S[key]===value)return;
-  S[key]=value;renderLive(false);
+  const refocus=e.detail===0; S[key]=value;renderLive(false);
+  if(refocus)el('live').querySelector('[data-set="'+key+'"][data-val="'+value+'"]')?.focus({preventScroll:true});
  }
 });
 document.addEventListener('keydown',e=>{
@@ -1820,6 +1104,7 @@ document.addEventListener('keydown',e=>{
  if(k==='escape'){if(modalType){e.preventDefault();closeModal()}else if(isSlider)e.target.blur();return}
  if(modalType){
   if(({o:'outline',q:'vault'})[k]===modalType){e.preventDefault();closeModal()}
+  if(modalType==='vault'&&['arrowright','arrowleft'].includes(k)){e.preventDefault();openModal('vault',(S.vaultTab+(k==='arrowleft'?-1:1)+VAULT.length)%VAULT.length);return}
   if(k==='tab'){
     const items=Array.from(el('modal').querySelectorAll('button:not(:disabled)'));
     if(e.shiftKey&&e.target===items[0]){e.preventDefault();items.at(-1)?.focus()}
@@ -1827,7 +1112,7 @@ document.addEventListener('keydown',e=>{
   }
   return;
  }
- if(k==='enter'&&e.target.getAttribute?.('role')==='button'){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
+ if((k==='enter'||k===' ')&&e.target.getAttribute?.('role')==='button'){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
  if(isSlider&&['arrowleft','arrowright','arrowup','arrowdown','home','end'].includes(k))return;
  const action=({' ':()=>moveBy(1),arrowright:()=>moveBy(1),arrowdown:()=>moveBy(1),pagedown:()=>moveBy(1),arrowleft:()=>moveBy(-1),arrowup:()=>moveBy(-1),pageup:()=>moveBy(-1),backspace:()=>moveBy(-1),home:()=>jump(0),end:()=>jump(SCENES.length-1),o:()=>openModal('outline'),q:()=>openModal('vault'),f:toggleFull,p:togglePause,r:resetCurrent,s:()=>{skipAnim=!skipAnim;renderLive(false)}})[k];
  if(action){e.preventDefault();if(!e.repeat)action()}
@@ -1855,7 +1140,7 @@ window.addEventListener('resize', setScale);
 
 function togglePause(){paused=!paused;document.body.classList.toggle('paused',paused);if(paused){stopRAF();renderControls();}else renderLive(false);}
 function renderPrint(){
- if(el("paper").children.length){fitAppendix(el("paper"));return;}
+ if(el('paper').children.length){fitAppendix(el('paper'));return;}
  printing=true;
  const savedS=S;
  S=defaultState();
@@ -1863,7 +1148,7 @@ function renderPrint(){
  const p=el('paper');
  startHeroCanvas(p.querySelector('#hero-canvas'),'hold',false);
  startHeroCanvas(p.querySelector('#finale-canvas'),'hold',true);
- startParallelCanvas(p.querySelector('#pw-canvas'),4,false);
+ 
  S=savedS;printing=false;
 }
 window.addEventListener('beforeprint',renderPrint);
