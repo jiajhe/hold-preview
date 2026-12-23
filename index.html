@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
-<title>HOLD 现场答辩　拼一车，省一程？</title>
+<title>HOLD · 时限约束下的多园区到货预测与在线拼车调度</title>
 <style>
 :root{
   --paper:#FFFFFF;
@@ -35,6 +35,7 @@
 *{box-sizing:border-box}
 html,body{
   margin:0;width:100%;height:100%;overflow:hidden;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
   background:#111216;color:var(--ink);
   font:400 19px/1.5 var(--sans);
   font-variant-numeric:tabular-nums;
@@ -52,7 +53,7 @@ svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
 
 /* 16:9 Architectural Stage */
 #stage{
-  position:absolute;left:50%;top:50%;
+  position:fixed;left:50%;top:50%;
   width:1600px;height:900px;
   transform-origin:center;overflow:hidden;
   background:var(--paper);
@@ -399,6 +400,319 @@ body.skip-anim *,body.paused *{transition:none!important;animation:none!importan
  #paper .dark-cover .slide-idx{color:#bac6dc}
 }
 
+
+/* One stage for projection, keyboard, touch and the print handout. */
+:root{--blue:#124fc6;--cobalt:var(--blue);--ink:#0c1c36;--muted:#4e6078;--teal:#067468;--amber:#a75508}
+.page{background:#fff}
+.mast{border-bottom:1px solid #e5ebf4}
+.mast nav{gap:32px}
+.mast nav button{position:relative;font-size:20px;line-height:72px}
+.mast nav button[aria-current]:after{position:absolute;bottom:-1px;content:"";height:3px;left:0;right:0;background:var(--blue)}
+.sheet{top:112px;bottom:96px}
+.sheet h2{font-size:54px;letter-spacing:-.026em}
+.sheet .context{line-height:1.48;font-size:26px}
+.sheet .bottom{padding:19px 0 0;border-top:1.5px solid #d8e1ed;font-size:27px;margin:0;line-height:1.46}
+.sheet .center{padding:18px 0}
+.sheet .bottom b{font-weight:700}
+#stage .choices button{font-size:22px}
+#modal .outline-btn{font-size:19px;padding:5px 9px}
+#modal .outline-act{margin-bottom:12px}
+#modal .vault-tabs{grid-template-columns:repeat(10,1fr)}
+#modal .vault-tabs button{padding:6px 3px}
+#modal .overlay-head{margin-bottom:17px}
+#ctrl .rail-side{gap:6px}
+#ctrl .nav-prev,#ctrl .nav-next{min-width:114px}
+#ctrl.controls .nav-next:disabled{color:#8997a9}
+#ctrl .rail-spacer{margin:0 4px}
+#ctrl .nav-next{border-radius:7px}
+#ctrl .rail-side .back{max-width:184px}
+.opening canvas{width:1600px;height:900px;display:block}
+.movie-bar{position:absolute;bottom:92px;left:83px;right:83px;display:flex;gap:25px;align-items:center;color:#a5b7d3;font-size:18px}
+.movie-bar button{min-height:42px;white-space:nowrap}
+.movie-bar [data-act=play]{padding:0 15px;background:#e5efff;color:#0a1b35;border-radius:25px;min-width:108px;font-weight:650}
+.movie-bar [data-act=play]:hover{background:white}
+.movie-bar [data-shot]{border-bottom:2px solid transparent}
+.movie-bar [data-shot]:hover,.movie-bar [aria-pressed=true]{color:#fff;border-color:#78b1ff}
+.movie-bar input{flex:1;min-width:190px;cursor:pointer;accent-color:#89bbff}
+.movie-bar output{font-size:17px;margin-right:12px;font-family:Consolas,monospace}
+.fine{font-size:21px;color:var(--muted);line-height:1.55}
+.eyeline{font-size:22px;font-weight:650;color:var(--blue);letter-spacing:.045em;margin-bottom:16px}
+.flowed{display:grid;grid-template-columns:1fr 65px 1fr 65px 1fr;align-items:center}
+.flowed>div{border-top:3px solid #91a6c1;padding:22px 6px 10px 0;align-self:stretch}
+.flowed h3{font-size:34px;letter-spacing:-.025em;margin-bottom:13px}
+.flowed p{font-size:25px;line-height:1.6;color:var(--ink-2)}
+.flowed .arrow{color:#7689a2;font-size:38px;font-family:Arial}
+.explainer{font-size:25px;line-height:1.52;color:var(--ink-2)}
+.figure{display:block;width:100%;height:auto}
+.green{color:var(--teal)}
+#framework .center{padding:5px 0}
+.flow-link{cursor:pointer}
+.flow-link:hover .hot,.flow-link:focus .hot{stroke-width:4}
+.flow-link:focus-visible{outline:none}
+.ribbon{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.units{font-size:21px;color:var(--muted)}
+.forecast-build{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+.method-row{display:grid;grid-template-columns:50px 1fr;align-items:start;gap:15px;padding:21px 0}
+.method-row+.method-row{border-top:1px solid var(--edge)}
+.method-row>span{color:var(--blue);font-size:24px;font-weight:650;padding-top:4px}
+.method-row h3{font-size:29px;margin-bottom:6px}
+.method-row p{font-size:24px;color:var(--ink-2);line-height:1.5}
+.formula-panel{background:#f4f7fc;padding:29px 35px;border-radius:17px}
+.formula-panel h3{font-size:26px;line-height:1.45;margin-bottom:16px}
+.formula-panel .fine{font-size:21px}
+.formula-panel+.fine{margin-top:18px}
+.by-horizon{display:flex;flex-direction:column;gap:18px;margin:26px 0}
+.by-horizon h4{font-size:23px;font-weight:580}
+.by-horizon .bartrack{margin:8px 0 0;height:19px;display:flex;gap:2px}
+.by-horizon i:nth-child(2){background:#d48938}
+.legend{display:flex;gap:22px;color:var(--muted);font-size:20px;align-items:center}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin:0 7px 1px 0}
+.curve-demo{display:grid;grid-template-columns:1.17fr 1fr;gap:78px;align-items:center}
+.math-main{font-size:54px;letter-spacing:-.025em;margin:3px 0 14px;line-height:1.35;font-weight:700}
+.risk-row{display:flex;gap:28px;margin:19px 0 20px;align-items:baseline}
+.risk-row>div{padding:5px 28px 9px;border-left:2px solid var(--edge);font-size:22px;color:var(--muted)}
+.risk-row strong{font-size:38px;color:var(--ink);display:block;margin-top:6px}
+.risk-row>div:nth-child(2){border-color:var(--blue)}
+.risk-row>div:nth-child(2) strong{color:var(--blue)}
+#window .center{gap:21px}
+#window .call-table td{padding:22px 0;font-size:30px;white-space:nowrap}
+#window .call-table th{font-size:23px;padding:15px 0}
+#window .call-table tr td:last-child{font-size:34px;font-weight:700}
+#window .call-table tr:first-child td:last-child{color:var(--blue)}
+#window .call-table tr:nth-child(2) td:last-child{color:var(--amber)}
+.marker{font-weight:670;display:inline-block;padding-right:10px}
+#charge .pair{grid-template-columns:1.4fr 1fr;gap:70px}
+#charge .line{padding:17px 0}
+#charge .line h3{font-size:30px}
+#charge .line p{font-size:25px}
+.account{display:grid;grid-template-columns:1.38fr 1fr;gap:71px;align-items:center}
+#compare .loadrow{grid-template-columns:282px 1fr 307px;gap:28px}
+#compare .trucks{gap:20px}
+#compare .loadrow p{font-size:22px}
+#compare .loadrow h3{font-size:28px}
+#replay .flowed>div:nth-of-type(2),#replay .flowed>div:nth-of-type(3){border-color:var(--blue)}
+#effects .pair{gap:70px;grid-template-columns:1fr 1fr}
+#effects h3{font-size:28px;margin-bottom:15px}
+.mtab{width:100%;border-collapse:collapse}
+.mtab :is(td,th){font-size:24px;padding:16px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid #dbe2ed}
+.mtab th{font-size:21px;color:var(--muted);font-weight:540;background:#f5f8fc}
+.mtab td:first-child,.mtab th:first-child{text-align:left;padding-left:13px}
+.mtab tr:last-child td{color:var(--blue);font-weight:680}
+#effects .fine{margin-top:16px;min-height:65px}
+#score .curve-note{font-size:21px}
+#score .point-note{font-size:22px}
+#score .side .line{padding:13px 0}
+#score .side .line p{font-size:24px}
+#score .side .line h3{font-size:29px}
+#grid .mtab td,#fee .mtab td{font-size:28px;padding:24px 14px}
+#grid .mtab th,#fee .mtab th{font-size:22px;padding:16px 14px}
+#grid .pair{grid-template-columns:1.12fr 1fr;gap:70px}
+#grid .mtab tr:last-child td,#fee .mtab tr:last-child td{color:var(--ink);font-weight:500}
+#grid .mtab tr td b,#fee .mtab tr td b{color:var(--blue)}
+#paradox .big{font-size:78px}
+#lag .choices{margin-bottom:8px}
+#lag .pair{gap:64px;grid-template-columns:1.45fr 1fr}
+#lag .pair>div:nth-child(2){padding-left:46px}
+#lag .big{font-size:63px;margin:14px 0}
+#lag .detail{font-size:25px}
+#rsi .center{padding:7px 0}
+#rsi .pair{grid-template-columns:1.42fr 1fr;gap:56px}
+#rsi .choices{gap:20px}
+#rsi h3{font-size:32px;margin:22px 0 15px;line-height:1.38}
+#rsi .fine{margin-top:22px}
+#rsi .explainer{min-height:118px}
+#rsi .loop-dot{transform-box:fill-box;transform-origin:center;animation:loopPulse 3s ease-in-out infinite}
+@keyframes loopPulse{0%,100%{opacity:.85}50%{opacity:.2;transform:scale(1.55)}}
+[data-loop]{cursor:pointer}
+#road .pair{grid-template-columns:1.35fr 1fr;gap:75px}
+#road .big{font-size:87px}
+#road .detail{font-size:25px}
+#delay .pair{grid-template-columns:1.55fr 1fr;gap:68px}
+#delay .choices{gap:20px}
+#delay .choices button{font-size:20px}
+#delay h3,#stress h3,#fee h3{font-size:34px;line-height:1.35}
+#delay .math-main{font-size:57px}
+#delay .detail,#stress .detail,#fee .detail{font-size:25px}
+#delay .fine,#stress .fine{font-size:20px}
+#stress .pair{grid-template-columns:1.6fr 1fr;gap:60px}
+#stress .math-main{font-size:48px}
+#stress .choices{margin-bottom:20px}
+#fee .pair{grid-template-columns:1.31fr 1fr;gap:65px}
+#fee .choices{margin-bottom:21px}
+#fee .fine{margin-top:16px}
+#fee .math-main{font-size:59px}
+@media print{
+ #paper .sheet{top:119px;bottom:83px}
+ .print-info{display:block}
+ #paper .brand-sub{font-family:var(--sans)}
+}
+@media screen{.print-info{display:none}}
+
+.loops [data-set]{cursor:pointer}
+.loops [data-set]:hover rect{stroke-width:4}
+.loops .trace-0{animation:trail 5s linear infinite}
+.loops .trace-1{animation:trail 9s linear infinite}
+@keyframes trail{to{stroke-dashoffset:-100}}
+body.paused .loops path{animation-play-state:paused!important}
+#learn .choices{margin:0 0 12px 6px}
+.fit-detail .method-row{padding:12px 0}
+.fit-detail .method-row h3{font-size:25px;margin:0 0 4px}
+.fit-detail .method-row p{font-size:22px;line-height:1.43}
+#compare .choices{margin:0 0 10px}
+#compare .trucks{gap:14px}
+.seat-study{padding:22px 0 16px}
+.seat-study h3{font-size:31px}
+.seat-results{display:grid;grid-template-columns:repeat(3,1fr);gap:80px;margin:28px 0}
+.seat-results>div{font-size:27px;font-weight:580}
+.seat-results b{font-size:52px;margin-right:20px}
+.seat-marks{display:flex;gap:5px;margin-top:8px}
+.seat-marks i{width:12%;height:16px;border-radius:2px}
+@media print{#compare .trucks{gap:22px}}
+@media print{.trace-0,.trace-1{display:none}}
+
+#modal .tbl.dense td,#modal .tbl.dense th{padding-top:4px;padding-bottom:4px}
+#risk .math-main{font-size:47px}
+#risk .pair{grid-template-columns:1.4fr 1fr;gap:74px}
+#risk .choices{gap:21px}
+#charge .pair{grid-template-columns:1.32fr 1fr;gap:64px}
+#delay .place{font-size:24px}
+#ctrl button:focus-visible{outline:3px solid #548efb}
+.sheet .context{font-size:25px}
+
+/* One visual column per term, read vertically from its name to the worked example. */
+.equation{display:grid;align-items:center;justify-items:center;grid-template-columns:1fr auto 1.2fr auto 1fr;row-gap:10px;padding:15px 0 20px;border-block:1.5px solid var(--edge);font-variant-numeric:tabular-nums}
+.equation .term{font-size:22px;font-weight:600;color:var(--muted);white-space:nowrap}
+.equation .symbol,.equation .operator{font:italic 43px/1.26 "Cambria Math",Cambria,"Times New Roman",serif;white-space:nowrap}
+.equation .operator{font-style:normal;color:#637390;font-size:35px}
+.equation sub{font-size:.62em;vertical-align:-.19em}
+.equation .amount{font-size:38px;line-height:1.22;font-weight:650;letter-spacing:-.02em}
+.equation .answer{color:var(--blue)}
+#learn .equation{padding:11px 0 13px;row-gap:5px}
+#learn .risk-row{margin:10px 0}
+#learn .explainer,#value .explainer{margin-top:17px}
+#learn .eyeline,#value .eyeline{margin-bottom:13px}
+#value .equation{grid-template-columns:1.04fr auto 1.15fr auto 1.25fr auto .91fr}
+#value .equation .amount{font-size:34px}
+#value .equation .term{font-size:21px}
+#value .equation .answer.amount{font-size:39px}
+#value .fine{margin-top:12px}
+#e2e .pair{grid-template-columns:1fr 1.13fr;gap:84px}
+#e2e .method-row{padding:18px 0}
+#e2e .method-row h3{font-size:28px}
+#e2e .method-row p{font-size:24px}
+.e2e-results h3{font-size:26px;font-weight:650;margin-bottom:16px}
+.e2e-results .scale,.e2e-row{display:grid;grid-template-columns:1.65fr 1fr .98fr;align-items:center;text-align:right;column-gap:10px}
+.e2e-results .scale{font-size:21px;color:var(--muted);padding:0 0 14px;border-bottom:1.5px solid var(--edge)}
+.e2e-results .scale span:first-child,.e2e-row>span:first-child{text-align:left}
+.e2e-row{width:100%;padding:16px 0 18px;font-size:25px;line-height:1.36;border-bottom:1px solid var(--edge);font-variant-numeric:tabular-nums}
+.e2e-row b{font-weight:640}
+.e2e-row .bar{display:block;height:7px;background:#eef1f5;margin-top:9px;border-radius:4px}
+.e2e-row .bar i{display:block;height:100%;background:#cc7258;border-radius:4px}
+.e2e-row[aria-pressed=true] .bar i{background:#af4025}
+.e2e-row[aria-pressed=true]>span:first-child,.e2e-row:hover>span:first-child{color:var(--blue);font-weight:660}
+.e2e-row[aria-pressed=true]>span:first-child:before{content:'›';margin-right:9px}
+.e2e-row:focus-visible{outline:3px solid #548efb;outline-offset:3px}
+.e2e-results .fine{margin-top:17px}
+@media print{
+ .e2e-row[aria-pressed=true]>span:first-child:before{display:none}
+ .e2e-row[aria-pressed=true]>span:first-child{color:var(--ink);font-weight:inherit}
+ .e2e-row .bar i{background:#b55236!important}
+}
+
+/* The projector keeps its 16:9 stage. A portrait phone uses a single reading column. */
+.phone-only{display:none}
+@media screen and (max-width:900px) and (orientation:portrait){
+ #stage{width:760px;height:var(--read-height)}
+ #live{bottom:96px}
+ #live .page{overflow:auto;overscroll-behavior:contain}
+ #live .sheet{position:static;min-height:calc(100% - 90px);padding:32px 36px 42px}
+ #live .mast{position:static;padding:0 34px;height:90px}
+ #live .mast .brand-mark{font-size:28px}
+ #live .slide-idx{display:block;font-size:25px}
+ #live nav{display:none}
+ #live .sheet h2{font-size:43px;line-height:1.35;text-wrap:pretty}
+ #live .sheet .context,#live .sheet .bottom{font-size:28px;line-height:1.57}
+ #live .sheet .bottom{margin-top:12px}
+ #live .sheet .center{display:flex;flex:1 0 auto;padding:33px 0;gap:20px}
+ #live .sheet :is(.pair,.curve-demo,.forecast-build,.account,.flowed){display:grid;grid-template-columns:1fr;gap:32px}
+ #live .flowed>.arrow{display:none}
+ #live .sheet .pair>div:nth-child(2){padding-left:0;border-left:0}
+ #live .sheet .big{font-size:87px}
+ #live .place,#live .item p,#live .line p,#live .detail,#live .explainer,#live .method-row p{font-size:28px}
+ #live .fine,#live .hint,#live .units{font-size:24px}
+ #live .choices button{font-size:25px;padding:10px 0}
+ #live .math-main{font-size:48px}
+ #live #value .equation .amount{font-size:31px}
+ #live #value .equation .term{font-size:20px}
+ #live #value .equation .answer.amount{font-size:35px}
+ #live #e2e .pair{grid-template-columns:1fr}
+ #live #e2e .method-row p{font-size:27px}
+ #live #window .call-table thead{display:none}
+ #live #window .call-table tr{display:grid;grid-template-columns:1fr 1fr;gap:22px 35px;padding:18px 0 27px;border-top:2px solid var(--edge)}
+ #live #window .call-table :is(td,b){display:block;white-space:nowrap;font-size:26px;padding:0;text-align:left;border:0}
+ #live #window .call-table td:first-child{grid-column:1/-1}
+ #live #window .call-table td:first-child b{font-size:30px}
+ #live #window .call-table td:before{display:block;color:var(--muted);font-size:22px;font-weight:500;padding-bottom:5px}
+ #live #window .call-table td:nth-child(2):before{content:'13:04 已在台'}
+ #live #window .call-table td:nth-child(3):before{content:'预测到何时'}
+ #live #window .call-table td:nth-child(4):before{content:'预计新增'}
+ #live #window .call-table td:nth-child(5):before{content:'现货 ＋ 预计新增'}
+ #live #window .ribbon,#live #delay .ribbon{align-items:flex-start;flex-direction:column;gap:9px}
+ #live #window .eyeline{margin:0}
+ #live #compare .loadrow{display:flex;flex-direction:column;gap:15px;align-items:stretch}
+ #live #compare .loadrow>div{display:flex;gap:22px;align-items:baseline}
+ #live #compare .trucks{gap:36px}
+ #live .seat-results{gap:20px}
+ #live .seat-results b{font-size:42px;display:block}
+ #live .sheet .mtab :is(th,td){font-size:23px}
+ #live .sheet .mtab td{padding:21px 10px}
+ #live .sheet .line{padding:18px 0}
+ #live #signals .method-row{padding:16px 0}
+ #live #framework svg{display:none}
+ #live .phone-only{display:block}
+ #live .flow-phone>*{display:block;width:100%;text-align:left;font-size:27px;padding:23px 27px;line-height:1.55;border-left:5px solid #adb9cb;margin:16px 0;background:#f6f8fb}
+ #live .flow-phone b{font-size:32px;display:block;margin-bottom:5px}
+ #live .flow-phone button:first-of-type{border-color:var(--blue);background:#f0f5ff}
+ #live .flow-phone button:last-of-type{border-color:var(--teal);background:#eef9f6}
+ #ctrl.controls{height:96px;padding:0 20px}
+ #ctrl.controls button{font-size:24px;height:71px;padding:0 10px;gap:3px}
+ #ctrl.controls :is(.rail-spacer,svg,#ref-label,[data-act=full]){display:none}
+ #ctrl button:first-child{margin:0}
+ #ctrl .rail-side{gap:2px}
+ #ctrl .numbering{font-size:21px;min-width:84px;text-align:center}
+ #ctrl.controls .back{font-size:21px;padding:0 4px}
+ #ctrl .nav-prev,#ctrl .nav-next{min-width:97px}
+ #modal.overlay,#modal.overlay:has(.vault-tabs){padding:35px 24px}
+ #modal .outline-grid{grid-template-columns:1fr;gap:0}
+ #modal .outline-btn{font-size:26px;min-height:77px;padding:8px}
+ #modal .outline-btn .num,#modal .outline-act-h{font-size:24px}
+ #modal .outline-btn .tm{display:none}
+ #modal .overlay-close{font-size:25px;flex-shrink:0}
+ #modal .vault-tabs{grid-template-columns:repeat(4,1fr);gap:8px}
+ #modal .vault-tabs button{font-size:23px;padding:10px 0}
+ #modal .proof-block{overflow:auto;font-size:25px}
+ #modal .proof-block h4{font-size:27px}
+ #modal .proof-block p,#modal .proof-block .eq-line{font-size:24px}
+ #modal .tbl{min-width:100%;width:max-content}
+ #modal .tbl :is(th,td){font-size:23px!important}
+ #modal .mini-note,#modal .cap{font-size:22px}
+ #live .opening{display:flex;flex-direction:column;justify-content:space-evenly;min-height:100%;padding:40px 0;gap:26px}
+ #live .opening canvas{width:760px;height:auto}
+ #live .movie-bar{position:static;display:flex;flex-wrap:wrap;gap:12px 20px;padding:18px 38px;font-size:26px}
+ #live .movie-bar input{min-width:180px;width:0}
+ #live .movie-bar button{height:68px}
+ #live .movie-bar [data-shot]{width:30%}
+ #live .movie-bar output{font-size:22px;margin-right:0}
+ #live .phone-hero{padding:0 40px}
+ #live .phone-hero h1{font-size:64px;line-height:1.4}
+ #live .phone-hero h4{font-size:26px;color:#a5c6ff;margin-bottom:19px}
+ #live .phone-hero p{font-size:31px;line-height:1.65;color:#d6e3fc;margin-top:17px;min-height:112px}
+ #live .close-copy{position:relative;inset:auto;width:100%;padding:65px 36px}
+ #live .close-copy h2{font-size:54px}
+ #live .close-copy .team{margin-top:35px}
+ #live .cover-map{position:relative;float:right;margin-top:40px;margin-right:15px;width:1240px;height:auto}
+ #live .map-note{display:none}
+}
 </style>
 </head>
 <body>
@@ -416,7 +730,7 @@ body.skip-anim *,body.paused *{transition:none!important;animation:none!importan
 
 const DATA={
   full:[{"w": 20, "d": 64726495, "u": 64661867, "tight": 64665736, "td": 258039, "tu": 257635, "st": 1049, "po": 1049, "empty": 37, "cap": 28.30223345689089, "fill": 28.257921929111745, "tails": 244534, "tailu": 244161, "multi": 0, "detour": 41577.0}, {"w": 40, "d": 39965400, "u": 38719911, "tight": 38747771, "td": 161147, "tu": 153904, "st": 18573, "po": 18573, "empty": 91, "cap": 47.37788437380835, "fill": 45.24841242261138, "tails": 135084, "tailu": 128542, "multi": 0, "detour": 980668.0}, {"w": 60, "d": 30681063, "u": 28617960, "tight": 28628706, "td": 125518, "tu": 113091, "st": 26969, "po": 26932, "empty": 17, "cap": 64.47591688699055, "fill": 58.092432293908004, "tails": 89619, "tailu": 77254, "multi": 37, "detour": 1447657.0}, {"w": 80, "d": 25981584, "u": 23973749, "tight": 23985548, "td": 107701, "tu": 95489, "st": 24980, "po": 24143, "empty": 15, "cap": 76.36110878390868, "fill": 67.70267608162105, "tails": 64382, "tailu": 51181, "multi": 837, "detour": 1384976.0}, {"w": 100, "d": 23239950, "u": 21533044, "tight": 21533044, "td": 97316, "tu": 86706, "st": 21367, "po": 19886, "empty": 10, "cap": 84.09620922043051, "fill": 74.92751363256409, "tails": 48219, "tailu": 36327, "multi": 1481, "detour": 1210990.0}, {"w": 120, "d": 21487353, "u": 20075840, "tight": 20075840, "td": 90643, "tu": 81822, "st": 17520, "po": 15895, "empty": 4, "cap": 89.11595801455279, "fill": 80.4435633933865, "tails": 37065, "tailu": 26608, "multi": 1625, "detour": 1001448.0}, {"w": 140, "d": 20350240, "u": 19217274, "tight": 19217274, "td": 86407, "tu": 79139, "st": 14322, "po": 12816, "empty": 2, "cap": 92.13720057957086, "fill": 84.38721303443785, "tails": 29330, "tailu": 20318, "multi": 1506, "detour": 821398.0}, {"w": 160, "d": 19555731, "u": 18632529, "tight": 18632529, "td": 83394, "tu": 77459, "st": 11467, "po": 10218, "empty": 3, "cap": 94.13555450840634, "fill": 87.43609752100522, "tails": 23505, "tailu": 16111, "multi": 1249, "detour": 658904.0}, {"w": 180, "d": 18977608, "u": 18245256, "tight": 18245256, "td": 81214, "tu": 76390, "st": 9501, "po": 8526, "empty": 3, "cap": 95.45288541257595, "fill": 89.7831151853952, "tails": 19041, "tailu": 12981, "multi": 975, "detour": 542595.0}],
-  dev:[{"w": 20, "d": 50675313, "u": 50629359, "h": 50452341, "b": 49851843.67}, {"w": 40, "d": 31263271, "u": 30306445, "h": 29318511, "b": 25977021.24}, {"w": 60, "d": 23984872, "u": 22383687, "h": 21769795, "b": 18558214.05}, {"w": 80, "d": 20312855, "u": 18775250, "h": 18405875, "b": 15720116.1}, {"w": 100, "d": 18171185, "u": 16851774, "h": 16620698, "b": 14593163.37}, {"w": 120, "d": 16805089, "u": 15719321, "h": 15581118, "b": 14042638.13}, {"w": 140, "d": 15915134, "u": 15052255, "h": 14943343, "b": 13807840.95}, {"w": 160, "d": 15288943, "u": 14594055, "h": 14509486, "b": 13661805.49}, {"w": 180, "d": 14842426, "u": 14287416, "h": 14217679, "b": 13565981.95}],
+  dev:[{"w": 20, "d": 50675313, "u": 50626251, "h": 50452341, "b": 49851843.67}, {"w": 40, "d": 31263271, "u": 30282090, "h": 29318511, "b": 25977021.24}, {"w": 60, "d": 23984872, "u": 22377353, "h": 21769795, "b": 18558214.05}, {"w": 80, "d": 20312855, "u": 18761769, "h": 18405875, "b": 15720116.1}, {"w": 100, "d": 18171185, "u": 16850718, "h": 16620698, "b": 14593163.37}, {"w": 120, "d": 16805089, "u": 15719520, "h": 15581118, "b": 14042638.13}, {"w": 140, "d": 15915134, "u": 15050941, "h": 14943343, "b": 13807840.95}, {"w": 160, "d": 15288943, "u": 14589979, "h": 14509486, "b": 13661805.49}, {"w": 180, "d": 14842426, "u": 14288398, "h": 14217679, "b": 13565981.95}],
   paradoxErr: [
     [5,  83.04,82.89, 81.30,80.45],
     [15, 46.92,45.99, 47.59,46.19],
@@ -464,8 +778,8 @@ const pct = (n,d=2) => f(n,d)+'%';
 const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
 const el = id => document.getElementById(id);
 
-const ACTS=['一辆车怎么装','HOLD 怎么选','全月能省多少','改进实验','现场试点'].map((name,i)=>({id:i+1,name,full:name}));
-const defaultState=()=>({resultWait:80,taskRoute:'via',optMode:'joint',vaultTab:0});
+const ACTS=['问题与框架','到货预测','在线调度','回放结果','人机迭代','运营边界'].map((name,i)=>({id:i+1,name,full:name}));
+const defaultState=()=>({resultWait:80,taskRoute:'via',optMode:'joint',vaultTab:0,shared:0,round:1,fitMode:0,oneBox:0,stock:640,traffic:0,handling:5,minutes:2,fee:78.2,fusion:2});
 let S=defaultState();
 let pos=0,modalType='',paused=false,skipAnim=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches||false,activeRAF=null,printing=false,lastFocus=null;
 function stopRAF(){if(activeRAF){cancelAnimationFrame(activeRAF);activeRAF=null;}}
@@ -678,76 +992,359 @@ function route(via){
  <text x="368" y="311" fill="#104ee0">${via?'两站的货一起送':'B 自己发车'}</text>
  ${via?'<text x="145" y="201" text-anchor="start" font-weight="650" fill="#104ee0">顺路接货</text>':''}</g></svg>`
 }
-scene('front',1,'拼一车，省一程？',()=>`
- <canvas id="hero-canvas" class="cover-map" aria-hidden="true"></canvas>
- <div class="cover-copy">
-   <div class="meta">SHEIN AI 创新挑战赛　F2 决赛</div>
-   <h1>HOLD</h1>
-   <div class="hero-desc">拼一车，省一程？</div>
-   <div class="subhead">我们的系统帮仓库决定何时发车、顺路接谁的货。</div>
-   <div class="team">Polynomads　何家骏　马宇啸<br><small>浙江大学计算机科学与技术学院</small></div>
- </div><div class="map-note">园区路线示意</div>`,()=>startHeroCanvas(el('hero-canvas'),'hold',false),true)
-facts('task',1,'车还没装满，为什么就得出发？',
- '每箱货都得按时送到。再等就会迟到，哪怕还有空位，司机也得出发。',
- ()=>pair(`<p class="place">八月回放，最多等一小时</p>
-    <div class="big key">约七成</div>
-    <div class="lede">直发车出发时还有空位</div>
-    <div class="detail narrow">跑同一段路，装半车和装满一车，运费一样。</div>`,
-    `<div class="route-view">${route(S.taskRoute==='via')}${choices('taskRoute',[['direct','两站各自发车'],['via','A 顺路去 B 接货']])}</div>`),
- '如果两站的货<b>种类相同、目的地相同</b>，能不能让一辆车顺路捎上？')
-facts('first',1,'A 有 542 箱，要全装上车吗？',
- '8 月 6 日 13:04，A 和 B 都有货要送去同一个园区。这辆车最多装 720 箱。',
- ()=>pair(`${truck(542)}<p class="caption">把 <b class="a">A</b> 的货全装走，只能再捎 <b>178 箱</b>。</p>`,
-   `<div class="place">这时，接货站 B 已经有</div><div class="big b">225<span>箱</span></div>
-   <p class="detail">开到 B 还要 29 分钟。<br>这段时间，B 可能还会来货。</p>`,'case-twin'),
- '现在就把 A 的货全拉走，<b>连 B 眼前这批货都装不下。</b>')
-facts('truck',1,'HOLD 决定在 A 留下 152 箱',
- '13:04，车从 A 出发。HOLD 给 B 留的空位，比 B 眼下的货还多。',
- ()=>pair(`${truck(390)}<p class="caption">把 <b class="a">390 箱</b> 装上车，给 <b class="b">B</b> 留出 <b>330 个空位</b>。</p>`,
-  `<div class="place">B 现在有 225 箱</div><div class="strong-line">这批货装得下，<br>还有空位。</div>
-  <div class="spacer"></div><p class="detail">车到之前，B 还会来多少货？<br>发车时，只能预测。</p>`,'case-twin'),
- 'A 一发车，B 就知道有车来接货。<b>等车到了，再按月台上的实货装车。</b>')
-facts('compare',1,'到了 B，两种装法都能满载',
- '13:33，车到 B。这 29 分钟里，B 又来了 105 箱，加上原有的 225 箱，正好 330 箱。',
- ()=>`<div class="trucks">
-   <div class="loadrow"><div><h3>假如 A 全装</h3><p>用相同到货量推算</p></div>${truck(542,true)}<div class="loadtail b">B 留下 152 箱<small>A 的货全部装走</small></div></div>
-   <div class="loadrow"><div><h3>HOLD 的选择</h3><p>这次回放的装车记录</p></div>${truck(390,true)}<div class="loadtail a">A 留下 152 箱<small>B 的货全部装走</small></div></div>
-   </div>`,
- '同一辆车，两种装法。<b>那 152 箱留在 A 和留在 B，有什么区别？</b>')
-facts('space',1,'留下的 152 箱，能不能搭上下一趟车？',
- '假设接下来两站各有一辆车能按时送达，装不下的货就得另派一辆车。',
- ()=>plainTable(['余货在哪一站','下一辆车还能装','结果','需要加车吗？'],[
-  ['<b class="a">留在 A</b>','200 箱','152 箱全装得下','<b class="a">不用加车</b>'],
-  ['<b class="b">留在 B</b>','100 箱','还剩 52 箱','<b class="b">多发一趟</b>']
- ]),
- '下一趟车有多少空位，取决于<b>两站接下来各会来多少货。</b>')
 
-facts('signals',2,'下一批货有多少，能提前知道吗？',
- '在 A，我们关心再等一等能不能装满。在 B，我们关心车到之前还会来多少箱。',
- ()=>pair(line('平时这个点来多少货？','先看这条线路过去在同一时段的到货量。')+
-   line('今天会不会更忙？','把刚刚扫到的货量和今天的累计货量，分别跟往常比。'),
-   `<div class="place">还有一条更早的线索</div>
-   <div class="strong-line">货已经打好包，<br><span class="key">还没搬到月台。</span></div>
-   <div class="spacer"></div><p class="detail">月台还没扫码，仓库已经记下了完工时间。</p>`),
- '完工记录没有写目的地。我们从历史记录推算<b>搬到月台要多久、有多少会发往同一园区。</b>')
-facts('learn',2,'HOLD 怎样把这些线索换算成箱数？',
- '我们每天用过去的记录挑出有用的线索，再用当天的新消息，每 5 分钟更新一次预测。',
- ()=>
-   item('先算一个基础值','给可靠的线索更大权重。线路记录少，就多参考同园区、同货类的规律。','分层稳健回归')+
-   item('再修正偏差','找出过去常在哪些情况下多算或少算，再修正这次的预测。','LightGBM')+
-   item('<span class="key">给波动留余地</span>','根据以往的误差，分别估算货来得少、正常、来得多时的运费。','低、中、高三种情形'),
- '多来几箱就可能多发一辆车。决定现在发车值不值，要<b>分别算三种情形的收益，再取平均。</b>')
-facts('value',2,'回到 A，这次绕去 B 值得吗？',
- 'A 装 390 箱出发前，系统把去 B 接货和不去接货的费用算了一遍。下表按运费单位取整。',
- ()=>pair(`<table class="call-table" aria-label="出发前估计的运费变化，取整">
- <tbody><tr><td>B 少派车，可能省下</td><td class="a">＋251</td></tr>
- <tr><td>A 提前出发，余货还得再运</td><td>−160</td></tr>
- <tr><td>绕到 B 多花的路费</td><td>−57</td></tr>
- <tr class="sum"><td>这一趟预计净省</td><td>约 34</td></tr></tbody></table>`,
- `<div class="strong-line">现在走，<br>还是再等一会儿？</div><div class="spacer"></div>
- <p class="detail">等一等，A 可能自己就能装满。<br>等太久，又来不及去 B 接货。</p>
- <p class="detail" style="margin-top:17px">HOLD 也会算晚一点走能省多少，再和现在出发比较。</p>`,'ledger'),
- '预计能省钱，这条路线才进入候选。<b>如果有几辆车都想去 B 呢？</b>')
+// Opening sequence. All frames are a pure function of the playhead, including the print poster.
+const SHOTS=[
+ [0,'一辆车','拼一车，','省一程？','A 有 542 箱，B 已有 225 箱。','一辆车最多装 720 箱。'],
+ [4,'到货预测','再过 29 分钟，','B 有多少货？','预计新增约 183 箱。','和现货相加，到站时约有 408 箱。'],
+ [9,'在线调度','A 留下 152 箱，','给 B 腾出空位。','接货省 251，早发和绕路多付约 217。','预计净省约 34，先装走 A 的 390 箱。'],
+ [14,'在途预约','车在路上，','货还在来。','出发时，车辆为 B 预留了 330 个箱位。','新货扫码后，系统更新库存。'],
+ [19,'到站装车','到站数一数，','B 实有 330 箱。','途中实际新增 105 箱。','390 ＋ 330，这辆车刚好装满。'],
+ [23.5,'送达','这一趟满了。','下一趟呢？','留下的 152 箱，还要接着运。','HOLD 比较的是整支车队的运费。']
+];
+const DURATION=28;
+const chapterAt=t=>SHOTS.reduce((v,r,i)=>t>=r[0]?i:v,0);
+function openingFrame(canvas,t,poster=false){
+ const c=canvas.getContext('2d'),w=1600,h=900,seed=mulberry(24867);
+ c.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+ const sky='#91c3ff',gold='#ffbd73',snow='#f6f9ff',muted='#b3bfd4';
+ const ease=x=>x*x*(3-2*x),ramp=(a,b)=>ease(clamp((t-a)/(b-a),0,1));
+ const mix=(a,b,x)=>a+(b-a)*x;
+ function area(x,y,width,height,color){c.fillStyle=color;c.fillRect(x,y,width,height)}
+ function path(str,ink,width=1,fill=null){
+  const p=new Path2D(str);if(fill){c.fillStyle=fill;c.fill(p)}
+  if(ink){c.lineWidth=width;c.strokeStyle=ink;c.stroke(p)}
+ }
+ function txt(s,x,y,sz,color=snow,weight=500,align='left'){
+  c.font=weight+' '+sz+'px Arial,"Microsoft YaHei","PingFang SC",sans-serif';
+  c.textAlign=align;c.fillStyle=color;c.fillText(s,x,y)
+ }
+ function halo(x,y,rx,ry,color){
+  c.save();c.translate(x,y);c.scale(rx,ry);const g=c.createRadialGradient(0,0,0,0,0,1);
+  g.addColorStop(0,color);g.addColorStop(1,'transparent');area(-1,-1,2,2,g);c.restore()
+ }
+ const sec=chapterAt(t),v=SHOTS[sec],drive=ramp(13.6,15)*(1-ramp(18.4,19.25))+ramp(22.05,23.8)*(1-ramp(26.3,27.6));
+ const ride=clamp((t-14)/5,0,1),arrive=ramp(19,21.3);
+ area(0,0,w,h,'#040810');
+ halo(1180,428,970,595,'#103467');
+ halo(1020,562,685,178,'#0b57bc');
+ halo(1290,459,480,320,'rgba(194,91,16,'+(.05+.34*arrive)+')');
+ // Pinpoints, then the moving road and the lights reflected underneath the vehicle.
+ for(let i=0;i<585;i++){
+  const phase=seed(),u=seed(),y=120+seed()*459;
+  const x=615+((u*1170-t*(5+phase*13)-ride*140-ramp(22,28)*260+2340)%1170);
+  area(x,y,(1+phase)*(1+drive*5),1.45,'rgba(174,212,255,'+((.12+phase*.46)*Math.min(1,(x-615)/225))+')')
+ }
+ for(let j=0;j<54;j++){
+  const y=557+seed()**2*110,x=607+(seed()*1600-ride*900-ramp(22,28)*1440+3200)%1600;
+  const a=(.07+drive*.29)*(1-(y-557)/110);
+  const l=30+seed()*220;
+  const gradient=c.createLinearGradient(x,y,x+l,y);
+  gradient.addColorStop(0,'transparent');gradient.addColorStop(.76,'rgba(101,173,255,'+a+')');gradient.addColorStop(1,'transparent');
+  area(x,y,l,1.5,gradient)
+ }
+ c.save();
+ const scale=.97+.035*Math.sin(t*.23)+.037*ramp(19,22);
+ c.translate(1090+drive*18,446);c.scale(scale,scale);c.translate(-1090,-446);
+ const x0=688,y0=278,cell=13.25,ww=48*cell,hh=15*cell;
+ halo(1080,560,490,46,'rgba(72,151,255,.47)');
+ // Semi-trailer, fairing, driver cab, headlights, suspension and rotating hubs.
+ path('M674 489H1479L1497 508V520H674Z','#96beed',1.7,'#132844');
+ path('M679 497H1484M719 508H1310M970 503V536H992V506M1147 500V535H1177V506','#546e94',2);
+ path('M1334 491V338Q1334 319 1353 319H1397Q1422 319 1431 337L1476 418L1492 426Q1502 431 1502 443V491Z','#d3e6ff',2.6,'#254f86');
+ path('M1350 318V289Q1404 294 1431 337L1410 323Z','#adcdfb',1.4,'#466e9f');
+ path('M1372 338H1411Q1418 338 1423 350L1457 412H1372Z','#a7ceff',2,'#071933');
+ path('M1426 352L1457 412H1418Z',null,0,'#132c4f');
+ path('M1346 329V483M1358 330V484H1402Q1411 462 1430 461H1500M1373 424H1394M1462 409V449M1484 439H1500M1484 444H1500','#93bdf3',1.6);
+ area(1481,472,23,7,'#ecfcff');halo(1503,476,68,21,'#c4e8ff');
+ path('M1505 472L1620 446V502L1505 479Z',null,0,'rgba(195,229,255,.10)');
+ path('M680 270H1331V486H680Z','#b4d2fc',2,'#071326');area(673,465,6,17,'#ff9765');
+ const nWheels=[761,830,1233,1302,1433];
+ for(const x of nWheels){
+  c.save();c.translate(x,525);
+  for(const [r,col,edge] of [[33,'#050a16','#779dc8'],[23,'#102341','#486793'],[14,'#8db6e5','#c3dfff'],[7,'#0b1b34','#4c77ab']]){
+   c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fillStyle=col;c.fill();c.lineWidth=1.7;c.strokeStyle=edge;c.stroke();
+  }
+  c.rotate(ride*38+ramp(22,28)*39);
+  for(let i=0;i<8;i++){c.rotate(Math.PI/4);area(-1.2,-12,2.4,3,'#284977')}
+  c.restore()
+ }
+ // One light per seat. 26 columns of 15 A boxes, 22 columns of 15 seats for B.
+ const part=ramp(8.8,11.1),forecast=ramp(4,5.2)*(1-ramp(8.5,9.3));
+ for(let i=0;i<720;i++){
+  const col=Math.floor(i/15),row=i%15,xx=x0+col*cell,yy=y0+(14-row)*cell;
+  area(xx,yy,10.7,10.7,i>=390&&t>9?'#20314c':'#192d4c');
+  const brightness=seed(),delay=seed();
+  let x=xx,y=yy,alpha=1,tone='';
+  if(i<390){
+   const q=ramp(.05+delay*.52,.9+delay*.63);
+   x-=(1-q)*(24+41*brightness);y-=(1-q)**2*20;alpha=.66+.34*q;
+   tone=brightness>.7?'#8bcaff':brightness>.28?'#569fff':'#4682f1';
+  }else if(i<542&&t<11.2){
+   const q=ramp(9+.54*delay,10.45+.68*delay);
+   y-=q*(50+brightness*75);x-=q*(200+215*delay);alpha=1-q;
+   tone=brightness>.4?'#619dff':'#8ec9ff';
+  }else if(t>=19){
+   const q=ramp(19.02+(col-26)*.032+delay*.55,20.23+(col-26)*.027+delay*.65);
+   x+=85*(1-q);y-=(1-q)**2*(66+125*brightness);alpha=q;
+   tone=brightness>.62?'#ffdb93':brightness>.3?'#ffb966':'#ffa245';
+  }else continue;
+  c.globalAlpha=alpha;area(x,y,10.7,10.7,tone);area(x,y,10.7,1.4,'rgba(255,255,255,.42)');c.globalAlpha=1;
+ }
+ const boundary=x0+cell*mix(542/15,26,part);
+ function bracket(a,b,color,label){
+  path(`M${a} 259v-11H${b}v11`,color,1.6);
+  txt(label,(a+b)/2,226,24,color,650,'center')
+ }
+ bracket(x0,boundary-6,sky,sec<2?'假如 A 全装 542 箱':sec===2&&t<11?'A　先装老货':'A　390 箱');
+ bracket(boundary+4,x0+ww,gold,sec<2?'余 178 位':t<11?'给 B 留位':t<20.95?'预留 330 位':'B　330 箱');
+ if(forecast){
+  c.globalAlpha=forecast;
+  const l=1304-ramp(4.25,8.2)*370;
+  area(l-1,281,2,191,'#ffda7a');halo(l,370,35,120,'#ffc372');c.globalAlpha=1
+ }
+ c.restore();
+ // Title and chapters move together with the same counted cargo.
+ txt('HOLD',82,88,45,snow,750);txt('SHEIN  AI 创新挑战赛　 /　F2 决赛',258,84,21,muted);
+ txt('Polynomads　 何家骏　 马宇啸',1515,84,22,snow,600,'right');
+ area(83,120,1434,1,'#26384d');
+ const visible=poster?1:(sec===0?1:ramp(v[0],v[0]+.43))*(sec===SHOTS.length-1?1:1-ramp(SHOTS[sec+1][0]-.31,SHOTS[sec+1][0]));
+ c.save();c.globalAlpha=visible;c.translate(0,16*(1-visible));
+ txt(poster?'08 / 06　　园区 24 → 25 → 67':'0'+(sec+1)+'   /   '+v[1],84,224,23,sky,650);
+ const title=poster?['拼一车，','省一程？']:v.slice(2,4);
+ const size=poster||sec===0?91:Math.min(73,540/Math.max(...title.map(x=>[...x].reduce((a,z)=>a+(/[A-Z0-9 ]/.test(z)?.57:1),0))));
+ txt(title[0],80,333,size,snow,720);txt(title[1],80,337+size*1.22,size,sec===2||sec===4?gold:sky,720);
+ txt(poster?'预测两站到货，比较发车和等待的运费。':v[4],84,523,26,snow,500);
+ txt(poster?'在 A 装 390 箱，到 B 接走 330 箱。':v[5],84,568,26,muted,500);
+ c.restore();
+ const distance=ride*705+ramp(21.75,26.75)*683;
+ area(98,672,1388,2,'#394961');area(98,671,distance,4,sky);
+ for(const [x,s,label,time,align] of [[98,'A　首发园区 24','13:04',0,'left'],[803,'B　接货园区 25','13:33',705,'center'],[1486,'D　目的园区 67','15:14',1388,'right']]){
+  const lit=distance>=time-.001,ink=lit?(time===705?gold:sky):'#8595ae';
+  c.beginPath();c.arc(x,673,7,0,Math.PI*2);c.fillStyle=ink;c.fill();
+  txt(s,x,718,22,ink,600,align);
+  const display=time===705&&t>=14&&t<19.05?'已到 '+(225+(ride>=14/29?40:0)+(ride>=19/29?25:0)+(ride>=25/29?40:0))+' 箱':label;
+  txt(display,x,645,26,lit?snow:muted,650,align)
+ }
+ halo(98+distance,673,55,33,'#458cff');area(94+distance,669,8,8,snow);
+ if((poster&&printing)||canvas.dataset.movie==='true'){
+  txt('时限约束下的多园区到货预测与在线拼车调度',85,815,24,muted);
+  txt('浙江大学计算机科学与技术学院',1516,815,22,muted,500,'right')
+ }
+}
+
+let filmTime=0,filmClock=null;
+function showFilm(){
+ const canvas=el('live').querySelector('.opening canvas');
+ if(!canvas)return;
+ openingFrame(canvas,skipAnim?27.9:filmTime,skipAnim);
+ const root=canvas.parentElement;
+ const caption=root.querySelector('.phone-hero p'),part=skipAnim?-1:chapterAt(filmTime);
+ if(caption.dataset.part!==String(part)){
+  caption.dataset.part=part;
+  caption.textContent=skipAnim?'先预测两站到货，再比较发车与等待的运费。':SHOTS[part].slice(4).join('');
+ }
+ root.querySelector('input').value=skipAnim?0:filmTime;
+ root.querySelector('output').textContent='0:'+pad2(Math.floor(filmTime))+' / 0:28';
+ root.querySelector('[data-act="play"]').textContent=skipAnim?'播放动画':filmTime>=DURATION?'重新播放':paused?'继续':'暂停';
+ root.querySelectorAll('[data-shot]').forEach((b,i)=>b.setAttribute('aria-pressed',!skipAnim&&chapterAt(filmTime)===i?'true':'false'));
+}
+function playFilm(){
+ stopRAF();filmClock=null;showFilm();
+ if(skipAnim||paused||filmTime>=DURATION||modalType||document.hidden)return;
+ function step(now){
+  if(filmClock!==null)filmTime=Math.min(DURATION,filmTime+(now-filmClock)/1000);
+  filmClock=now;showFilm();
+  if(filmTime<DURATION)activeRAF=requestAnimationFrame(step);
+ }
+ activeRAF=requestAnimationFrame(step)
+}
+function seekFilm(t){
+ filmTime=clamp(t,0,DURATION);skipAnim=false;paused=true;
+ document.body.classList.remove('skip-anim');document.body.classList.add('paused');playFilm()
+}
+function toggleFilm(){
+ if(skipAnim||filmTime>=DURATION){skipAnim=false;filmTime=0;paused=false}
+ else paused=!paused;
+ document.body.classList.toggle('paused',paused);document.body.classList.toggle('skip-anim',skipAnim);playFilm()
+}
+document.addEventListener('visibilitychange',()=>{if(SCENES[pos].key==='front')playFilm()});
+document.addEventListener('input',e=>{if(e.target.matches('[data-seek]'))seekFilm(+e.target.value)});
+scene('front',1,'HOLD　拼一车，省一程？',()=>`<div class="opening">
+ <div class="phone-hero phone-only"><h4>HOLD　 /　Polynomads</h4><h1>拼一车，省一程？</h1><p></p></div>
+ <canvas width="1600" height="900" role="img" aria-label="HOLD。模型预测两站新增箱数。调度器决定从首站带走 390 箱，到 B 实接 330 箱，余下的 152 箱继续调度。"></canvas>
+ <div class="movie-bar only-live"><button data-act="play">暂停</button><button data-act="restart" title="从头播放">↺ 重播</button>
+ <input type="range" min="0" max="28" step=".05" value="0" data-seek aria-label="开场动画进度（秒）"><output>0:00 / 0:28</output>
+ ${SHOTS.map((v,i)=>`<button data-shot="${i}" title="定位到${v[1]}">${v[1]}</button>`).join('')}</div>
+ </div>`,playFilm,true)
+
+
+const matrix=(h,rows)=>`<table class="mtab"><thead><tr>${h.map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(t=>`<td>${t}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+const method=(n,h,p)=>`<div class="method-row"><span>${n}</span><div><h3>${h}</h3><p>${p}</p></div></div>`
+const figure=(width,height,desc,html)=>`<svg class="figure" viewBox="0 0 ${width} ${height}" role="img" aria-label="${desc}">${html}</svg>`
+const tx=(x,y,label,size=24,color='#12223b',weight=520,align='start')=>`<text x="${x}" y="${y}" text-anchor="${align}" font-size="${size}" fill="${color}" font-weight="${weight}">${label}</text>`
+const roadLine=(x,y,x2,y2,c='#d8e1ee',w=2,dash='')=>`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash}"/>`
+const blue='#124fc6',amber='#a75508',ink='#0c1c36',muted='#4e6078',teal='#067468',red='#b33c22'
+const dot=(x,y,color,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`
+const endArrow=(x,y,color=muted)=>`<path d="M${x-11} ${y-7}l11 7-11 7" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>`
+
+facts('task',1,'都送往同一个园区，能不能少发一趟？',
+ '车按路段、按趟收费。哪怕只装半车，跑同一段路也要付整趟运费。',
+ ()=>pair(`<p class="place">8 月全月　·　最多等 60 分钟</p>
+   <div class="big key">71.40%</div><div class="lede">直发车没装满就出发了</div>
+   <p class="detail narrow">最早一箱货快到时限。再等就会迟到，司机只能带着空位走。</p>`,
+   `<div class="route-view">${route(S.taskRoute==='via')}${choices('taskRoute',[['direct','A、B 各发一车'],['via','A 绕到 B 接货']])}</div>`),
+ '同货类、同目的地的货才能拼。<b>少发车省下的运费，还要抵得过绕路和运余货的费用。</b>')
+
+function framework(){
+ const box=(x,w,accent,kicker,title,a,b,key,fill)=>`<g ${key?`class="flow-link" role="button" tabindex="0" data-target="${key}" aria-label="前往${title}"`:''}>
+  <rect class="hot" x="${x}" y="59" width="${w}" height="247" rx="18" fill="${fill}" stroke="${accent}" stroke-width="1.6"/>
+  ${tx(x+25,109,kicker,21,accent,650)}${tx(x+25,165,title,34,ink,700)}
+  ${tx(x+25,220,a,24,ink)}${tx(x+25,261,b,24,ink)}
+  ${key?`<path d="M${x+w-50} 109l18-18m-17 0h17v17" stroke="${accent}" fill="none" stroke-width="2.5" class="only-live"/>`:''}</g>`;
+ return `<div class="phone-only flow-phone">
+ <div><b>此刻看见什么</b>完工、扫码、库存、截止时间和在途车。</div>
+ <button data-target="signals"><b class="key">01　到货预测　↗</b>每 5 分钟更新两站的累计到货曲线，提供三种情景和零到货概率。</button>
+ <button data-target="charge"><b class="green">02　在线调度　↗</b>先查时限，再比两端运费。选出能够同时执行的路线。</button>
+ <div><b>发车或等待</b>决定何时走、装多少、去哪里接货。货到、车到或复查时重新决策。</div>
+ </div><svg class="figure" viewBox="0 0 1424 424" role="group" aria-label="HOLD 的两个组件和执行反馈。选择组件可跳转。">
+  ${box(2,247,muted,'现场输入','此刻看见什么','完工、扫码、库存','截止时间和在途车',null,'#f7f9fc')}
+  ${box(309,357,blue,'组件 01　/　每 5 分钟','到货预测','估计 A、B 各会新增几箱','给出三种情景和零到货概率','signals','#eff5ff')}
+  ${box(733,362,teal,'组件 02　/　有事件就重算','在线调度','先查时限，再比两端运费','选出互不冲突的路线组合','charge','#ebf8f6')}
+  ${box(1156,266,muted,'执行结果','发车或等待','何时走、装多少','去哪里接货',null,'#f7f9fc')}
+  ${[[249,306],[666,730],[1095,1153]].map(([a,b])=>roadLine(a,182,b,182,muted,2.5)+endArrow(b,182)).join('')}
+  <path d="M1289 306v56q0 16-16 16H977M446 378H142q-17 0-17-16v-47m-7 10 7-10 7 10" fill="none" stroke="#7489a7" stroke-width="2.5"/>
+  ${tx(712,386,'新货入台、车辆到站或到达复查时刻',26,ink,620,'middle')}
+  </svg>`
+}
+facts('framework',1,'HOLD 如何把到货预测变成一张车单？',
+ '预测器回答“还会来多少货”，调度器回答“这辆车怎么发，整支车队才更省”。',
+ framework,'预测按时更新，调度随时查询。<b>只有实际装车才扣库存，余货留给下一轮。</b>')
+
+facts('first',1,'A 有 542 箱，为什么不全装走？',
+ '8 月 6 日 13:04，A 和 B 都有同一类货要送往 D。车能装 720 箱，从 A 开到 B 要 29 分钟。',
+ ()=>pair(`${truck(542)}<p class="caption">假如 A 全装，给 B 只剩 <b>178 个空位</b>。</p>`,
+   `<div class="place">B 此刻已经有</div><div class="big b">225<span>箱</span></div>
+   <p class="detail">这辆车连现货都装不下。<br>等车开到 B，还可能有新货。</p>`,'case-twin'),
+ '给 B 多留一个位置，A 就得多留一箱。<b>先预测两站接下来还会来多少货。</b>')
+
+function contributions(){
+ return `<div class="formula-panel"><h3>哪些线索对短期预测更重要？</h3>
+ <div class="legend">${[[blue,'日内基准'],['#d48938','已完工待入台'],['#d4deec','其他']].map(([c,s])=>`<span><i style="background:${c}"></i>${s}</span>`).join('')}</div>
+ <div class="by-horizon">${[0,2,5].map(i=>{const a=DATA.factors[0].share[i],b=DATA.factors[1].share[i];return `<div><div class="ribbon"><h4>未来 ${DATA.horizons[i]} 分钟</h4><b class="b">上游占 ${pct(b)}</b></div>
+ <div class="bartrack" role="img" aria-label="日内基准 ${a}%，已完工待入台 ${b}%"><i style="width:${a}%"></i><i style="width:${b}%"></i></div></div>`}).join('')}</div>
+ <p class="fine">8 月 6–24 日，按基础模型各项折算箱数的绝对值计算贡献占比。上游信号连续 19 天入选。</p></div>`
+}
+facts('signals',2,'货还没到月台，仓库已经知道什么？',
+ '先看这条线平时的货量，再用今天的扫码和完工记录修正。模型每天只用前一天及更早的完整记录训练。',
+ ()=>`<div class="forecast-build"><div>${method('01','把线索都换算成箱数','从历史日内规律、近期货流、当天进度和上游完工记录中构造 29 项候选因子。')}
+ ${method('02','给完工记录补上去向','上游没写目的地。用过去的搬运耗时和去向比例，估算这条线还有多少货快到月台。')}
+ ${method('03','保留经得起验证的因子','固定保留日内基准，再看哪些线索能稳定降低误差。8 月 6–24 日每天入选 3 至 5 项。')}</div>${contributions()}</div>`,
+ '离现在越近，<b>已完工、还没扫码的货</b>越能帮我们估计下一批有多少箱。')
+
+function equation(description,terms){
+ const rows=['term','symbol','amount'].map((name,r)=>terms.map((col,i)=>{
+  const sign=i===1?'=':'−';
+  const op=i?`<span class="operator">${r===0?'':sign}</span>`:'';
+  return op+`<span class="${name}${i===0?' answer':''}">${col[r]}</span>`;
+ }).join('')).join('');
+ return `<div class="equation" role="img" aria-label="${description}">${rows}</div>`;
+}
+function curveGraphic(){
+ const pts=[[0,0],[5,20],[15,45],[30,85],[60,135]],x=v=>65+10.65*v,y=v=>320-v*1.94;
+ return figure(750,395,'论文图 3 的查询示例。第 2 分钟累计 8 箱，第 30 分钟累计 85 箱，窗口新增预测 77 箱。',
+ tx(10,30,'累计新增预测（箱）',22,muted,600)+
+ [0,40,80,120].map(v=>roadLine(65,y(v),710,y(v))+tx(50,y(v)+7,v,19,muted,500,'end')).join('')+
+ `<path d="M${x(2)} ${y(8)} L${pts.slice(1,4).map(([h,q])=>[x(h),y(q)].join(' ')).join(' L')} V${y(8)}Z" fill="#dfeaff"/>
+ <path d="M${pts.map(([h,q])=>[x(h),y(q)].join(' ')).join(' L')}" fill="none" stroke="${blue}" stroke-width="5"/>`+
+ pts.map(([h,q])=>dot(x(h),y(q),blue,5)).join('')+
+ [2,15,30,60].map(h=>tx(x(h),353,h,21,muted,550,'middle')).join('')+tx(702,388,'距发布起点的分钟数',20,muted,500,'end')+
+ roadLine(x(2),y(8),x(30),y(8),teal,2,'6 5')+roadLine(x(30),y(8),x(30),y(85),teal,3)+
+ dot(x(2),y(8),teal,7)+dot(x(30),y(85),teal,7)+tx(80,269,'8 箱',24,teal,680)+tx(365,126,'85 箱',24,teal,680)+
+ tx(415,244,'相差 77 箱',30,teal,680))
+}
+function fitDetails(){
+ return `<div class="fit-detail">
+ ${method('01','先算基础量　·　分层稳健岭回归','先看全网，再看园区和货类，最后拟合单条线路。给偶发大单较低的权重。')}
+ ${method('02','再修正误差　·　LightGBM','只取最近至多 10 天已结束的窗口，学习哪种情况下会多算或少算。历史不足两天先用基础值。')}
+ ${method('03','连成累计曲线','依次计算 5、15、30、60、120、180 分钟的预测。后一点低于前一点就抬平，两点之间用直线连接。')}
+ </div>`
+}
+facts('learn',2,'车程长短不同，怎样随时查出新增箱数？',
+ '每 5 分钟更新一次累计到货曲线。分层稳健回归从全网学到单条线路，LightGBM 再按扫码间隔和批量纠偏。',
+ ()=>`<div class="curve-demo"><div>
+ ${choices('fitMode',[[0,'读出一段新增量'],[1,'这条曲线怎么学？']])}
+ ${S.fitMode?fitDetails():curveGraphic()}</div>
+ <div><div class="eyeline">预测公式　/　同一条累计曲线上读两次</div>
+ ${equation('预计新增箱数等于终点累计预测减去起点累计预测。85 箱减 8 箱，得到 77 箱。',[
+  ['预计新增','Ŷ(t, h)','77 箱'],['终点累计','Ĉ(s + h)','85 箱'],['起点累计','Ĉ(s)','8 箱']])}
+ <p class="explainer">此刻 t 距曲线起点 s = 2 分钟。想知道未来 h = 28 分钟还会来多少货，就读第 30 分钟和第 2 分钟的差。</p>
+ <div class="risk-row">${[['低',68],['中',77],['高',95]].map(([k,v])=>`<div>${k}情景<strong>${v} 箱</strong></div>`).join('')}</div>
+ <p class="fine">图 3 算例。用历史误差估计波动，另算零到货概率。</p></div></div>`,
+ '同一个平均数，可能来自零散到货，也可能来自一整批。<b>调度器在三种情景下分别算运费。</b>')
+
+
+function fullChance(){
+ const q=S.stock,cut=x=>x>=720,vals=[68,77,95],wins=vals.filter(v=>cut(v+q)).length;
+ const x=n=>16+(n-700)*13.2,limit=x(720);
+ const chart=figure(800,354,'当前 '+q+' 箱，低中高三种到货情景有 '+wins+' 种可以装满一车。',
+ tx(8,25,'到截止时，预计共有多少箱？',23,ink,650)+tx(795,25,'局部放大，从 700 箱起',19,muted,510,'end')+
+ vals.map((v,i)=>{
+  const sum=q+v,left=x(sum),a=79+i*91,col=cut(sum)?teal:blue;
+  return tx(7,a,['低','中','高'][i]+'　+'+v+' 箱',21,muted)+
+   `<rect x="16" y="${a+11}" width="${left-16}" height="28" rx="4" fill="${col}"/>`+
+   tx(Math.max(left+14,limit+16),a+34,sum+' 箱',23,col,670)
+ }).join('')+roadLine(limit,48,limit,312,ink,2.3,'6 4')+
+ tx(limit,346,'720 箱满载线',22,ink,650,'middle'))
+ return pair(chart,`${choices('stock',[[640,'现有 640 箱'],[643,'643 箱'],[652,'652 箱']])}
+ <div class="place" style="margin-top:24px">现有 ${q} 箱，还差 ${720-q} 箱装满一车</div>
+ <div class="math-main key" aria-live="polite">${["","只有高情景能满载","中、高情景都能满载","三种情景都能满载"][wins]}</div>
+ <p class="explainer">${['按中间值算，只有 717 箱。再来 3 箱，就连中等情景也能凑满。','多出 3 箱现货，中等情景刚好够一车。等货的吸引力变了。','即便只新增 68 箱也有一整车。本地装满的机会更大。'][wins-1]}</p>
+ <p class="fine" style="margin-top:15px">调度器还会看最早一箱等了多久、没有新货的概率，以及另一站能省多少钱。</p>`,'wide')
+}
+facts('risk',2,'只差 3 箱，为什么会改变等待的价值？',
+ '沿用上页的三种情景。假设某条线的车能装 720 箱，剩余 28 分钟，下图只改变月台上的现货。',
+ fullChance,'用能凑满的情景数除以 3，估计本地满车的可能性。<b>这个比例用于估价，最终仍按实货装车。</b>')
+
+facts('window',2,'回到 13:04，两站各查多长时间？',
+ 'A 想知道等到直发截止能否凑满。B 想知道，如果现在出发，车到时会有多少货。',
+ ()=>`<div class="ribbon"><div class="eyeline" style="margin:0">8 月 6 日　/　园区 24 → 25 → 67</div><div class="units">发车时的预测，箱数取整</div></div>
+ ${plainTable(['查询对象','13:04 已在台','预测到何时','预计新增','现货 ＋ 预计新增'],[
+ ['<b class="a">A　首发站</b>','542 箱','13:34　直发截止','约 270 箱','约 812 箱'],
+ ['<b class="b">B　接货站</b>','225 箱','13:33　车到 B','约 183 箱','约 408 箱']])}
+ <p class="explainer">A 如果继续等，有机会自己装满 720 箱。现在去 B，则要考虑给 B 留多少位置。</p>`,
+ '<b>408 箱是 B 的预计货量。</b> 到底留几个空位，还得看时限、车容和两边的运费。')
+
+function timeChart(){
+ return figure(790,357,'A 最晚 13:34 直发，B 最晚 13:35 直发，绕路耗去 30 分钟，最晚 13:04 离开 A。',
+ tx(4,35,'从 A 出发',23,ink,680)+tx(182,35,'13:04　现在',22,blue,650)+tx(720,35,'直发截止',21,muted,520,'end')+
+ roadLine(183,48,183,311,blue,2,'6 6')+
+ [[113,'A','绕行多花 30 分钟',30,'13:34',blue],[225,'B','开到 B 要 29 分钟',29,'13:35',amber]].map(([y,k,l,span,e,color],i)=>{
+ const xx=183+15.9*span,end=i?183+31*15.9:xx;
+ return tx(5,y+7,k+' 还可等',22,color,660)+tx(5,y+40,(30+i)+' 分钟',25,ink,680)+
+ `<rect x="183" y="${y-24}" width="${end-183}" height="55" rx="4" fill="#d4dfed"/><rect x="183" y="${y-24}" width="${xx-183}" height="55" rx="4" fill="${color}"/>`+
+ tx(201,y+12,l,23,'white',650)+tx(end+12,y+10,e,22,ink,620)+tx(xx,y+60,'还剩 '+(i?2:0)+' 分钟',22,color,650,'end')}).join('')+
+ tx(185,340,'可再等的时间取较小值　→　0 分钟',25,blue,680))
+}
+facts('charge',3,'现在去接 B，还能再等几分钟？',
+ 'A 直达 D 要 100 分钟。绕到 B 再去 D 要 29 ＋ 101 分钟，多走的 30 分钟会占掉 A 的等待时间。',
+ ()=>pair(timeChart(),
+ line('平时怎样决定走还是等？','对每条合规路线，比较现在走、等到中点、等到最晚。接近满车时，还会看下一批到货。')+
+ line('这辆车只剩两个选择','去 B 接这批货就得现在走。放弃这次拼车，A 仍可等到 13:34 再直发。')),
+ '先排除超时和超载的计划。<b>在剩下的选择里，再比较全装、拆批留位和继续等货的运费。</b>')
+
+facts('value',3,'为什么在 A 只装 390 箱？',
+ '在同一条路线上，逐个比较 A 站可行的装载量 q，选出预计净收益 G(q) 最大的装法。',
+ ()=>`<div class="account"><div>
+ <div class="eyeline">调度公式　/　代入首站装量 q = 390 箱</div>
+ ${equation('预计净收益等于 B 站接货抵扣减去 A 站提前发车和余货成本，再减去绕行增费。250.899 减 159.898 再减 57，预计省 34.001。',[
+  ['预计净收益','G(q)','34.001'],['B 接货抵扣','C<sub>B</sub>(q)','250.899'],['A 早发及余货成本','L<sub>A</sub>(q)','159.898'],['绕行增费','e','57.000']])}
+ <p class="explainer">多给 B 留一个位置，B 可能少发车，A 却多留一箱。绕行费不变，只有 B 多省的钱超过 A 多付的钱，留位才划算。</p>
+ <p class="fine">两站均用校正后的估值。绕行费取 A 经 B 到终点与 A 直达的运费差。</p></div>
+ <div><div class="eyeline">获选装法　/　运费按题方单位计算</div>${truck(390)}
+ <p class="explainer" style="margin-top:20px">A 先装早到的 390 箱，留下 152 箱。虽然预计 B 有 408 箱，车上只为 B 留了 <b class="b">330 个空位</b>。</p></div></div>`,
+ '三个情景的即发净收益先取平均，再用历史账单校正两端估值。<b>预计能省，才进入下一轮选线。</b>')
+
 function pairedGraph(joint){
  const nodes=[[82,112,'甲'],[284,112,'乙'],[486,112,'丙'],[688,112,'丁']],edges=[[0,1,70],[1,2,100],[2,3,65]]
  return `<svg viewBox="0 0 770 169" width="100%" role="img" aria-label="${joint?'甲乙预计省70，丙丁预计省65':'乙丙预计省100，甲丁无法参与这两组拼车'}">
@@ -761,32 +1358,51 @@ function pairedGraph(joint){
    <text x="${x}" y="${y+10}" font-size="28" font-weight="680" text-anchor="middle" fill="${on?'#fff':'#697a92'}">${lb}</text>`
  }).join('')}</svg>`
 }
-facts('match',2,'好几辆车都想接同一批货，怎么选？',
- '假设四个园区都有货去同一个目的地。数字代表两两拼车预计省下的运费，同一批货只能分配一次。',
+
+
+facts('match',3,'几辆车都想接同一批货，谁去？',
+ '一批货只能分配一次。下面是四个园区的示例，连线上的数字表示两站拼车预计能省多少运费。',
  ()=>{const joint=S.optMode==='joint'
- return pair(`${choices('optMode',[['greedy','只挑最省的一对'],['joint','把几条路线一起选']])}
+ return pair(`${choices('optMode',[['greedy','只挑最省的一对'],['joint','联合选择']])}
   ${pairedGraph(joint)}
-  <p class="eq key">${joint?'两对合计省 135':'只选乙和丙，省 100'}</p>`,
-  line('单看一对，乙和丙最划算','但这两站一配对，甲和丁就都没有搭档了。')+
-  line('一起选，可以省得更多','让甲和乙拼车，丙和丁拼车。两组互不冲突，合起来比只选中间一对更省。'),'wide')},
- '先排除超载、超时的路线，再<b>选出互不冲突的组合。</b> 到站后按货物先后顺序装车。')
-facts('replay',3,'怎样知道整个月到底省了多少钱？',
- '我们按时间顺序回放八月的真实货流。货还是在原来的时间到，车怎么发，交给算法重新决定。',
- ()=>item('月初从零开始','没有历史、库存和在途车。第一天先按最近来货的速度估算。')+
- item('只看当时的记录','13:04 发车时，系统看不到后来新增的 105 箱。剩下的货接着排下一趟。')+
- item('<span class="key">用同一批货算两遍</span>','一遍各站直发，满车或到时就走。另一遍用 HOLD 拼车。两边时限相同。'),
- '跨天也不清空库存。<b>等最后一箱送到，再比较两种派法的总运费。</b>')
-facts('fees',3,'同样最多等一小时，拼车省了多少？',
- '八月约 4,866 万箱货，全部按时送达。把每辆车实际走过的路段费用加起来，就得到总运费。',
- ()=>{const r=FULL.find(r=>r.w===60)
- return pair(`<div class="bars" aria-label="八月全月总运费">
-   ${[['各站直发',r.d],['HOLD 通用版',r.u]].map(([label,v],i)=>`<div class="costbar">
-    <div class="barhead ${i?'key':''}"><b>${label}</b><span>约 ${(v/10000).toLocaleString("zh-CN",{minimumFractionDigits:1,maximumFractionDigits:1})} 万</span></div>
-    <div class="bartrack"><i style="width:${100*v/r.d}%;background:${i?'var(--blue)':'#6a7d98'}"></i></div>
-    </div>`).join('')}
-    <p class="hint">八月总费用，按题方运费单位计算</p></div>`,`<div class="place">和各站直发相比，运费少了</div>
-  <div class="big key">${pct(r.U)}</div><div class="lede">全月少发 ${fmt(r.td-r.tu)} 趟车</div>`,'wide')},
- '<b>这一档省下的运费总额最多，约 206 万个运费单位。</b> 换个等待时限，结果会怎样？')
+  <p class="eq key">${joint?'甲乙 70 ＋ 丙丁 65 ＝ 135':'乙丙省 100，甲和丁落单'}</p>`,
+  line('把争用同一队列的路线放在一起','乙和丙配对能省 100，却同时挡住了另外两对。一起选可以多省 35。')+
+  line('按组内队列数选择算法','每组至多 14 条队列时，用动态规划求最高合计报价。再大就按报价从高到低，跳过冲突路线。'),'wide')},
+ '只派出本轮选中的即发车。<b>等待方案留到下次复查，车到站后按实货和余位装车。</b>')
+
+function extraSeat(){
+ return `<div class="seat-study"><div class="eyeline">另外 20 个案例　/　60 分钟档，开发期</div>
+ <h3>如果 B 的货恰好多一箱，A 要不要再让出一个位置？</h3>
+ <div class="seat-results">${[['运费降低',7,teal],['运费不变',7,muted],['运费上升',6,red]].map(([txt,n,color])=>`<div><b style="color:${color}">${n} 例</b>${txt}<div class="seat-marks">${('<i style="background:'+color+'"></i>').repeat(n)}</div></div>`).join('')}</div>
+ <p class="explainer">每例只把 A 的装量减一箱，给 B 多留一位，随后重排。少运一箱可能让 A 加车，也可能让 B 少发一趟。</p></div>`
+}
+facts('compare',3,'13:33，车到 B。两种装法都能满载',
+ 'B 途中实际新增 105 箱，加上原来的 225 箱，合计 330 箱。发车时的预测高了约 78 箱。',
+ ()=>`${choices('oneBox',[[0,'本车两种装法'],[1,'多留一个位置的 20 次实验']])}
+   ${S.oneBox?extraSeat():`<div class="trucks">
+   <div class="loadrow"><div><h3>假如 A 全装</h3><p>按相同到货量推演</p></div>${truck(542,true)}<div class="loadtail b">B 剩 152 箱<small>A 的货全部装走</small></div></div>
+   <div class="loadrow"><div><h3>HOLD 实际装法</h3><p>8 月 6 日回放记录</p></div>${truck(390,true)}<div class="loadtail a">A 留 152 箱<small>B 的货全部装走</small></div></div>
+   </div>`}`,
+ '同样能装满一车，余货却留在不同园区。<b>这 152 箱会不会多占一趟车，要跟到后续车队结清。</b>')
+
+facts('replay',4,'怎么知道整支车队实际省了多少？',
+ '8 月 1–24 日用于开发，25–31 日单独测试。另从 8 月 1 日开始连续回放全月，跨天保留库存和在途车。',
+ ()=>`<div class="flowed">${[
+ ['01　同步回放','同一批货算两遍','一边各站直发，满车或到时就走。另一边交给 HOLD。两边用相同到货、容量和时限。'],
+ ['02　逐车核对','只用当时可见的信息','删去未来数据再跑，核对过的早期车单完全一致。全月九档逐车核验，每档 4,866 万余箱全部按时送达。'],
+ ['03　期末结清','把每段路费都加起来','先算各档节约率，再对九个时限等权平均。全月包含开发期，单列测试周结果。']
+ ].map(([n,h,p])=>`<div><div class="eyeline">${n}</div><h3>${h}</h3><p>${p}</p></div>`).join('<span class="arrow">→</span>')}</div>`,
+ '<b>每档节约率 ＝ 1 − 拼车总运费 ÷ 同档直发总运费。</b> 九档对应 20 至 180 分钟，每隔 20 分钟一档。')
+
+facts('effects',4,'预测和调度分别起了多大作用？',
+ '测试周分两组比较。左边固定基础派车规则，只换预测。右边固定原累计预测，只换派车规则。',
+ ()=>pair(`<h3>①　换预测，观察箱数误差和运费</h3>
+ ${matrix(['预测方法','A 误差','B 误差','节约率'],[['昨日同期','24.51%','23.65%','4.4303%'],['原累计预测','20.26%','19.64%','4.9397%'],['加上校正','19.67%','19.15%','4.9698%']])}
+ <p class="fine">误差按总绝对误差除以实际新增箱数计算。校正后多省 0.0301 个百分点，95% 置信区间含零。</p>`,
+ `<h3>②　换调度，观察九档平均节约率</h3>
+ ${matrix(['派车规则','选线方式','节约率'],[['只考虑立即发车','逐条选','3.1709%'],['允许等待、再接两站','逐条选','4.8643%'],['同样的候选路线','联合选','4.9397%']])}
+ <p class="fine">允许比较等待和多站方案后，节省明显增加。候选相同时，联合选线又多省了 0.0754 个百分点。</p>`),
+ '两组共用一个参照，<b>基础派车规则配原累计预测，节约率为 4.9397%。</b> 两组增量不能直接相加。')
 
 function ninePlot(){
  const sx=i=>70+i*97,sy=v=>324-v*33.25
@@ -803,70 +1419,215 @@ function ninePlot(){
   <text x="${sx(i)}" y="362" font-size="23" text-anchor="middle" font-weight="${S.resultWait===r.w?710:510}" fill="${S.resultWait===r.w?'#094adb':'#46566e'}">${r.w}</text></g>`).join('')}
  </svg>`
 }
-facts('score',3,`九种等待时限下都省了钱，平均节约 <span class="key">${pct(meanK(FULL,'U'))}</span>`,
- '同一批八月货物，分别试九种等待上限。每次和相同时限的直发比，再把九个节约率取平均。',
+
+facts('score',4,`通用版全月九档平均节约 <span class="key">${pct(meanK(FULL,'U'),4)}</span>`,
+ '等待太短，来不及绕路。等待放宽后，更多车辆能顺路接货。再往后，直发车自己也更容易装满。',
  ()=>{const r=FULL.find(row=>row.w===S.resultWait)
- return pair(`<p class="curve-note">通用版运费节约率，横轴为等待上限（分钟）</p>${ninePlot()}
- <p class="point-note" aria-live="polite">最多等 <b>${r.w} 分钟</b>，比直发省 <b>${pct(r.U)}</b>。</p>`,
- `<div class="side">${line('时间太紧','车来不及绕路，能一起走的货少。')}
- ${line('<span class="a">80 分钟档节约率最高</span>','有时间绕路接货，也有足够的空位可用。')}
- ${line('时间再宽裕一些','各站自己也容易凑满，拼车的优势变小。')}</div>`,'wider')},
- '<b>九档车单都通过了题方检查。</b> 再删去未来数据重跑，核对过的早期发车记录完全一致。')
-facts('bound',3,'如果提前知道所有到货，最多能省多少？',
- '单独取 8 月 1 至 24 日的货，允许看完所有到货记录再排车。仍然比较九档平均节约率。',
- ()=>pair(`<div class="tag">我们排出的可行方案</div>
-   <div class="big key">${pct(meanK(DEV,'H'))}</div>
-   <p class="detail">我们重新安排发车时间、装货量和路线，排出了一份符合所有约束的车单。</p>`,
-   `<div class="tag">理论上界，未必能达到</div>
-    <div class="big">${pct(meanK(DEV,'B'))}</div>
-    <p class="detail">每辆车装得有限，取货和送货至少要跑一定的趟数。这部分运费省不掉。</p>`),
- '最好的离线排法能省多少，只能确定在这个区间里。<b>实际派车时，下一批货还得靠预测。</b>')
-facts('paradox',4,'货量预测得更准，就一定更省钱吗？',
- '开发期，我们把仓库的上游完工记录加进预测模型，派车规则保持不变。',
- ()=>pair(`<div class="place">先看预测</div><div class="big key">12 组都更准</div>
-    <p class="detail">两种货物、六种预测时长。<br>每一组的两项误差都下降了。</p>`,
-   `<div class="place">再看九档回放的总账</div><div class="big loss">多发了 83 趟</div>
-    <p class="detail">车队总运费也涨了。哪怕只差几箱，<br>也可能刚好要多发一辆车。</p>`),
- '于是我们想，<b>能不能直接让模型学，怎么派车更省钱？</b>')
-facts('e2e',4,'让模型选拼车搭档，效果怎么样？',
- '在端到端决策实验（E2E Decision）里，调度器找出合规的路线，模型根据预计运费给它们排序。',
- ()=>item('怎么学？','同样的库存，一次选这条路线，一次不选。让模型学习后续的运费差。')+
- item('让它改什么？','试过换拼车对象、调整发车时机，也试过只采纳过去多次省钱的建议。')+
- item('<span class="key">结果怎么样？</span>','三种方案都合规。和同条件的单车预约方案相比，三种方案省的钱都更少。'),
- '我们决定保留原来的选线方式。复盘时发现，<b>只看短期账单，很容易选错。</b>')
-facts('lag',4,'只换一次搭档，为什么后来反而多花了钱？',
- '在另一次 60 分钟档回放里，两边从相同库存出发。我们只改了一次配对，之后各自照常派车。',
- ()=>pair(`<div class="place">一天后对账（运费单位）</div><div class="big key">少付 219</div>
-    <p class="detail">如果这时就给模型打分，<br>它会认为这次改派值得做。</p>`,
-    `<div class="place">等最后一箱运完再对账</div><div class="big loss">多付 1,215</div>
-    <p class="detail">余货去了不同的地方，后面的车<br>能接到的货也变了。</p>`),
- '过去的账单还会影响系统对下一趟车的估价。<b>这笔钱的变化，跟估价更新有关吗？</b>')
-facts('rsi',4,'这次反转，促使我们多做一组对照',
- '这就是人主导的递归自改进（RSI）。每轮发现的误判，都会帮我们设计下一轮检验。',
- ()=>item('内层改派车策略','改一次配对，让两边各自更新估价。算到结清时，改派多付了 1,215。')+
- item('外层改检验方法','这次两边用同一套估价参数，库存各自变化。结清时，改派反而省了 219。')+
- item('<span class="key">下一轮怎么做？</span>','保留这组对照，分开检查余货变化和估价更新对最终账单的影响。'),
- '<b>人提出假设并决定取舍</b>，AI 协助写代码、找反例。下一步，我们把现场装卸时间也算进去。')
-facts('field',5,'接货时多停几分钟，还来得及吗？',
- '赛题按标准车程计时，途中装卸不额外算时间。到了现场，进园排队和装货都会占用时间。',
- ()=>pair(`<div class="place">八月九档回放，有多少趟拼车时间很紧？</div>
-    <div class="big key">约九成</div><div class="lede">这些车上至少有一箱货，<br>送到时离截止不到 5 分钟。</div>`,
-    line('用早期方案做一次压力测试','每站预留 10 分钟装卸时间，再重新排车。')+
-    line('三周都按时交付，节约率下降','分三周重跑，九档平均节约率仍有 <b class="a">3.23% 至 4.12%</b>。')),
- '现场每停一次还可能收费。<b>把耗时和费用都算进去，再决定这站值不值得停。</b>')
-facts('trial',5,'试点可以从哪几批货开始？',
+ return pair(`<p class="curve-note">各档对比同档直发　/　横轴为允许等待的分钟数</p>${ninePlot()}
+ <p class="point-note" aria-live="polite">${r.w} 分钟档省 <b>${pct(r.U,4)}</b>，少发 <b>${fmt(r.td-r.tu)} 趟</b>，少付 <b>${fmt(r.d-r.u)}</b>。</p>`,
+ `<div class="side">${line('60 分钟档，省下的钱最多','比直发少付 206.31 万个运费单位，少发 12,427 趟。')}
+ ${line('<span class="a">80 分钟档，节约率最高</span>','比同档直发节约 7.7279%。这档直发的账单也更小。')}
+ ${line('测试周单独回放','通用版九档平均节约 5.3317%，同样在 80 分钟档达到最高。')}</div>`,'wider')},
+ '只改等待上限，直发本身的成本也会变。<b>选择试点档位时，既看节约比例，也看实际金额。</b>')
+
+facts('grid',4,'每个等待时限都要换一套算法吗？',
+ '通用版用同一套规则，根据剩余时间、装载量和在途车做决定。网格版允许每种时限和货类选不同策略。',
+ ()=>pair(`${matrix(['九档均值','通用版','网格版'],[['8 月全月','5.0811%','<b>5.1376%</b>'],['25–31 日测试周','<b>5.3317%</b>','5.3219%']])}
+ <p class="fine" style="margin-top:22px">全月包含选策略的前 24 天。两版原始回放环境也有差异。</p>`,
+ line('9 档时限 × 3 种货类','只按开发期账单为 27 组挑策略。短时限先看能否赶上，货量大的线路还要防止错过自己凑满的机会。')+
+ line('全月七档有改善','60 分钟档，网格版又少发 25 趟，少付 32,431。测试周的平均值则是通用版略高。')),
+ '<b>试点先用通用版。</b> 等积累跨月数据后，再检验分组选择能否持续省钱。')
+
+facts('bound',4,'如果事先知道全部到货，还能省多少？',
+ '只看 8 月 1–24 日开发期。相同货流下，通用版在线调度的九档平均节约率是 5.0038%。',
+ ()=>pair(`<div class="tag">事后排出了一份可执行的车单</div>
+   <div class="big key">${pct(meanK(DEV,'H'),4)}</div>
+   <p class="detail">看完未来到货，重新安排发车、装量和路线。这证明至少能省这么多。</p>`,
+   `<div class="tag">由必要运费推得的理论上限</div>
+    <div class="big">${pct(meanK(DEV,'B'),4)}</div>
+    <p class="detail">车辆容量有限，取货和交付都有最少趟数。把这些必需服务的成本算进去，得到节约率上界。</p>`),
+ '这两个数夹住了<b>离线最优节约率</b>。即使知道未来，也不能保证达到上界。')
+
+facts('paradox',5,'预测误差变小，为什么运费反而升了？',
+ '一次开发期对照中，我们只改变上游完工信息的用法，保持派车规则相同。两种货类各看六个预测时长。',
+ ()=>pair(`<div class="place">两项预测误差都下降</div><div class="big key">12 组都更准</div>
+    <p class="detail">预测按箱数打分，少错一箱就能改善误差。</p>`,
+   `<div class="place">九档回放合计</div><div class="big loss">多发 83 趟</div>
+    <p class="detail">运费按趟计。多留一个箱位，可能让另一站加车。九档合计多付了 36,753。</p>`),
+ '少错几箱，未必少发一车。<b>如果让模型直接学两套车单的运费差，它会选得更好吗？</b>')
+
+// Full-month independent replays, each over the same nine wait limits.
+const fusionBaseline='5.080412%';
+const fusionTrials=[
+ {name:'换拼车对象',saving:'5.055282%',extra:51880,changes:222,trips:85,
+  rule:'保持即刻发车的趟数和待发安排，只换接货搭档。'},
+ {name:'调整发车时机',saving:'5.065615%',extra:37758,changes:1420,trips:78,
+  rule:'在争用同一站的两组车中，交换谁先走、谁继续等。'},
+ {name:'加历史收益检查',saving:'5.073216%',extra:14317,changes:256,trips:45,
+  rule:'先查过去几天同档的改派收益，有足够证据才调整发车时机。'}
+];
+function fusionPanel(){
+ const trial=fusionTrials[S.fusion];
+ return pair(`<div class="e2e-method" aria-live="polite">
+ ${method('01','调度器给两套可行车单','同一批待运货，分别求出包含和排除某条路线的配对方案。容量、时限、先到先装都要满足。')}
+ ${method('02','模型比较后续运费','从同一时刻开始，分别往后看五种时长。模型学习这五次结算的平均运费差，决定是否改派。')}
+ ${method('03',trial.name,trial.rule+'九档共改派 '+fmt(trial.changes)+' 次，多发 '+trial.trips+' 趟车。')}
+ </div>`,`<div class="e2e-results">
+ <h3>八月全月　·　单车预约对照节约 <span class="key">${fusionBaseline}</span></h3>
+ <div class="scale"><span>三种独立尝试</span><span>平均节约率</span><span>合计多付</span></div>
+ ${fusionTrials.map((v,i)=>`<button type="button" class="e2e-row" data-set="fusion" data-val="${i}" aria-pressed="${S.fusion===i}">
+ <span>${v.name}</span><span>${v.saving}</span><b class="loss">${fmt(v.extra)}<span class="bar"><i style="width:${100*v.extra/fusionTrials[0].extra}%"></i></span></b></button>`).join('')}
+ <div class="fine">同一批货回放九档。节约率取等权平均，运费差取合计。<span class="only-live"><br>点选一行查看改派规则和车次变化。</span></div>
+ </div>`)
+}
+facts('e2e',5,'端到端学习（E2E）能选出更省的车单吗？',
+ '我们让同一个模型学两件事，既预测两站会来多少货，也判断换一套车单后，接下来的运费会怎么变。',
+ fusionPanel,'27 份车单全部通过逐车核验。<b>最好的尝试仍多付 14,317。</b>一次看似省钱的改派，后来发生了什么？')
+
+function revisionPlot(){
+ const x=i=>92+148*i,y=v=>119-v*.166;
+ return figure(795,402,'同一改派相对原决策的累计节省额。24 小时少付 219，期末多付 1215。共用原估价后期末仍少付 219。',
+ tx(8,29,'改派相对原决策少付的运费　/　负数表示多付',21,muted,600)+
+ [0,-500,-1000].map(k=>roadLine(77,y(k),752,y(k),k?'#d9e2ee':'#9aabc3',k?1.5:2.3)+tx(60,y(k)+6,k,18,muted,520,'end')).join('')+
+ (S.shared?`<path d="M${DATA.pwSteps.map((v,i)=>[x(i),y(v.frozen)].join(' ')).join(' L')}" stroke="${teal}" stroke-dasharray="8 6" stroke-width="4" fill="none"/>${dot(x(4),y(219),teal,8)}${tx(x(4),y(219)-20,'＋219',24,teal,680,'middle')}`:'')+
+ `<path d="M${DATA.pwSteps.map((v,i)=>[x(i),y(v.delta)].join(' ')).join(' L')}" stroke="${blue}" stroke-width="5" fill="none"/>`+
+ DATA.pwSteps.map((v,i)=>dot(x(i),y(v.delta),v.delta<0?red:blue,8)+tx(x(i),380,v.label,20,muted,580,'middle')+
+ (i===0?'':tx(x(i)+(i===3?-10:i===4?-44:0),y(v.delta)+(i===3?38:i===4?6:-18),['','＋259','＋219','−108','−1,215'][i],24,v.delta<0?red:blue,650,i===4?'end':'middle'))).join(''))
+}
+facts('lag',5,'只换一次搭档，账单为什么会反转？',
+ '60 分钟档的一次配对回放。两边从相同库存出发，只改一次配对，随后各自按规则继续派车。',
+ ()=>pair(`${choices('shared',[[0,'各自更新估价'],[1,'叠加共用估价的对照']])}${revisionPlot()}`,
+ S.shared?`<div class="place green">共用原策略的估价参数</div><div class="big green">期末省 219</div>
+ <p class="detail">让库存照常各自变化，只把两边的估价参数保持一致。这次改派的亏损消失了。</p>`:
+ `<div class="place">一天后省 219，全部结清后</div><div class="big loss">多付 1,215</div>
+ <p class="detail">改派改变了余货位置，后面的车接到的货也变了。历史账单还会影响下一轮估价。</p>`),
+ '只看一天，模型就会学到相反的结论。<b>再做一次对照，分开检验库存变化和估价更新。</b>')
+
+
+const rounds=[
+ ['内层　改派车策略','在同一批货上换一次搭档','让两边各自更新估价。改派一天后少付 219，全部结清后却多付 1,215。短期得分误判了这次改派。'],
+ ['外层　改验证方法','只让两边的库存各自变化','新增一组对照，共用原策略在各时刻的估价参数。期末仍少付 219。这个案例的结论随估价更新方式而变。'],
+ ['下一轮　带着反例再测','把新对照留下来','以后比较改派，既要跟到期末，也要检查共用估价的结果。若两种结论不同，先追查在哪一轮、哪些货上发生变化。']
+]
+function loopDiagram(){
+ const on=S.round
+ const paths=['M188 216a70 70 0 0 1 70-70H532a70 70 0 0 1 0 140H258a70 70 0 0 1-70-70',
+ 'M44 216A155 155 0 0 1 199 61H591A155 155 0 0 1 591 371H199A155 155 0 0 1 44 216'];
+ const track=(d,c,i)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="3" opacity=".65"/>
+  <path d="${d}" fill="none" class="trace-${i}" stroke="${c}" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="6 94"/>`
+ const tag=(x,y,label,k,col,width)=>`<g tabindex="0" role="button" data-set="round" data-val="${k}" aria-label="${label}" aria-pressed="${on===k}">
+ <rect x="${x-width/2}" y="${y-25}" width="${width}" height="50" rx="25" fill="${on===k?col:'#fff'}" stroke="${col}" stroke-width="2"/>
+ ${tx(x,y+8,label,21,on===k?'white':col,650,'middle')}</g>`
+ return `<svg viewBox="0 0 792 432" class="figure loops" role="group" aria-label="内层改策略，外层从反例改进验证，再回到下一轮">
+ ${track(paths[0],blue,0)}${track(paths[1],teal,1)}
+ ${endArrow(395,146,blue)}${endArrow(395,61,teal)}
+ <path d="M411 278l-12 8 12 8M411 363l-12 8 12 8" fill="none" stroke="${muted}" stroke-width="3"/>
+ ${tag(250,61,'查找反例',1,teal,158)}${tag(535,61,'加入新对照',1,teal,167)}
+ ${tag(274,146,'只改一次',0,blue,155)}${tag(511,146,'配对回放',0,blue,155)}
+ ${tag(393,286,'算到全部结清',0,blue,193)}${tag(393,371,'保留检验，开始下一轮',2,teal,268)}
+ ${tx(395,225,'内层  ·  改派车策略',26,blue,680,'middle')}
+ ${tx(395,19,'外层  ·  改验证方法',23,teal,680,'middle')}
+ </svg>`
+}
+facts('rsi',5,'RSI 如何让一次误判改进下一轮实验？',
+ '我们把这种协作称为人主导的递归自改进（RSI）。内层比较派车策略，外层用失败案例改进检验方法。',
+ ()=>{const r=rounds[S.round];return pair(loopDiagram(),`${choices('round',[[0,'内层'],[1,'外层'],[2,'下一轮']])}
+ <h3>${r[1]}</h3><p class="explainer">${r[2]}</p>
+ <p class="fine"><b class="key">内层结清</b>　多付 1,215<br><b class="green">共用估价后结清</b>　少付 219</p>`)},
+ '<b>人提出假设、定对照、决定取舍。</b> AI 协助写代码、定位差异，程序用同一批货回放并逐车核验。')
+
+
+function segmentPlot(){
+ const r=FULL.find(z=>z.w===60),scale=735/(r.tu+r.st);
+ return figure(792,382,'直发 125518 趟 125518 段，拼车 113091 趟加 26969 次停靠，共 140060 段。',
+ [[0,'全部直发',r.td,0],[1,'HOLD 通用版',r.tu,r.st]].map(([i,l,v,k])=>{
+  const y=60+i*151;
+  return tx(15,y,l,25,ink,680)+tx(752,y,fmt(v+k)+' 段',28,ink,670,'end')+
+  `<rect x="15" y="${y+18}" width="${v*scale}" height="67" rx="4" fill="${i?blue:'#586e8c'}"/>
+    ${tx(40,y+61,fmt(v)+' 趟发车',24,'white',630)}
+    ${i?`<rect x="${15+v*scale}" y="${y+18}" width="${k*scale}" height="67" fill="#bd6717"/>${tx(750-k*scale/2,y+61,'＋'+fmt(k),23,'#fff',650,'middle')}`:''}`
+ }).join('')+tx(15,353,'每次中途停靠多一段路　·　蓝色为发车，橙色为经停增加的路段',20,muted))
+}
+facts('road',6,'少发了 12,427 趟车，路上就更通畅吗？',
+ '全月 60 分钟档，直发从 A 到 D 算一段。绕到 B 再去 D，一趟车要走两段。',
+ ()=>pair(segmentPlot(),`<div class="place">发车趟数减少 9.90%，行驶段数却</div>
+ <div class="big b">＋11.59%</div><p class="detail">短途和长途各算一段。仅凭段数，还无法判断总里程和拥堵变化。</p>`),
+ '固定这份车单，<b>96.82% 的拼车离最紧的截止时间不足 5 分钟。</b> 判断实际延误还需要分时路况。')
+
+const hm=m=>pad2(Math.floor(m/60))+':'+pad2(m%60)
+function delayDiagram(a,b){
+ const x=m=>46+m*4.97
+ const row=(y,extra,work,base)=>{
+  const reach=29+extra,leave=reach+work,arr=leave+101
+  return tx(12,y-50,base?'原车单':'按原时刻出发',22,ink,650)+tx(857,y-50,'到 D　'+hm(784+arr),24,arr>130?red:teal,670,'end')+
+   [[0,29,blue],[29,reach,'#d78033'],[reach,leave,'#8559ba'],[leave,arr,'#7e93b0']].map(([i,j,c])=>`<rect x="${x(i)}" y="${y-15}" width="${x(j)-x(i)}" height="30" fill="${c}"/>`).join('')+
+   dot(x(0),y,blue,6)+dot(x(arr),y,arr>130?red:teal,7)+tx(x(0),y+47,'A  13:04',21,ink,630,'start')+
+   tx(x(reach)+8,y+47,'到 B  '+hm(784+reach),21,ink,630,'start')+
+   tx(x(leave+56),y+47,'B → D　101 分钟',20,muted,550,'middle')
+ }
+ return figure(895,331,'同一趟车，原来 15:14 到达。按当前假设到达时间为 '+hm(914+a+b),
+ row(88,0,0,true)+row(233,a,b,false)+roadLine(x(130),55,x(130),300,red,2.5,'6 5')+tx(x(130),323,'最早截止 15:14',21,red,680,'middle'))
+}
+facts('delay',6,'堵在路上和停在 B 装货，有什么区别？',
+ '固定 13:04 发车和原有货物，分别给 A → B 加车程、给 B 加装货时间。直达车程和交付截止保持不变。',
+ ()=>{const a=S.traffic,b=S.handling,d=a+b
+ return pair(`<div class="ribbon">${choices('traffic',[[0,'路上正常'],[5,'堵 5 分'],[10,'堵 10 分']])}
+ ${choices('handling',[[0,'不停留'],[5,'装 5 分'],[10,'装 10 分']])}</div>
+ ${delayDiagram(a,b)}<div class="legend"><span><i style="background:${blue}"></i>A → B　29 分钟</span><span><i style="background:#d78033"></i>堵车</span><span><i style="background:#8559ba"></i>B 装货</span><span>单车推演，未用实测堵车数据</span></div>`,
+ `<div aria-live="polite"><div class="place">A 最早一箱 12:34 入台，最晚 15:14 送达</div>
+ <div class="math-main ${d?'loss':'green'}">${d?'晚 '+d+' 分钟':'刚好准时'}</div>
+ <p class="detail">${d?`最晚得在 <b>${hm(784-d)}</b> 离开 A。现在已是 13:04，这条拼车路线必须放弃。`:'A 的 60 分钟等待额度，已在月台用掉 30 分钟，另外 30 分钟全部用于绕行。'}</p>
+ <p class="fine" style="margin-top:17px">${a?'路上变慢，车到 B 的时刻也变了，须重查 B 的到货和时限。':'装货发生在抵达 B 之后，影响离站和送达时刻。'}${d?'此时 A 还可以直发。':''}</p></div>`)},
+ '同样多用 5 分钟，<b>堵车推迟到 B，装货推迟离开 B。</b> 若每箱装货都要时间，还要按不同装量分别验算。')
+
+function stressPlot(){
+ const colors=[ink,blue,teal],tags=['不计装卸','每站 5 分钟','每站 10 分钟'],rows=DATA.stress.slice(0,3)
+ const x=i=>160+236*i,y=v=>325-45*v;
+ return figure(850,391,'原方案三周九档平均节约率。三周中每站预留五分钟、十分钟后节约率依次下降。',
+ [0,2,4,6].map(k=>roadLine(63,y(k),844,y(k))+tx(50,y(k)+6,k+'%',18,muted,520,'end')).join('')+
+ rows.map((v,i)=>tx(97+i*243,22,tags[i],21,colors[i],650)+dot(77+i*243,15,colors[i],7)).join('')+
+ ['8 月 4–10 日','11–17 日','18–24 日'].map((w,j)=>tx(x(j)+44,369,w,22,ink,650,'middle')+
+ rows.map((v,i)=>{
+  const amount=v.vals[j],left=x(j)+i*77-32
+  return `<rect x="${left-28}" width="56" y="${y(amount)}" height="${325-y(amount)}" fill="${colors[i]}" opacity="${printing||S.minutes===i?1:.54}" rx="3"/>`+
+     tx(left,y(amount)-10,pct(amount),19,colors[i],660,'middle')
+ }).join('')).join(''))
+}
+facts('stress',6,'每站多花 5 分钟装货，为什么车单会变？',
+ '报告原方案，8 月 4–24 日按周独立重排。同一周使用同一批货和同一派车规则，只改变中途装卸时长。',
+ ()=>{const i=S.minutes,vals=DATA.stress[i].vals
+ return pair(stressPlot(),`${choices('minutes',[[0,'标准'],[1,'每站 5 分钟'],[2,'每站 10 分钟']])}
+ <div class="place">每站 ${i*5} 分钟　·　三周九档均值范围</div>
+ <div class="math-main key">${pct(Math.min(...vals))}–${pct(Math.max(...vals))}</div>
+ <p class="detail">${['标准条件下，中途装货不额外耗时。可选的绕路方案最多。','每停一站少 5 分钟余量。原来压线的车得提前走，或改用其他路线。','接两站要多留 20 分钟。赶不上的方案先剔除，再比较剩余路线与直发。'][i]}</p>
+ <p class="fine" style="margin-top:16px">先与同周同条件直发比，再对九档取平均。这里重排了车队，和上一页固定车单的推演分开看。</p>`)},
+ '三组重排都按时交付。<b>多停一站就多占一段时间，能拼的组合变少，三周的节约率都下降。</b>')
+
+facts('fee',6,'中途停靠还要收费，提前算进去能省多少？',
+ '原方案全月 60 分钟档。固定车单算一次，再把同样的费用从每次拼车报价中扣掉，重新选路线。',
+ ()=>{const hi=S.fee===78.2,fee=hi?'78.20':'50'
+ return pair(`${choices('fee',[[50,'每停一次收 50'],[78.2,'每停一次收 78.20']])}
+ ${matrix(['处理方式','停靠次数','净节约率'],[['先排车，事后加费','26,267',hi?'约 0%':'2.41%'],['先扣费，再选路线',`<b>${hi?'10,557':'14,834'}</b>`,`<b>${hi?'2.23%':'3.43%'}</b>`]])}
+ <p class="fine">两组都按时交付。停靠费按题方运费单位计算。</p>`,
+ `<h3>原方案每次收 ${fee}</h3>
+ <div class="math-main key">少停 ${fmt(26267-(hi?10557:14834))} 次</div>
+ <p class="detail">扣掉费用后，收益太小的绕行会退出候选，让更划算的路线接到货。</p>
+ <p class="fine">升级后的通用版停靠 26,969 次。固定这份车单时，每次约能承担 <b>76.50</b>，不能套用原方案的阈值。</p>`)},
+ '<b>耗时会让一条路线来不及，收费会让一条路线不划算。</b> 试点要同时记录这两项。')
+
+facts('trial',6,'试点可以从哪几批货开始？',
  '按目的地和货类，我们在开发期选出四组补货、一组拣货。测试周只给这五组拼车，其余货照常直发。',
  ()=>pair(`<div class="place">只在五组货上试，能保留多少收益？</div>
-    <div class="big key">约 55%</div><div class="bartrack split-share"><i style="width:55.11%"></i></div><div class="detail">以全网启用 HOLD 的节约效果为基准</div>
+    <div class="big key">55.11%</div><div class="bartrack split-share"><i style="width:55.11%"></i></div><div class="detail">五组试点省 2.9381%，全网省 5.3317%</div>
     <div class="small-caption" style="margin-top:19px">比较测试周两种方案的九档平均节约率</div>`,
-    line('先用 60 分钟档做对照','系统给出派车建议，现场继续按原计划跑。记录排队、装卸时间和每次停靠的成本。')+
+    line('先用 60 分钟档做对照','系统给出派车建议，现场继续按原计划跑。记录分时车程、排队、装卸和停靠费用。')+
     line('核对时效和净节省','每箱都能按时送到，扣完额外费用还能省钱，<br>就可以小范围试发。')),
  '我们用八月的一部分数据开发了算法。<b>扩大试点前，还要换一个月的货流再验证。</b>')
-scene('final',5,'回到那 152 箱',()=>`<canvas id="finale-canvas" class="cover-map" aria-hidden="true"></canvas>
+scene('final',6,'回到那 152 箱',()=>`<canvas id="finale-canvas" class="cover-map" aria-hidden="true"></canvas>
  <div class="cover-copy close-copy">
  <div class="meta">回到那辆车</div>
  <h2>那 <em>152 箱</em>留在哪，<br>会影响下一趟车。</h2>
- <p class="subhead">HOLD 把两站后续的运费一起算。<br>八月回放中，对比相同时限下的直发，<br>通用版九档平均节约了 <strong style="color:white">${pct(meanK(FULL,'U'))}</strong> 的运费。</p>
+ <p class="subhead">HOLD 把两站后续的运费一起算。<br>八月回放中，对比相同时限下的直发，<br>通用版九档平均节约了 <strong style="color:white">${pct(meanK(FULL,'U'),4)}</strong> 的运费。</p>
  <div class="team">谢谢各位评委<br><small>Polynomads　何家骏　马宇啸</small></div>
  </div><div class="map-note">8 月 6 日的回放案例</div>`,()=>startHeroCanvas(el('finale-canvas'),'hold',true),true)
 
@@ -891,25 +1652,25 @@ const VAULT=[
  block('3　固定车队、固定候选的增量证书',`<p>每辆车或互斥预约资源 j 赋非负价格 pⱼ。若每个候选 e 使用的资源价格之和不少于其节省额 wₑ，任何兼容候选集的总收益都不超过所有资源价格之和。</p>
  ${eq('647,621 ≤ 最优增量 ≤ 649,752，　647,621 ÷ 649,752 ≈ 99.6720%。')}
  <p>这是离线候选集的增量保证。它不能推广到全网费用、在线最优性或其他月份。</p>`)},
- {name:'边际运费',render:()=>block('单站整车模型',`<p>X 为待运总箱量，q 为顺路带走的箱数，0 ≤ q ≤ X。容量 C，单趟运费 c。暂时忽略时限、绕行及后续拼车。</p>
+ {name:'边际运费',render:()=>block('多留一位的边际实验和单站整车模型',`<p>X 为待运总箱量，q 为顺路带走的箱数，0 ≤ q ≤ X。容量 C，单趟运费 c。暂时忽略时限、绕行及后续拼车。</p>
  ${eq('V(X,q) = c [ ⌈X/C⌉ − ⌈(X−q)/C⌉ ]')}
- <p>令 C = 720，q = 100。若 X 各以一半概率取 700 或 800，平均为 750。代入平均箱量得到 c，分别计算后取期望只得到 c/2。若捎货的新增代价为 0.75c，两种算法给出相反选择。</p>`)+block('按路线与装载量估计净收益',`<p>首发站考察到队首截止的窗口，接货站考察到预计抵达的窗口。对不同装量，比较低、中、高情景的后续费用，按已结清的历史窗口校准两端。满车、留位、空停以及延后报价均需按可见状态另行检查。</p>
+ <p>令 C = 720，q = 100。若 X 各以一半概率取 700 或 800，平均为 750。代入平均箱量得到 c，分别计算后取期望只得到 c/2。若捎货的新增代价为 0.75c，两种算法给出相反选择。</p><p>报告第 5.4 节另查 60 分钟档 20 个可再让一位的案例。首站少装一箱，给接货站多留一位，重排后 7 例运费下降、7 例不变、6 例上升。样本仅用于说明方向差异。</p>`)+block('按路线与装载量估计净收益',`<p>首发站考察到队首截止的窗口，接货站考察到预计抵达的窗口。对不同装量，比较低、中、高情景的后续费用，按已结清的历史窗口校准两端。满车、留位、空停以及延后报价均需按可见状态另行检查。</p>
  ${eq('单站接货的基础净收益 = 预计接货抵扣 − 首发提前及余货成本 − (p<sub>AB</sub> + p<sub>BD</sub> − p<sub>AD</sub>)')}
  <p>计算的是边际运费代理值。全队能否兑现该报价，只能通过后续回放来检验。</p>`)},
  {name:'预测反例',render:()=>block('预测误差　·　加入上游完工信息前后　·　8 月 1–24 日',
  table(['预测时长','RBC 原 WMAPE','加入上游后','补货原 WMAPE','加入上游后'],DATA.paradoxErr.map(([t,...a])=>[t+' 分钟',...a.map(v=>pct(v))]),-1,'dense')+
  foot('12 个窗口组的 WMAPE 和 RMSE 均降低，九档合计多发 83 趟，多付 36,753 个运费单位。固定同一调度器后，九档平均节约率从 4.985536% 降至 4.962161%。其中 WMAPE 衡量绝对误差总量相对实际箱量的比例，RMSE 为均方根误差。'))+
- block('固定调度规则下的预测信息对照','<p>只看现货 3.1226%，日内均值 3.8137%，多因子预测为 3.8656%，每个查询窗口提供未来箱量真值为 4.1267%。真实未来箱量只用于诊断。这组实验的调度规则与上表不同，仅比较组内变化。</p>')},
+ block('固定调度规则下的预测信息对照','<p>8 月 1–24 日，基础派车规则为 4.5275%。只把首发站预测换成事后真值，变为 4.6458%。只换接货站，变为 4.9795%。两端同时换，变为 5.1260%。只用于诊断，实际派车看不到未来。</p>')},
  {name:'因子归因',render:()=>block('基础模型各项绝对箱量贡献占比　·　8 月 6–24 日',
  table(['因子','入选日数',...DATA.horizons.map(v=>v+' 分钟')],DATA.factors.map(r=>[r.zh,r.days+'/19',...r.share.map(v=>pct(v))]),1,'dense')+
  foot('每个窗口内取各项折算箱数的绝对值，按期限汇总后除以各项总和。基础项之外的 LightGBM 残差与单调修正单独核算。'))+
  block('8 月 25–31 日　·　按同一批调度机会比较预测',
- table(['预测输入','首发站 WMAPE','接货站 WMAPE','同一基础调度器的九档节约率'],[['昨日同期','24.510%','23.645%','4.4303%'],['校正后的累计到货预测','19.671%','19.148%','4.9698%']],1,'dense')+foot('WMAPE = 绝对误差之和 ÷ 实际新增箱数之和。窗口可重叠。报告第 5 节的预测对照与通用版全量核验分别统计。'))},
+ table(['预测输入','首发站 WMAPE','接货站 WMAPE','固定基础调度的九档节约率'],[['昨日同期','24.510%','23.645%','4.4303%'],['校正后的累计到货预测','19.671%','19.148%','4.9698%']],1,'dense')+foot('WMAPE = 绝对误差之和 ÷ 实际新增箱数之和。窗口可重叠。报告第 5 节的预测对照与通用版全量核验分别统计。'))},
  {name:'估价对照',render:()=>block('开发期与原方案比较　·　正数表示少付',
  table(['校正项','40 分钟','60 分钟','80 分钟','三档合计'],[['统一门槛','43,160','19,425','−7,965','54,620'],['仅接货站','12,603','19,004','10,770','42,377'],['仅首发站','55,716','39,357','37,135','132,208'],['两端同时校正','59,283','35,153','46,257','140,693']],3)+foot('8 月 1–24 日，三个档位的汇总消融，未进行题方逐车复核。'))+
- block('在每次货到、车到或复查时更新',`<p>① 读取可见队列和在途预约，查询首发及接货窗口。　② 枚举全装、拆批、串接和等待方案。　③ 剔除违反容量、先进先出或交付约束的方案。　④ 估算两端价值并扣除绕行与机会成本。　⑤ 选择互斥组合并登记预约，车到时按实物装货。　⑥ 到期货物按规则及时直发。</p>`)},
+ block('货到、车到或复查时更新',`<p>① 读取可见队列和在途预约，查询首发及接货窗口。　② 枚举全装、拆批、串接和等待方案。　③ 剔除违反容量、先进先出或交付约束的方案。　④ 估算两端价值并扣除绕行与机会成本。　⑤ 选择互斥组合并登记预约，车到时按实物装货。　⑥ 到期货物按规则及时直发。</p>`)},
  {name:'全网边界',render:()=>block('开发期 8 月 1–24 日　·　按市场取有效运费下界的最大值，再跨市场求和',
- table(['等待','同档直发','同期在线','事后重排运费','重排节约率','运费下界','节约率上界'],DEV.map(r=>[fmtW(r),fmt(r.d),pct(r.U,4),fmt(r.h),pct(r.H,4),r.b.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),pct(r.B,4)]).concat([['均值 / 合计','207,259,088',pct(meanK(DEV,'U'),4),'195,818,846',pct(meanK(DEV,'H'),4),'179,778,624.95',pct(meanK(DEV,'B'),4)]]),9,'dense')+foot('各档先计算 1 − 运费下界 ÷ 直发实付，再取算术平均。同期在线方案与离线方案使用同一批开发期货流，和通用版全月结果分开统计。'))+
+ table(['等待','同档直发','同期通用版','事后重排运费','重排节约率','运费下界','节约率上界'],DEV.map(r=>[fmtW(r),fmt(r.d),pct(r.U,4),fmt(r.h),pct(r.H,4),r.b.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),pct(r.B,4)]).concat([['均值 / 合计','207,259,088',pct(meanK(DEV,'U'),4),'195,818,846',pct(meanK(DEV,'H'),4),'179,778,624.95',pct(meanK(DEV,'B'),4)]]),9,'dense')+foot('各档先计算 1 − 运费下界 ÷ 直发实付，再取算术平均。此处在线列为通用版开发期。三列使用同一批开发期货流，和全月结果分开统计。'))+
  block('运费下界的推导依据','<p>根据车辆容量和时间窗，计算各站至少需要几次取货、目的地至少需要几次交付。再给这些必要服务定价，使任一路线能完成的服务总价都不超过这条路线的成本。这样，所有必要服务的总价就给出了车队运费的下界。</p>')},
  {name:'运营压力',render:()=>block('原报告策略　·　8 月三周分别重新排车',
  table(['试验条件','8 月 4–10 日','11–17 日','18–24 日'],DATA.stress.map(r=>[r.name,...r.vals.map(v=>pct(v))]),1,'dense')+foot('每周、每档各自对比同条件直发。货量扰动同步改变入台和上游完工记录，晚报试验只推迟上游消息可见时刻。'))+
@@ -926,8 +1687,8 @@ const VAULT=[
 VAULT.push({name:'单车追溯',render:()=>block('8 月 6 日　·　60 分钟档　·　24 → 25 → 67　·　开发期回放',
  table(['时点','首发站 24','接货站 25','本车'],[['13:04 已知','在台 542 箱','在台 225 箱','容量 720 箱'],['13:04 选择','装 390，留 152','当时尚不知道后续新增量','给下一站留 330 位'],['13:33 观察','按原有队列继续调度','途中新增 105，实接 330','合计装满 720 箱']],1,'dense')+
  foot('同一批后续到货下，首站装 542 箱时，下一站只剩 178 个车位。此为局部装载推演，未声称另一种装法在全队中一定更贵。'))+
- block('三笔事前估价与可解释范围',`<p>实际记录保留了接货站抵扣 250.899、首发站提前及余货代价 159.898、绕行增费 57。三者相抵，预计净收益为 34.001 个运费单位。</p>
- <p>发车时以历史已结清数据训练，使用当时可见的库存和预测。现有因子贡献按预测时长汇总，不足以还原这辆车每个因子的具体箱数或精确预测区间。</p>
+ block('三笔事前估价与可解释范围',`<p>按报告图 4 和配套单车账单，接货站抵扣为 250.899、首发站提前及余货代价 159.898、绕行增费 57。三者相抵，预计净收益为 34.001 个运费单位。</p>
+ <p>发车时以历史已结清数据训练，使用当时可见的库存和预测。A 至直发截止的预测新增为 269.765 箱。B 到站预计共 407.833 箱，扣除已在台的 225 箱，预计新增 182.833 箱。预留空位随候选装量变化。B 实际新增 105 箱，13:18 到 40 箱、13:23 到 25 箱、13:29 到 40 箱。</p>
 
  `)
 });
@@ -950,15 +1711,15 @@ VAULT.push(
  block('为什么有时安排第二辆车？',`<p>前车能覆盖现有库存，后车比前车晚到，只接到站时剩下的实货。八月只有 20 分钟档触发。后车可能扑空，不能把预计新增的货当成已装车的货。</p>`+
  table(['20 分钟档，全月','发车趟数','空停次数','总运费'],[['只允许一辆车预约','257,657','26','64,665,632'],['允许后车预约','257,635','37','64,661,867']],1,'dense')+
  foot('后车预约 61 次，实接 5,526 箱。全车队少发 22 趟，多了 11 次空停，净省 3,765 个运费单位。'))},
-{name:'改派结果',render:()=>block('端到端决策的同条件全月实验',table(['方案','九档平均节约率','比单车预约多付的运费'],[['单车预约对照','5.080412%','0'],['换拼车对象','5.055282%','51,880'],['调整发车时间','5.065615%','37,758'],['加入历史收益检查','5.073216%','14,317']],0,'dense')+
- foot('这里的对照是单车预约。九档分别模拟同一批八月货，运费差按九档合计。三种改派都符合运输约束，未取代最终通用版。'))+
+{name:'改派结果',render:()=>block('端到端决策的同条件全月实验',table(['方案','改派次数','多发车次','平均节约率','多付运费'],[['单车预约对照','0','0',fusionBaseline,'0'],...fusionTrials.map(v=>[v.name,fmt(v.changes),fmt(v.trips),v.saving,fmt(v.extra)])],0,'dense')+
+ foot('对照是当时的单车预约方案。后续通用版允许第二辆车预约，九档平均节约 5.081058%。同一批八月货分别回放九档，节约率取等权平均，费用和次数为九档合计。'))+
  block('同一份起始库存，只改一次配对',`<p>先让两条路径各自更新估价，一天后少付 219，最终多付 1,215。再让库存分别变化，但两边共用原策略在各时点发布的估价参数，最终仍少付 219。切换估价更新方式改变了这一个案例的结论。</p>
  <p>在 RSI 的内层，团队比较不同派车方案。在外层，团队用反例修订实验条件，下一轮加入结清检查和共用估价参数的对照。团队负责假设、证据判断和取舍，AI 协助写代码和分析记录。</p>`)},
 {name:'试点成本',render:()=>block('先试哪五组？',`<p>发往园区 3、1、16、62 的补货，以及发往园区 5 的非 RBC 拣货。按开发期账单预选，五组占测试周全网直发费用的 25.39%。</p>`+
  table(['8 月 25 至 31 日，通用版','九档平均节约率','相对全网启用保留的效果'],[['全部市场拼车','5.3317%','100%'],['仅五个市场拼车','2.9381%','55.11%']],1,'dense')+
  foot('55.11% 是两种覆盖范围下平均节约率的比值。早期方案的同类实验为 55.28%。采用 60 分钟档时，仅五个市场拼车在测试周节省 198,610 个运费单位。'))+
  block('少发车和少走路有什么区别？',`<p>通用版 60 分钟档全月少发 9.90% 的车，但每次停靠都增加一段行驶。113,091 趟车加 26,969 次停靠，共 140,060 个园区间行驶段，增加 11.59%。据此还不能判断实际拥堵或排放。</p>
- <p>固定这份车单时，2,063,103 除以 26,969，平均每停一次约可承担 76.50 个运费单位。每次加收 50，净节约率降到 2.33%。如果重新排车，结果会变化。</p>`)},
+ <p>固定这份车单时，2,063,103 除以 26,969，平均每停一次约可承担 76.50 个运费单位。每次加收 50，通用版固定车单净节约率降到 2.33%。如果重新排车，结果会变化。</p>`)},
 {name:'离线对照',render:()=>block('开发期全网，给算法更早的信息有多少帮助？',table(['8 月 1 至 24 日，九档平均','节约率','能说明什么'],[['同期早期在线策略','4.9805%','只看当时可用的信息'],['完整窗口换入真实到货量','5.6013%','固定决策规则，检验到货信息的价值'],['事后重排车次和装载','6.2793%','一份实际可执行的离线排法'],['节约率理论上界','14.7090%','由每种合法排法都要承担的必要成本推出']],2,'dense')+
  foot('开发期使用的早期在线对照和全月最终版口径不同。6.2793% 到 14.7090% 是离线最优节约率所在区间，不能据此承诺线上节约率。'))+
  block('99.67% 这个数字适用于哪里？',`<p>另一个实验固定车队和候选改线路线，允许直发尾车最多再接两站。实际选中的改线额外节约 647,621，利用车辆和预约时段的对偶价格得到上界 649,752。</p>
@@ -966,11 +1727,35 @@ VAULT.push(
 )
 
 // Reference order follows the narrative, independently of the page order in the original.
-const refOrder=[10,3,5,12,6,2,13,1,0,11,16,7,4,9,14,8,15];
+
+VAULT.push(
+{name:'等待报价',render:()=>block('调度器怎样给等待定价？　·　方案报告第 2、3 节',`<p>对 A → B → D，先检查两站队首剩余直发时间。L 为还能等几分钟，τ 为标准车程。只考虑接走两站当前队首时，有</p>
+ ${eq('最多可再等 = min { L<sub>A</sub> − max(0, τ<sub>AB</sub> + τ<sub>BD</sub> − τ<sub>AD</sub>)，L<sub>B</sub> − τ<sub>AB</sub> }')}
+ <p>本例取 min(30 − 30，31 − 29) = 0。小于零则放弃这次接货。若 B 目前无货或队首先直发，另评估后续新货，同时扣除空停风险和错失其他路线的代价。</p>`)+
+ block('留着选择权，还是现在出发？',`<p>低、中、高三种情景各算一次。即发按三种净收益的均值报价。等待时还可以放弃亏损方案，所以各情景先取净收益与零的较大者，再平均并按延后时间折价。</p>
+ <p>对可延后的单站路线，检查等待中点、最晚时刻，合装接近满车时加查下一批到货。若某次未折价的等待收益不低于立即报价，当前不提交这条即发方案。只有获选的即发车才登记在途预约。</p>`)+
+ block('两个组件如何交接？',`<p>A 查询延后发车前和直发截止前的新增箱数，B 查询到预计抵站的新增箱数。预测按五分钟发布，货到、车到、到达复查点均可触发重新选线。到期时没有合适来车就及时直发。</p>`)},
+{name:'分组对照',render:()=>block('测试周　·　相同窗口比预测，相同基础派车规则比运费',
+ table(['预测方法','A 端 WMAPE','B 端 WMAPE','九档平均节约率'],[
+ ['昨日同期','24.510%','23.645%','4.4303%'],['原累计预测','20.258%','19.643%','4.9397%'],['LightGBM 校正累计预测','19.671%','19.148%','4.9698%'],['另行修正点预测','19.234%','18.677%','该项未列测试周运费']],2,'dense')+
+ foot('A、B 分别取 288,375 和 288,894 个完整窗口，窗口可以重叠。校正累计预测的增量为 0.0301 个百分点，95% 置信区间为 [−0.0098, 0.0718]。'))+
+ block('测试周　·　固定原累计预测，比较选线和等待',
+ table(['派车逻辑','九档平均节约率','相对基础规则（百分点）'],[
+ ['只等到最晚时刻再选','3.1521%','−1.7876'],['只比较立即发车，按报价逐条选','3.1709%','−1.7688'],['允许等待和两站提货，逐条选','4.8643%','−0.0754'],['相同候选，按冲突分组联合选','4.9397%','0']],3,'dense')+
+ foot('通用版整体节约 5.3317%，同时包含预测与调度改动。相对基础规则提高 0.3920 个百分点，95% 置信区间为 [0.3140, 0.4568]。'))},
+{name:'时效边界',render:()=>block('这辆车多用一分钟，会影响哪一批货？',
+ table(['8 月 6 日　60 分钟档','队首入台','直发最晚出发','直达车程','最晚送达','原车单余量'],[
+ ['首发园区 A（24）','12:34','13:34','100 分钟','15:14','0 分钟'],['接货园区 B（25）','12:35','13:35','101 分钟','15:16','2 分钟']],0)+
+ foot('交付截止 = 入台时刻 ＋ 60 分钟 ＋ 原线路标准车程。13:04 发车，29 分钟后到 B，再行驶 101 分钟，15:14 到 D。'))+
+ block('固定车单的暴露程度　·　通用版全月',`<p>60 分钟档的 26,932 趟拼车中，26,075 趟至少有一箱离截止不足 5 分钟。只把最终到达推迟 5 分钟，原车单这些趟次就会有货物超时。九档合计为 124,740 / 138,038 趟。统计对象是拼车趟次，不能当作超时箱数或真实堵车概率。</p>`)+
+ block('现场重排要改变哪些输入？',`<p>按出发时段更新各段预计车程，另计进园排队和中途装卸。若装卸随箱数变化，需对每个装量分别估计作业时间。逐箱检查剩余时限，重查到货窗口，淘汰不可行路线，再从合规方案中选费低的组合。若直发受堵，也要同步更新直发对照。实际分时车流、延误和装卸函数仍需现场测量。</p>`)}
+)
+
+const refOrder=[10,3,5,12,17,6,2,13,1,18,0,11,16,7,4,9,14,19,8,15];
 const byTopic=refOrder.map(i=>VAULT[i]);
 VAULT.splice(0,VAULT.length,...byTopic);
 function printVault(){
- const names=['八月全月 · 同档直发对照','逐车核验与数据截断检验','三种不同范围的理论保证','平均箱量与期望运费的区别','精度与运费的对照','基础因子的多尺度贡献','历史对照与在线执行步骤','开发期全网运费下界','真实运营条件的独立压力试验','联合训练与改派结算对照','还原 13:04 的发车报价','比较两种派车策略','从冷启动到当日预测','第二辆车什么时候可以来？','改派实验与后续核验','试点选择与停靠成本','离线实验能说明什么？'];
+ const names=['八月全月 · 同档直发对照','逐车核验与数据截断检验','三种不同范围的理论保证','平均箱量与期望运费的区别','精度与运费的对照','基础因子的多尺度贡献','历史对照与在线执行步骤','开发期全网运费下界','装卸、货量和信息延迟的独立压力试验','联合训练与改派结算对照','还原 13:04 的发车报价','比较两种派车策略','从冷启动到当日预测','第二辆车什么时候可以来？','改派实验与后续核验','试点选择与停靠成本','离线实验能说明什么？','两端时限、等待与即发报价','同样的预测或同样的调度，单独改另一项','从一张车单看拥堵和装卸影响'];
  return VAULT.map((v,i)=>`<article class="page appendix">
  <header class="mast"><div class="brand"><div class="brand-mark">${logoSVG(false)}HOLD</div><span class="brand-sub">技术附录　/　${v.name}</span></div><span class="slide-idx">Q${pad2(i+1)}　/　${pad2(VAULT.length)}</span></header>
  <div class="append-body"><div class="eyebrow">POLYNOMADS　/　答辩备查</div><h2>${names[refOrder[i]]}</h2><div class="append-content">${v.render()}</div></div></article>`).join('');
@@ -987,7 +1772,7 @@ const logoSVG = dark => `<svg width="22" height="16" viewBox="0 0 44 33" fill="n
 
 
 
-const refNames={front:'全月九档',task:'最优性证明',first:'单车追溯',truck:'单车追溯',compare:'单车追溯',space:'边际运费',signals:'因子归因',learn:'滚动预测',value:'单车追溯',match:'最优性证明',replay:'全月核验',fees:'全月九档',score:'全月九档',bound:'离线对照',paradox:'预测反例',e2e:'改派结果',lag:'联合学习',rsi:'改派结果',field:'运营压力',trial:'试点成本',final:'版本比较'}
+const refNames={front:'单车追溯',task:'最优性证明',framework:'等待报价',first:'单车追溯',signals:'因子归因',learn:'滚动预测',risk:'边际运费',window:'单车追溯',charge:'等待报价',value:'边际运费',match:'最优性证明',compare:'边际运费',replay:'全月核验',effects:'分组对照',score:'全月九档',grid:'版本比较',bound:'全网边界',paradox:'预测反例',e2e:'改派结果',lag:'联合学习',rsi:'改派结果',road:'时效边界',delay:'时效边界',stress:'运营压力',fee:'试点成本',trial:'试点成本',final:'版本比较'}
 const referenceForPage=SCENES.map(s=>VAULT.findIndex(v=>v.name===refNames[s.key]))
 let returnTo=null
 function buildSlideHTML(sc,idx,animate){
@@ -1030,6 +1815,7 @@ function renderLive(animate=true){
 }
 function jump(n,updateHash=true){
  if(modalType)closeModal();
+ if(n!==pos){paused=false;if(n===0)filmTime=0}
  pos=clamp(n,0,SCENES.length-1);
  if(pos===returnTo)returnTo=null;
  renderLive(true);
@@ -1040,18 +1826,20 @@ function moveBy(delta){
  jump(pos+delta);
 }
 function resetCurrent(){
- const def=defaultState(),fields={task:['taskRoute'],match:['optMode'],score:['resultWait']};
+ const def=defaultState(),fields={task:['taskRoute'],match:['optMode'],score:['resultWait'],e2e:['fusion'],lag:['shared'],learn:['fitMode'],risk:['stock'],compare:['oneBox'],rsi:['round'],delay:['traffic','handling'],stress:['minutes'],fee:['fee']};
  for(const k of fields[SCENES[pos].key]||[])S[k]=def[k];
- paused=false;renderLive(true);
+ paused=false;filmTime=0;renderLive(true);
 }
 function closeModal(){
  const m=el('modal');modalType='';m.className='overlay';m.replaceChildren();el('live').inert=false;el('ctrl').inert=false;
  if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
  lastFocus=null;
+ if(SCENES[pos].key==='front')playFilm();
 }
 function openModal(type,tabIdx){
  if(modalType===type&&tabIdx===undefined){closeModal();return}
  if(!modalType)lastFocus=document.activeElement;
+ if(SCENES[pos].key==='front')stopRAF();
  const m=el('modal'),sc=SCENES[pos];
  if(type==='vault')S.vaultTab=tabIdx??referenceForPage[pos]??0;
  modalType=type;
@@ -1064,7 +1852,7 @@ function openModal(type,tabIdx){
    return `<div class="outline-act"><div class="outline-act-h"><span>${a.full}</span></div>
    ${items.map(({s,i})=>`<button class="outline-btn ${pos===i?'now':''}" data-jump="${i}" ${i===pos?'aria-current="page"':''}><span class="num">${pad2(i+1)}</span><span>${s.title}</span><span class="tm">${i===pos?'当前页':''}</span></button>`).join('')}</div>`;
   });
-  content=`<div class="outline-grid"><div>${groups.slice(0,2).join('')}</div><div>${groups.slice(2).join('')}</div></div>`;
+  content=`<div class="outline-grid"><div>${groups.slice(0,3).join('')}</div><div>${groups.slice(3).join('')}</div></div>`;
  }else{
   head='实验与数据备查';
   sub=`第 ${pos+1} 页　${sc.title}`;
@@ -1080,8 +1868,12 @@ function toggleFull(){
 }
 document.addEventListener('fullscreenchange',renderControls);
 document.addEventListener('click',e=>{
- const b=e.target.closest('button,[data-set]');if(!b||b.disabled)return;
+ const b=e.target.closest('button,[data-set],[data-target]');if(!b||b.disabled)return;
  const d=b.dataset;
+ if(d.act==='play'){toggleFilm();return}
+ if(d.act==='restart'){filmTime=DURATION;toggleFilm();return}
+ if(d.shot!==undefined){seekFilm(SHOTS[+d.shot][0]+(+d.shot===0?2:2.35));return}
+ if(d.target!==undefined){returnTo=pos;jump(SCENES.findIndex(s=>s.key===d.target));return}
  if(d.act){
   const actions={prev:()=>moveBy(-1),next:()=>moveBy(1),outline:()=>openModal('outline'),vault:()=>openModal('vault'),close:closeModal,full:toggleFull,back:()=>{if(returnTo!==null)jump(returnTo)}};
   actions[d.act]?.();return;
@@ -1094,7 +1886,8 @@ document.addEventListener('click',e=>{
  if(d.set!==undefined&&!modalType){
   const key=d.set;const value=typeof S[key]==='number'?Number(d.val):d.val;
   if(S[key]===value)return;
-  const refocus=e.detail===0; S[key]=value;renderLive(false);
+  const refocus=e.detail===0,scroll=el('live').firstElementChild.scrollTop;
+  S[key]=value;renderLive(false);el('live').firstElementChild.scrollTop=scroll;
   if(refocus)el('live').querySelector('[data-set="'+key+'"][data-val="'+value+'"]')?.focus({preventScroll:true});
  }
 });
@@ -1113,6 +1906,7 @@ document.addEventListener('keydown',e=>{
   return;
  }
  if((k==='enter'||k===' ')&&e.target.getAttribute?.('role')==='button'){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
+ if(k===' '&&e.target.matches('button:focus-visible'))return;
  if(isSlider&&['arrowleft','arrowright','arrowup','arrowdown','home','end'].includes(k))return;
  const action=({' ':()=>moveBy(1),arrowright:()=>moveBy(1),arrowdown:()=>moveBy(1),pagedown:()=>moveBy(1),arrowleft:()=>moveBy(-1),arrowup:()=>moveBy(-1),pageup:()=>moveBy(-1),backspace:()=>moveBy(-1),home:()=>jump(0),end:()=>jump(SCENES.length-1),o:()=>openModal('outline'),q:()=>openModal('vault'),f:toggleFull,p:togglePause,r:resetCurrent,s:()=>{skipAnim=!skipAnim;renderLive(false)}})[k];
  if(action){e.preventDefault();if(!e.repeat)action()}
@@ -1132,13 +1926,17 @@ document.addEventListener('touchcancel',()=>{touchStart=null},{passive:true});
 
 
 function setScale(){
-  const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+  // On mobile, innerWidth can include the unscaled stage's layout overflow.
+  const root=document.documentElement;
+  const reading=window.matchMedia('screen and (max-width:900px) and (orientation:portrait)').matches;
+  const s=reading?root.clientWidth/760:Math.min(root.clientWidth/1600,root.clientHeight/900);
+  el('stage').style.setProperty('--read-height',root.clientHeight/s+'px');
   el('stage').style.transform = `translate(-50%, -50%) scale(${s})`;
 }
 window.addEventListener('resize', setScale);
 
 
-function togglePause(){paused=!paused;document.body.classList.toggle('paused',paused);if(paused){stopRAF();renderControls();}else renderLive(false);}
+function togglePause(){if(SCENES[pos].key==='front'){toggleFilm();return}paused=!paused;document.body.classList.toggle('paused',paused);if(paused){stopRAF();renderControls();}else renderLive(false);}
 function renderPrint(){
  if(el('paper').children.length){fitAppendix(el('paper'));return;}
  printing=true;
@@ -1146,15 +1944,17 @@ function renderPrint(){
  S=defaultState();
  el('paper').innerHTML=SCENES.map((sc,i)=>buildSlideHTML(sc,i,false)).join('')+printVault();fitAppendix(el('paper'));
  const p=el('paper');
- startHeroCanvas(p.querySelector('#hero-canvas'),'hold',false);
+ openingFrame(p.querySelector('.opening canvas'),27.9,true);
  startHeroCanvas(p.querySelector('#finale-canvas'),'hold',true);
- 
+
  S=savedS;printing=false;
 }
 window.addEventListener('beforeprint',renderPrint);
 window.addEventListener('afterprint',()=>{if(!location.search.includes('print'))el('paper').innerHTML='';});
 function indexFromHash(){
-  const n = parseInt(location.hash.replace(/^#/,''), 10);
+  const hash=location.hash.slice(1),key=SCENES.findIndex(s=>s.key===hash);
+  if(key>=0)return key;
+  const n = parseInt(hash, 10);
   return Number.isFinite(n) ? clamp(n-1, 0, SCENES.length-1) : 0;
 }
 window.addEventListener('hashchange', ()=>jump(indexFromHash(), false));
